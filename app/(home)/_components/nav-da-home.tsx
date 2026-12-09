@@ -1,0 +1,88 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { LINKS_DA_NAV } from './constantes';
+import { Icone, Rolo, Seta } from './icones';
+
+/**
+ * Navegação fixa da home: some ao rolar para baixo, volta ao subir, e ganha fundo
+ * de vidro depois de 30px. As classes de rolagem vão direto no DOM (sem estado),
+ * para não re-renderizar a cada evento de scroll.
+ */
+export function NavDaHome() {
+  const [aberto, setAberto] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const abertoRef = useRef(aberto);
+
+  useEffect(() => {
+    abertoRef.current = aberto;
+  }, [aberto]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    let ultimoY = 0;
+    const aoRolar = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 30);
+      nav.classList.toggle('is-hidden', y > 400 && y > ultimoY && !abertoRef.current);
+      ultimoY = y;
+    };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
+
+  const fechar = () => setAberto(false);
+
+  return (
+    <>
+      <header className="nav" ref={navRef}>
+        <div className="wrap">
+          <a href="#topo" className="logo" aria-label="Be4Hope, início">
+            <b>be.</b>
+            <small>4hope</small>
+          </a>
+          <nav className="nav-links" aria-label="Principal">
+            {LINKS_DA_NAV.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.rotulo}
+              </a>
+            ))}
+          </nav>
+          <div className="nav-cta">
+            <Link href="/entrar" className="entrar">
+              Entrar
+            </Link>
+            <a href="#comecar" className="btn">
+              <Rolo>Agendar triagem</Rolo>
+              <Seta />
+            </a>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={aberto}
+              onClick={() => setAberto((v) => !v)}
+            >
+              <Icone nome="menu" />
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className={aberto ? 'mnav open' : 'mnav'}>
+        {LINKS_DA_NAV.map((l) => (
+          <a key={l.href} href={l.href} onClick={fechar}>
+            {l.rotulo}
+          </a>
+        ))}
+        <Link href="/entrar" onClick={fechar}>
+          Entrar
+        </Link>
+        <a href="#comecar" className="btn" onClick={fechar}>
+          Agendar triagem gratuita
+        </a>
+      </div>
+    </>
+  );
+}

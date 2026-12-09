@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Bibliotecas de terceiros já minificadas da nova home (GSAP, ScrollTrigger, Lenis).
-    "public/nova-home/vendor/**",
   ]),
 ]);
 
