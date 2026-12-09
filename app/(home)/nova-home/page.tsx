@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
-import { Condicoes } from './_components/condicoes';
-import { WHATSAPP_URL } from './_components/constantes';
-import { Duvidas } from './_components/duvidas';
-import { EfeitosDaHome } from './_components/efeitos-da-home';
-import { Icone, Rolo, Seta, type NomeDoIcone } from './_components/icones';
-import { NavDaHome } from './_components/nav-da-home';
-import './home.css';
+import { Condicoes } from '../_components/condicoes';
+import { WHATSAPP_URL } from '../_components/constantes';
+import { Duvidas } from '../_components/duvidas';
+import { EfeitosDaHome } from '../_components/efeitos-da-home';
+import { Icone, Rolo, Seta, type NomeDoIcone } from '../_components/icones';
+import { NavDaHome } from '../_components/nav-da-home';
+import '../home.css';
 
 /**
  * Home pública (`/`). Fica fora de `app/(public)` de propósito: tem navegação e rodapé
@@ -18,6 +18,8 @@ import './home.css';
  * Esta página é Server Component; o que é interativo mora em `_components/` como client.
  */
 export const metadata: Metadata = {
+  // Prévia: a home oficial é app/(public)/page.tsx. Fora do Google para não competir com ela.
+  robots: { index: false, follow: false },
   title: { absolute: 'Be4Hope · Cuidar é o maior presente que você pode dar para quem ama' },
   description:
     'Acolhimento, consulta médica e acesso a tratamentos com Medicina Endocanabinoide para quem precisa, com até 80% de desconto ou de graça, conforme a triagem. ONG desde 2002.',
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
     title: 'Be4Hope · Cuidar é o maior presente que você pode dar para quem ama',
     description:
       'Triagem gratuita, consulta 100% on-line e acesso a tratamento com Medicina Endocanabinoide. ONG sem fins lucrativos desde 2002.',
-    url: 'https://be4hope.org',
+    url: 'https://be4hope.org/nova-home',
     type: 'website',
     locale: 'pt_BR',
   },
