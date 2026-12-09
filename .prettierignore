@@ -16,3 +16,10 @@ docs/decisoes-visuais/*.html
 # desta linha; ignorá-los não esconde dívida, tira do portão um arquivo que ninguém escreve.
 # Acrescentado em 25/08/2026, quando a migration 0024 empurrou o teto pela terceira vez.
 db/migrations/meta/*.json
+
+# Nova home em prévia (/nova-home): os .min.js do vendor são bibliotecas de TERCEIROS já
+# minificadas (GSAP, ScrollTrigger, Lenis), e o HTML é uma página autocontida com imagens e
+# vídeo em base64 — artefato entregue pronto, não código escrito aqui. Formatá-los incharia o
+# diff em milhares de linhas sem mudar nada. Acrescentado em 09/12/2026.
+public/nova-home/vendor/
+app/nova-home/nova-home.html
