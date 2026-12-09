@@ -688,7 +688,7 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         });
         const A = T[a];
         const B = T[b];
-        const tm = tempo * 0.002;
+        const tm = tempo * 0.001;
         const bal = a === 0 && b === 0 ? 18 : 5.5;
         g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.clearRect(0, 0, W, H);
