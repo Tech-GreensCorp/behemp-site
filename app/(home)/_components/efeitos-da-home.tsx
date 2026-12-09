@@ -269,36 +269,39 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
             },
           },
         });
-        $$('.step', trilho).forEach((s) => {
-          const ic = s.querySelector('.ico');
-          if (ic)
-            gsap.from(ic, {
-              rotate: -90,
-              scale: 0.4,
-              ease: 'back.out(2)',
-              duration: 0.8,
-              scrollTrigger: {
-                trigger: s,
-                containerAnimation: htl,
-                start: 'left 85%',
-                toggleActions: 'play none none reverse',
-              },
+        // Cada cartão entra girado e endireita conforme avança na tela. A conta é feita aqui,
+        // e não com um ScrollTrigger por cartão, porque os últimos nunca chegavam ao ponto
+        // final antes de o trilho acabar e ficavam tortos; e o ícone dos que já nasciam
+        // visíveis ficava preso no tamanho inicial. O trajeto é reescalado para que todo
+        // cartão fique reto, com o ícone inteiro, no fim da rolagem.
+        const passos = $$('.step', trilho);
+        const suave = gsap.parseEase('power2.out');
+        const endireitar = () => {
+          const vw = window.innerWidth;
+          const faixa = vw * 0.35;
+          const xAtual = Number(gsap.getProperty(trilho, 'x')) || 0;
+          const xFinal = -distancia();
+          passos.forEach((p) => {
+            const t = (x: number) => (vw - (p.offsetLeft + x)) / faixa;
+            const noFim = Math.min(1, Math.max(t(xFinal), 0.0001));
+            const k = gsap.utils.clamp(0, 1, t(xAtual) / noFim);
+            gsap.set(p, {
+              rotateY: -25 * (1 - k),
+              z: -80 * (1 - k),
+              opacity: 0.5 + 0.5 * k,
+              transformPerspective: 900,
             });
-          gsap.from(s, {
-            rotateY: -25,
-            z: -80,
-            opacity: 0.5,
-            transformPerspective: 900,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: s,
-              containerAnimation: htl,
-              start: 'left 100%',
-              end: 'left 65%',
-              scrub: true,
-            },
+            const ic = p.querySelector('.ico');
+            if (ic) {
+              const e = suave(k);
+              gsap.set(ic, { rotate: -90 * (1 - e), scale: 0.4 + 0.6 * e });
+            }
           });
-        });
+        };
+        htl.eventCallback('onUpdate', endireitar);
+        endireitar();
+        ScrollTrigger.addEventListener('refresh', endireitar);
+        return () => ScrollTrigger.removeEventListener('refresh', endireitar);
       });
       mm.add('(min-width: 861px)', () => {
         const cartoes = $$('.scard');
@@ -383,13 +386,6 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         duration: 1.6,
         ease: 'elastic.out(1,0.6)',
         scrollTrigger: { trigger: '.final2', start: 'top 70%', once: true },
-      });
-      gsap.from('.wordmark span', {
-        yPercent: 100,
-        duration: 1.4,
-        stagger: 0.05,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '.wordmark', start: 'top 95%', once: true },
       });
     }, raiz);
 
