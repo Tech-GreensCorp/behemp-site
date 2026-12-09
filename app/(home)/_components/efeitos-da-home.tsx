@@ -688,8 +688,9 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         });
         const A = T[a];
         const B = T[b];
-        const tm = tempo * 0.001;
-        const bal = a === 0 && b === 0 ? 18 : 5.5;
+        // No celular o mesmo balanço ocupa uma fração maior da tela: mais lento e mais curto.
+        const tm = tempo * (mob ? 0.0006 : 0.001);
+        const bal = (a === 0 && b === 0 ? 18 : 5.5) * (mob ? 0.6 : 1);
         g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.clearRect(0, 0, W, H);
         // Régua dos anos.
