@@ -26,12 +26,6 @@ const isPublicRoute = createRouteMatcher([
   '/simulador',
   '/politica-de-privacidade',
   '/termos-de-uso',
-  /**
-   * Nova home em prévia — página estática (app/nova-home/route.ts), sem dado de paciente.
-   * Pública como a home: sem esta linha o Clerk mandaria o visitante para o login.
-   * Os scripts dela (public/nova-home/vendor/*.js) já passam fora do matcher.
-   */
-  '/nova-home',
   '/redirect',
   /**
    * P4 — a tela que pergunta se o paciente já tem conta (fluxo Greens 3, recompra).
