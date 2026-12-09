@@ -94,7 +94,7 @@ const HISTORIAS = [
     inicial: 'R',
     nome: 'Rita L., 39',
     contexto: 'Curitiba · atendimento',
-    foto: '/home/familia-sofa.webp',
+    foto: '/home/historia-rita-5.webp',
     posicao: undefined,
   },
   {
@@ -103,7 +103,7 @@ const HISTORIAS = [
     inicial: 'J',
     nome: 'João P., 52',
     contexto: 'São Paulo · jornada',
-    foto: '/home/historia-3.webp',
+    foto: '/home/historia-mae-e-filha.webp',
     posicao: 'center 20%',
   },
 ] as const;
@@ -200,10 +200,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="scroll-hint" aria-hidden="true">
-            <span>role</span>
-            <i />
           </div>
         </section>
 
@@ -731,11 +727,6 @@ export default function Home() {
                 <li>São Paulo, SP · Brasil</li>
               </ul>
             </div>
-          </div>
-          <div className="wordmark" aria-hidden="true">
-            {'be.4hope'.split('').map((c, i) => (
-              <span key={i}>{c}</span>
-            ))}
           </div>
           <div className="bar">
             <span>© 2026 Fundação Be4Hope · ONG sem fins lucrativos</span>
