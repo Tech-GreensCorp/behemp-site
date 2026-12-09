@@ -26,6 +26,8 @@ const isPublicRoute = createRouteMatcher([
   '/simulador',
   '/politica-de-privacidade',
   '/termos-de-uso',
+  /** Prévia da nova home (app/(home)/nova-home), sem dado de paciente. */
+  '/nova-home',
   '/redirect',
   /**
    * P4 — a tela que pergunta se o paciente já tem conta (fluxo Greens 3, recompra).
