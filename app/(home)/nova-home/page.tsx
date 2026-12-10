@@ -354,10 +354,17 @@ export default function Home() {
                   Da triagem até a <em className="acc">sua casa.</em>
                 </h2>
               </div>
-              <p>
-                Seis etapas, sem burocracia. Uma pessoa da nossa equipe acompanha você do primeiro
-                contato ao tratamento.
-              </p>
+              <div className="j-intro">
+                <p>
+                  Seis etapas, <strong>sem burocracia.</strong> Uma pessoa da nossa equipe acompanha
+                  você do primeiro contato ao tratamento.
+                </p>
+                <ul>
+                  <li>6 etapas</li>
+                  <li>Consulta on-line</li>
+                  <li>Acompanhamento humano</li>
+                </ul>
+              </div>
             </div>
             <div className="track" id="track">
               {ETAPAS.map((e, i) => (

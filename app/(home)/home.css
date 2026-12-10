@@ -733,6 +733,38 @@ html.lenis body {
 .nh .journey .sec-head {
   margin-bottom: 40px;
 }
+.nh .journey .j-intro {
+  max-width: 420px;
+  padding-left: 22px;
+  border-left: 2px solid var(--orange);
+}
+.nh .journey .j-intro p {
+  max-width: none;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.nh .journey .j-intro strong {
+  color: var(--orange);
+  font-weight: 600;
+}
+.nh .journey .j-intro ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nh .journey .j-intro li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(234, 84, 41, 0.18);
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
 .nh .track {
   position: relative;
   display: flex;
