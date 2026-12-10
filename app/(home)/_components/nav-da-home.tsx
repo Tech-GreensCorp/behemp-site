@@ -23,14 +23,53 @@ export function NavDaHome() {
     const nav = navRef.current;
     if (!nav) return;
     let ultimoY = 0;
+
+    // A barra não tem fundo: descobre se o que está atrás dela é claro ou escuro,
+    // para as palavras trocarem de cor e continuarem legíveis.
+    const luminancia = (cor: string) => {
+      const m = cor.match(/[\d.]+/g);
+      if (!m || (m[3] !== undefined && Number(m[3]) < 0.35)) return -1;
+      return (0.2126 * Number(m[0]) + 0.7152 * Number(m[1]) + 0.0722 * Number(m[2])) / 255;
+    };
+    const SECOES_ESCURAS =
+      '.tales, .data, .film, .final2, .foot, .scard.c1, .scard.c3, .step.final';
+    const tomEm = (x: number, y: number) => {
+      let el: Element | null | undefined = document
+        .elementsFromPoint(x, y)
+        .find((e) => !nav.contains(e) && !e.classList.contains('grain'));
+      if (el?.closest(SECOES_ESCURAS)) return 0.1;
+      while (el && el !== document.documentElement) {
+        if (/^(VIDEO|CANVAS|IMG)$/.test(el.tagName)) return 0.2;
+        const l = luminancia(getComputedStyle(el).backgroundColor);
+        if (l >= 0) return l;
+        el = el.parentElement;
+      }
+      return 1;
+    };
+    let quadro = 0;
+    const atualizarTom = () => {
+      if (quadro) return;
+      quadro = requestAnimationFrame(() => {
+        quadro = 0;
+        const y = nav.getBoundingClientRect().bottom - 18;
+        const l = (tomEm(window.innerWidth * 0.3, y) + tomEm(window.innerWidth * 0.5, y)) / 2;
+        nav.classList.toggle('on-dark', l < 0.45);
+      });
+    };
+
     const aoRolar = () => {
       const y = window.scrollY;
       nav.classList.toggle('is-scrolled', y > 30);
       nav.classList.toggle('is-hidden', y > 400 && y > ultimoY && !abertoRef.current);
       ultimoY = y;
+      atualizarTom();
     };
     window.addEventListener('scroll', aoRolar, { passive: true });
-    return () => window.removeEventListener('scroll', aoRolar);
+    atualizarTom();
+    return () => {
+      window.removeEventListener('scroll', aoRolar);
+      cancelAnimationFrame(quadro);
+    };
   }, []);
 
   const fechar = () => setAberto(false);

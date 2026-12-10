@@ -17,6 +17,13 @@ import '../home.css';
  *
  * Esta página é Server Component; o que é interativo mora em `_components/` como client.
  */
+const INDICE_DOS_NUMEROS = [
+  { valor: '8.000+', rotulo: 'pacientes' },
+  { valor: '26', rotulo: 'estados' },
+  { valor: '24', rotulo: 'anos' },
+  { valor: 'ONG', rotulo: 'sem fins lucrativos' },
+] as const;
+
 export const metadata: Metadata = {
   // Prévia: a home oficial é app/(public)/page.tsx. Fora do Google para não competir com ela.
   robots: { index: false, follow: false },
@@ -169,14 +176,16 @@ export default function Home() {
             <div className="orb-stage" id="stageC">
               <div className="orb-tilt">
                 <span className="orb-ring" aria-hidden="true" />
-                <div className="orb">
+                <div className="orb" />
+                {/* Foto recortada fora do .orb: a cabeça passa da borda de cima do círculo (máscara no CSS) */}
+                <div className="orb-pop">
                   <Image
-                    src="/home/hero-voluntaria.webp"
+                    src="/home/hero-voluntaria-recorte.webp"
                     unoptimized
-                    width={494}
-                    height={506}
+                    width={900}
+                    height={1588}
                     priority
-                    sizes="(max-width: 900px) 360px, 480px"
+                    sizes="(max-width: 900px) 250px, 330px"
                     alt="Voluntária da Be4Hope de moletom laranja sorrindo"
                   />
                 </div>
@@ -264,6 +273,21 @@ export default function Home() {
                   Tudo o que fazemos existe para ampliar o acesso a tratamento de quem mais precisa.
                 </p>
               </div>
+              {/* Só no computador: índice clicável dos números e o convite no espaço livre. */}
+              <div className="data-foot">
+                <nav className="data-index" aria-label="Números da Be4Hope">
+                  {INDICE_DOS_NUMEROS.map((n, i) => (
+                    <button key={n.valor} type="button" data-k={i + 1}>
+                      <b>{n.valor}</b>
+                      <span>{n.rotulo}</span>
+                    </button>
+                  ))}
+                </nav>
+                <a href="#comecar" className="btn data-cta">
+                  <Rolo>Agendar triagem gratuita</Rolo>
+                  <Seta />
+                </a>
+              </div>
               <div className="steps-dots" aria-hidden="true">
                 <span className="on" />
                 <span />
@@ -302,8 +326,8 @@ export default function Home() {
           <div className="film" id="film">
             <div className="frame">
               <video
-                src="/home/filme.mp4"
-                poster="/home/filme-poster.webp"
+                src="/home/filme-criancas.mp4"
+                poster="/home/filme-criancas-poster.webp"
                 muted
                 autoPlay
                 loop
@@ -332,10 +356,34 @@ export default function Home() {
                   Da triagem até a <em className="acc">sua casa.</em>
                 </h2>
               </div>
-              <p>
-                Seis etapas, sem burocracia. Uma pessoa da nossa equipe acompanha você do primeiro
-                contato ao tratamento.
-              </p>
+              <div className="j-intro">
+                <p className="j-lead">
+                  Seis etapas, <em>sem burocracia.</em>
+                </p>
+                <p className="j-sub">
+                  Uma pessoa da nossa equipe acompanha você do primeiro contato ao tratamento.
+                </p>
+                <ul>
+                  <li>
+                    <Icone nome="calendario" />
+                    <span>
+                      <b>06</b> etapas
+                    </span>
+                  </li>
+                  <li>
+                    <Icone nome="estetoscopio" />
+                    <span>
+                      Consulta <b>on-line</b>
+                    </span>
+                  </li>
+                  <li>
+                    <Icone nome="coracao" />
+                    <span>
+                      Gente de <b>verdade</b>
+                    </span>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div className="track" id="track">
               {ETAPAS.map((e, i) => (
