@@ -600,6 +600,21 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         },
       });
 
+      // Índice clicável: leva direto ao trecho "parado" de cada número.
+      const indice = $$<HTMLButtonElement>('.data-index button', dados);
+      indice.forEach((botao) =>
+        ouvir(botao, 'click', () => {
+          const k = Number(botao.dataset.k);
+          const meio = (pausas[k][0] + pausas[k][1]) / 2;
+          const y =
+            dados.getBoundingClientRect().top +
+            window.scrollY +
+            meio * (dados.offsetHeight - window.innerHeight);
+          if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+          else window.scrollTo({ top: y, behavior: 'smooth' });
+        }),
+      );
+
       let mx = -9999,
         my = -9999,
         visivel = false,
@@ -664,6 +679,7 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         atual = k;
         paineis.forEach((p, i) => p.classList.toggle('on', i === k));
         pontos.forEach((d, i) => d.classList.toggle('on', i === k));
+        indice.forEach((b) => b.classList.toggle('on', Number(b.dataset.k) === k));
         if (etapa) etapa.textContent = `0${k} / 04`;
       };
 

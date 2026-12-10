@@ -17,6 +17,13 @@ import '../home.css';
  *
  * Esta página é Server Component; o que é interativo mora em `_components/` como client.
  */
+const INDICE_DOS_NUMEROS = [
+  { valor: '8.000+', rotulo: 'pacientes' },
+  { valor: '26', rotulo: 'estados' },
+  { valor: '24', rotulo: 'anos' },
+  { valor: 'ONG', rotulo: 'sem fins lucrativos' },
+] as const;
+
 export const metadata: Metadata = {
   // Prévia: a home oficial é app/(public)/page.tsx. Fora do Google para não competir com ela.
   robots: { index: false, follow: false },
@@ -263,6 +270,21 @@ export default function Home() {
                 <p>
                   Tudo o que fazemos existe para ampliar o acesso a tratamento de quem mais precisa.
                 </p>
+              </div>
+              {/* Só no computador: índice clicável dos números e o convite no espaço livre. */}
+              <div className="data-foot">
+                <nav className="data-index" aria-label="Números da Be4Hope">
+                  {INDICE_DOS_NUMEROS.map((n, i) => (
+                    <button key={n.valor} type="button" data-k={i + 1}>
+                      <b>{n.valor}</b>
+                      <span>{n.rotulo}</span>
+                    </button>
+                  ))}
+                </nav>
+                <a href="#comecar" className="btn data-cta">
+                  <Rolo>Agendar triagem gratuita</Rolo>
+                  <Seta />
+                </a>
               </div>
               <div className="steps-dots" aria-hidden="true">
                 <span className="on" />
