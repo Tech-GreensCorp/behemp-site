@@ -324,8 +324,8 @@ export default function Home() {
           <div className="film" id="film">
             <div className="frame">
               <video
-                src="/home/filme.mp4"
-                poster="/home/filme-poster.webp"
+                src="/home/filme-criancas.mp4"
+                poster="/home/filme-criancas-poster.webp"
                 muted
                 autoPlay
                 loop

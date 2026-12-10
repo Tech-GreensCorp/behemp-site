@@ -693,7 +693,18 @@ html.lenis body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(26, 22, 18, 0) 40%, rgba(26, 22, 18, 0.55));
+  background: linear-gradient(
+    180deg,
+    rgba(26, 22, 18, 0.12) 0%,
+    rgba(26, 22, 18, 0) 28%,
+    rgba(26, 22, 18, 0.38) 58%,
+    rgba(26, 22, 18, 0.78) 100%
+  );
+}
+/* vídeo claro (crianças no campo): sombra leve para a legenda branca ficar legível */
+.nh .film .cap h3,
+.nh .film .cap p {
+  text-shadow: 0 2px 28px rgba(26, 22, 18, 0.45);
 }
 .nh .film .cap {
   position: absolute;
