@@ -734,36 +734,82 @@ html.lenis body {
   margin-bottom: 40px;
 }
 .nh .journey .j-intro {
-  max-width: 420px;
-  padding-left: 22px;
-  border-left: 2px solid var(--orange);
+  max-width: 500px;
 }
-.nh .journey .j-intro p {
+.nh .journey .j-intro .j-lead {
   max-width: none;
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.5;
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
-.nh .journey .j-intro strong {
+.nh .journey .j-intro .j-lead em {
+  font-style: italic;
   color: var(--orange);
-  font-weight: 600;
+}
+.nh .journey .j-intro .j-sub {
+  max-width: 44ch;
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
 }
 .nh .journey .j-intro ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 18px 0 0;
-  padding: 0;
+  row-gap: 10px;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
   list-style: none;
+  border-top: 1px solid rgba(234, 84, 41, 0.2);
 }
 .nh .journey .j-intro li {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(234, 84, 41, 0.18);
-  font-size: 12.5px;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 13.5px;
   color: var(--ink-2);
+  white-space: nowrap;
+  border-left: 1px solid rgba(234, 84, 41, 0.2);
+}
+.nh .journey .j-intro li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.nh .journey .j-intro li .ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nh .journey .j-intro li b {
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .nh .journey .sec-head {
+    flex-wrap: nowrap;
+  }
+  .nh .journey .j-intro {
+    flex-shrink: 0;
+  }
+  .nh .journey .j-intro ul {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 520px) {
+  .nh .journey .j-intro li {
+    padding: 0 12px 0 0;
+    border-left: 0;
+  }
 }
 .nh .track {
   position: relative;

@@ -355,14 +355,31 @@ export default function Home() {
                 </h2>
               </div>
               <div className="j-intro">
-                <p>
-                  Seis etapas, <strong>sem burocracia.</strong> Uma pessoa da nossa equipe acompanha
-                  você do primeiro contato ao tratamento.
+                <p className="j-lead">
+                  Seis etapas, <em>sem burocracia.</em>
+                </p>
+                <p className="j-sub">
+                  Uma pessoa da nossa equipe acompanha você do primeiro contato ao tratamento.
                 </p>
                 <ul>
-                  <li>6 etapas</li>
-                  <li>Consulta on-line</li>
-                  <li>Acompanhamento humano</li>
+                  <li>
+                    <Icone nome="calendario" />
+                    <span>
+                      <b>06</b> etapas
+                    </span>
+                  </li>
+                  <li>
+                    <Icone nome="estetoscopio" />
+                    <span>
+                      Consulta <b>on-line</b>
+                    </span>
+                  </li>
+                  <li>
+                    <Icone nome="coracao" />
+                    <span>
+                      Gente de <b>verdade</b>
+                    </span>
+                  </li>
                 </ul>
               </div>
             </div>
