@@ -182,7 +182,7 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
           stagger: 0.1,
         })
         .from('.hero-c .orb', { scale: 0.4, opacity: 0, duration: 1.8 }, 0.1)
-        .from('.hero-c .orb img', { yPercent: 40, duration: 1.6 }, 0.3)
+        .from('.hero-c .orb-pop img', { yPercent: 25, opacity: 0, duration: 1.6 }, 0.3)
         .from('.hero-c .orb-ring', { scale: 0.7, opacity: 0, duration: 1.6 }, 0.2)
         .from(
           '.hero-c .gchip',
@@ -224,6 +224,8 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
       const mm = gsap.matchMedia();
       mm.add({ d: '(min-width: 768px)', m: '(max-width: 767px)' }, (c) => {
         const desk = Boolean(c.conditions?.d);
+        // No celular o vídeo aparece inteiro (16:9) num cartão, sem círculo nem tela fixa: ver home.css.
+        if (!desk) return;
         gsap
           .timeline({
             scrollTrigger: {
@@ -236,10 +238,11 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
           })
           .fromTo(
             '#film .frame',
-            { clipPath: desk ? 'circle(18% at 50% 50%)' : 'circle(30% at 50% 50%)' },
+            // no celular o círculo começa menor, para caber inteiro na largura da tela
+            { clipPath: desk ? 'circle(18% at 50% 50%)' : 'circle(21% at 50% 50%)' },
             { clipPath: 'circle(75% at 50% 50%)', ease: 'power2.inOut', duration: 1 },
           )
-          .fromTo('#film video', { scale: 1.25 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+          .fromTo('#film video', { scale: desk ? 1.25 : 1.08 }, { scale: 1, ease: 'none', duration: 1 }, 0)
           .from('#film .cap > *', { y: 40, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.6);
       });
       mm.add('(min-width: 768px)', () => {

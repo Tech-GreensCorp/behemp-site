@@ -176,14 +176,16 @@ export default function Home() {
             <div className="orb-stage" id="stageC">
               <div className="orb-tilt">
                 <span className="orb-ring" aria-hidden="true" />
-                <div className="orb">
+                <div className="orb" />
+                {/* Foto recortada fora do .orb: a cabeça passa da borda de cima do círculo (máscara no CSS) */}
+                <div className="orb-pop">
                   <Image
-                    src="/home/hero-voluntaria.webp"
+                    src="/home/hero-voluntaria-recorte.webp"
                     unoptimized
-                    width={494}
-                    height={506}
+                    width={900}
+                    height={1588}
                     priority
-                    sizes="(max-width: 900px) 360px, 480px"
+                    sizes="(max-width: 900px) 250px, 330px"
                     alt="Voluntária da Be4Hope de moletom laranja sorrindo"
                   />
                 </div>

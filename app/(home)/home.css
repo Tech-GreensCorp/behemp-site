@@ -532,12 +532,31 @@ html.lenis body {
     0 40px 80px -30px rgba(234, 84, 41, 0.65),
     inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
-.nh .hero-c .orb img {
+/* foto recortada saindo do círculo: aparece dentro do círculo OU na metade de cima,
+   então a cabeça passa da borda superior e o corpo fica cortado pelo círculo embaixo */
+.nh .hero-c .orb-pop {
   position: absolute;
-  bottom: -2%;
+  /* caixa sobe 25% acima do palco para o cabelo não ser cortado em linha reta;
+     por isso o centro do círculo fica em 60% da altura da caixa */
+  inset: -25% 0 0 0;
+  pointer-events: none;
+  -webkit-mask-image:
+    radial-gradient(closest-side circle at 50% 60%, #000 81.7%, transparent 82%),
+    linear-gradient(#000 60%, transparent 60%);
+  mask-image:
+    radial-gradient(closest-side circle at 50% 60%, #000 81.7%, transparent 82%),
+    linear-gradient(#000 60%, transparent 60%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+.nh .hero-c .orb-pop img {
+  position: absolute;
   left: 50%;
-  width: 82%;
-  transform: translateX(-50%);
+  bottom: 7.2%; /* 9% do palco, convertido para a caixa 25% mais alta */
+  width: 50%;
+  height: auto;
+  transform: translateX(-45%);
+  filter: drop-shadow(0 14px 26px rgba(120, 38, 10, 0.28));
 }
 .nh .hero-c .orb-ring {
   position: absolute;
@@ -575,11 +594,11 @@ html.lenis body {
   letter-spacing: -0.02em;
 }
 .nh .hero-c .g1 {
-  left: -4%;
+  left: 3%; /* antes -4%: em telas médias o selo encostava no "presente" do título */
   top: 16%;
 }
 .nh .hero-c .g2 {
-  right: -6%;
+  right: 0; /* antes -6%: em 1024 px saía da tela */
   top: 30%;
 }
 .nh .hero-c .g3 {
@@ -2323,12 +2342,25 @@ html.lenis body {
     grid-template-columns: 1fr;
   }
   .nh .big-cta {
-    justify-self: start;
-    margin-top: 10px;
+    justify-self: center;
+    margin-top: 30px;
+  }
+  /* Espaço abaixo do círculo para o brilho laranja terminar antes do fim da seção
+     (antes ele era cortado e formava uma linha reta), e um degradê mais longo até o rodapé. */
+  .nh .final2 {
+    padding-bottom: 110px;
+  }
+  .nh .final2::after {
+    height: 55%;
+    background: linear-gradient(to bottom, transparent, var(--moss) 75%);
   }
 }
 .nh .foot {
   border-radius: 0;
+  /* Sobe 2px por cima do fim do CTA: no iPhone o arredondamento de pixels deixava
+     aparecer uma linha clara do fundo da página entre as duas seções verdes. */
+  position: relative;
+  margin-top: -2px;
 }
 .nh .footer-gap {
   height: 0;
@@ -2355,16 +2387,18 @@ html.lenis body {
     align-items: flex-start;
     gap: 26px;
     position: absolute;
-    /* Um pouco à esquerda do alinhamento do texto, sem encostar na borda. */
-    left: max(24px, calc(var(--gut-l) - 120px));
+    /* Alinhado com o texto dos números (mesma margem esquerda). */
+    left: var(--gut-l);
     bottom: 9svh;
-    width: min(560px, 44vw);
+    width: auto;
     pointer-events: auto;
   }
   .nh .data-index {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: 100%;
+    /* colunas do tamanho do conteúdo, mais próximas entre si */
+    grid-template-columns: repeat(4, auto);
+    column-gap: 36px;
+    width: auto;
     border-top: 1px solid rgba(245, 242, 237, 0.16);
   }
   .nh .data-index button {
@@ -2373,7 +2407,7 @@ html.lenis body {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 14px 12px 4px 0;
+    padding: 14px 0 4px;
     border-top: 2px solid transparent;
     margin-top: -1px;
     color: rgba(245, 242, 237, 0.5);
@@ -2413,7 +2447,7 @@ html.lenis body {
 }
 @media (min-width: 1300px) {
   .nh .data-foot {
-    left: calc((100vw - 1240px) / 2 - 120px);
+    left: calc((100vw - 1240px) / 2 + 20px);
   }
 }
 .nh .data.is-static .data-foot {
@@ -2496,4 +2530,58 @@ html.lenis body {
 /* globals.css (até 768px) justifica todo <p>; o desenho da home é alinhado à esquerda. */
 .nh p {
   text-align: start;
+}
+
+/* celular: selos da abertura mais para baixo, para não cobrirem o rosto da foto */
+@media (max-width: 900px) {
+  .nh .hero-c .g1 {
+    top: 44%;
+    left: -2%;
+  }
+  .nh .hero-c .g2 {
+    top: 60%;
+    right: -3%;
+  }
+  .nh .hero-c .g3 {
+    bottom: 6%;
+  }
+}
+
+/* celular: o vídeo é deitado (16:9) e a tela é em pé; em tela cheia só sobrava o meio da cena.
+   Aqui ele aparece inteiro num cartão na largura da tela, e a frase vai logo abaixo. */
+@media (max-width: 767px) {
+  .nh .film {
+    height: auto;
+    margin-top: 48px;
+    padding-inline: var(--gut-l) var(--gut-r);
+  }
+  .nh .film .frame {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    clip-path: none;
+    border-radius: 22px;
+    overflow: hidden;
+    will-change: auto;
+  }
+  .nh .film .frame::after {
+    display: none;
+  }
+  .nh .film .cap {
+    position: static;
+    color: var(--ink);
+    padding: 22px 0 0;
+  }
+  .nh .film .cap h3,
+  .nh .film .cap p {
+    text-shadow: none;
+  }
+  .nh .film .cap h3 {
+    font-size: clamp(28px, 8.5vw, 40px);
+  }
+  .nh .film .cap p {
+    color: var(--ink-2);
+    text-align: center;
+    margin-inline: auto;
+  }
 }
