@@ -242,7 +242,12 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
             { clipPath: desk ? 'circle(18% at 50% 50%)' : 'circle(21% at 50% 50%)' },
             { clipPath: 'circle(75% at 50% 50%)', ease: 'power2.inOut', duration: 1 },
           )
-          .fromTo('#film video', { scale: desk ? 1.25 : 1.08 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+          .fromTo(
+            '#film video',
+            { scale: desk ? 1.25 : 1.08 },
+            { scale: 1, ease: 'none', duration: 1 },
+            0,
+          )
           .from('#film .cap > *', { y: 40, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.6);
       });
       mm.add('(min-width: 768px)', () => {
