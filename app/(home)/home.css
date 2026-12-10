@@ -1510,25 +1510,10 @@ html.lenis body {
   background: var(--ink);
   color: var(--cream);
 }
-/* Passagem suave da abertura (creme) para os números (escuro). */
-.nh .data::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: clamp(110px, 13vw, 200px);
-  pointer-events: none;
-  z-index: 3;
-  background: linear-gradient(
-    to bottom,
-    var(--cream) 0%,
-    rgba(245, 242, 237, 0.82) 18%,
-    rgba(245, 242, 237, 0.55) 38%,
-    rgba(245, 242, 237, 0.28) 60%,
-    rgba(245, 242, 237, 0.09) 82%,
-    rgba(245, 242, 237, 0) 100%
-  );
+/* Os 4 cantos arredondados, como o convite final. clip-path (e não
+   overflow:hidden) para não quebrar o position:sticky do .stick. */
+.nh .data {
+  clip-path: inset(0 round clamp(28px, 3.5vw, 44px));
 }
 .nh .data .stick {
   position: sticky;
@@ -1685,6 +1670,7 @@ html.lenis body {
 }
 .nh .data.is-static {
   height: auto;
+  clip-path: none;
 }
 .nh .data.is-static .stick {
   position: relative;
