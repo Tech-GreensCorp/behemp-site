@@ -2254,7 +2254,8 @@ html.lenis body {
     align-items: flex-start;
     gap: 26px;
     position: absolute;
-    left: var(--gut-l);
+    /* Um pouco à esquerda do alinhamento do texto, sem encostar na borda. */
+    left: max(24px, calc(var(--gut-l) - 120px));
     bottom: 9svh;
     width: min(560px, 44vw);
     pointer-events: auto;
@@ -2311,7 +2312,7 @@ html.lenis body {
 }
 @media (min-width: 1300px) {
   .nh .data-foot {
-    left: calc((100vw - 1240px) / 2 + 20px);
+    left: calc((100vw - 1240px) / 2 - 120px);
   }
 }
 .nh .data.is-static .data-foot {
@@ -2362,9 +2363,17 @@ html.lenis body {
   .nh .mesh {
     filter: blur(40px);
   }
+  /* No celular a barra mantém fundo: sem ele o logo e o menu ficam por cima do texto. */
   .nh .nav.is-scrolled {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    background: rgba(245, 242, 237, 0.97);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .nh .nav.is-scrolled .menu-btn,
+  .nh .nav.on-dark .menu-btn {
+    border-color: var(--ink);
+    color: var(--ink);
     background: transparent;
   }
   .nh .glass,
