@@ -736,34 +736,24 @@ html.lenis body {
   z-index: 1;
   margin-bottom: 40px;
 }
-/* Marca d'água: o "be." da logo, bem clarinho, atrás do título. */
+/* Marca d'água: a logo pequena repetida, bem clarinha, atrás de tudo. */
 .nh .journey .pin::before {
-  content: 'be.';
+  content: '';
   position: absolute;
-  top: clamp(40px, 4vw, 70px);
-  left: 52%;
-  transform: translateX(-50%);
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(150px, 17vw, 320px);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: rgba(234, 84, 41, 0.09);
+  inset: 0;
+  background: url('/home/marca-padrao.png') 0 0 / 200px 180px repeat;
+  opacity: 0.07;
   pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 95%);
 }
 .nh .journey .track {
   z-index: 1;
 }
 @media (max-width: 899px) {
   .nh .journey .pin::before {
-    top: 40px;
-    left: auto;
-    right: 14px;
-    transform: none;
-    font-size: 150px;
+    background-size: 160px 144px;
   }
 }
 .nh .journey .j-intro {
