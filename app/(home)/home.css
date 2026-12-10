@@ -724,6 +724,7 @@ html.lenis body {
   overflow: hidden;
 }
 .nh .journey .pin {
+  position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -731,7 +732,39 @@ html.lenis body {
   padding-block: 110px 60px;
 }
 .nh .journey .sec-head {
+  position: relative;
+  z-index: 1;
   margin-bottom: 40px;
+}
+/* Marca d'água: o "be." da logo, bem clarinho, atrás do título. */
+.nh .journey .pin::before {
+  content: 'be.';
+  position: absolute;
+  top: clamp(40px, 4vw, 70px);
+  left: 52%;
+  transform: translateX(-50%);
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(150px, 17vw, 320px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(234, 84, 41, 0.09);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+.nh .journey .track {
+  z-index: 1;
+}
+@media (max-width: 899px) {
+  .nh .journey .pin::before {
+    top: 40px;
+    left: auto;
+    right: 14px;
+    transform: none;
+    font-size: 150px;
+  }
 }
 .nh .journey .j-intro {
   max-width: 500px;
