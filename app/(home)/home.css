@@ -1510,6 +1510,26 @@ html.lenis body {
   background: var(--ink);
   color: var(--cream);
 }
+/* Passagem suave da abertura (creme) para os números (escuro). */
+.nh .data::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(110px, 13vw, 200px);
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    var(--cream) 0%,
+    rgba(245, 242, 237, 0.82) 18%,
+    rgba(245, 242, 237, 0.55) 38%,
+    rgba(245, 242, 237, 0.28) 60%,
+    rgba(245, 242, 237, 0.09) 82%,
+    rgba(245, 242, 237, 0) 100%
+  );
+}
 .nh .data .stick {
   position: sticky;
   top: 0;
