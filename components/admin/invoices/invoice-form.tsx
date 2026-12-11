@@ -28,6 +28,17 @@ interface InvoiceFormProps {
   invoice?: InvoiceCompleta;
 }
 
+// Declarado fora do InvoiceForm de propósito: se fosse definido dentro, cada tecla
+// criaria um componente novo, o React remontaria os inputs e o foco se perderia.
+function FieldRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-2 sm:grid-cols-[200px_1fr] sm:items-center">
+      <Label className="text-sm text-muted-foreground">{label}</Label>
+      {children}
+    </div>
+  );
+}
+
 export function InvoiceForm({ invoice }: InvoiceFormProps) {
   const router = useRouter();
   const isEdit = !!invoice;
@@ -178,16 +189,6 @@ export function InvoiceForm({ invoice }: InvoiceFormProps) {
       router.push('/admin/invoices');
       router.refresh();
     }
-  }
-
-  // ── Helpers de seção ──────────────────────────────────
-  function FieldRow({ label, children }: { label: string; children: React.ReactNode }) {
-    return (
-      <div className="grid gap-2 sm:grid-cols-[200px_1fr] sm:items-center">
-        <Label className="text-sm text-muted-foreground">{label}</Label>
-        {children}
-      </div>
-    );
   }
 
   return (
