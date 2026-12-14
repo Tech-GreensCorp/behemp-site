@@ -978,27 +978,127 @@ html.lenis body {
   transform-origin: left;
   transform: scaleX(0);
 }
+/* O trilho rola de lado por conta própria (setas ou dedo); a roda do mouse passa direto pela seção. */
+.nh .journey .pin {
+  min-height: 0;
+}
+.nh .track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: max(var(--gut-l), calc((100vw - 1240px) / 2 + 20px));
+  scrollbar-width: none;
+  /* espaço para a sombra dos cartões não ser cortada */
+  padding-block: 10px 50px;
+  margin-block: -10px -50px;
+  will-change: auto;
+}
+.nh .track::-webkit-scrollbar {
+  display: none;
+}
+.nh .track .step {
+  scroll-snap-align: start;
+}
+.nh .j-arrow {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 22px 26px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(26, 22, 18, 0.12),
+    0 12px 24px -16px rgba(26, 22, 18, 0.35);
+  transition:
+    transform 0.35s var(--ease),
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.35s,
+    opacity 0.25s;
+}
+.nh .j-arrow:not(.prev) {
+  padding-inline: 26px 22px;
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 16px 30px -14px rgba(234, 84, 41, 0.75);
+}
+.nh .j-arrow .ic {
+  width: 26px;
+  height: 22px;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease);
+}
+.nh .j-arrow.prev .ic {
+  transform: scaleX(-1);
+}
+.nh .j-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.nh .j-arrow.prev:hover:not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1px var(--orange),
+    0 16px 28px -16px rgba(234, 84, 41, 0.5);
+  color: var(--orange);
+}
+.nh .j-arrow:not(.prev):hover:not(:disabled) {
+  background: #f2683f;
+  box-shadow: 0 20px 34px -14px rgba(234, 84, 41, 0.85);
+}
+.nh .j-arrow:hover:not(:disabled) .ic {
+  transform: translateX(4px);
+}
+.nh .j-arrow.prev:hover:not(:disabled) .ic {
+  transform: scaleX(-1) translateX(4px);
+}
+.nh .j-arrow .ic circle {
+  transition: transform 0.35s var(--ease);
+}
+.nh .j-arrow:hover:not(:disabled) .ic circle {
+  transform: translateX(3px);
+}
+.nh .j-arrow:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.nh .j-arrow:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.nh .j-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+.nh .j-arrow:not(.prev):disabled {
+  background: rgba(26, 22, 18, 0.18);
+  box-shadow: none;
+}
 @media (max-width: 767px) {
   .nh .journey .pin {
-    min-height: 0;
     padding-block: 90px 70px;
   }
-  .nh .track {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 10px;
-    scrollbar-width: none;
-  }
-  .nh .track::-webkit-scrollbar {
-    display: none;
-  }
   .nh .step {
-    scroll-snap-align: start;
     width: 82vw;
     min-height: 340px;
   }
-  .nh .progress {
-    display: none;
+  .nh .j-arrow {
+    height: 46px;
+    padding-inline: 16px 18px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .nh .j-arrow:not(.prev) {
+    padding-inline: 18px 16px;
   }
 }
 
@@ -1186,6 +1286,13 @@ html.lenis body {
 }
 .nh .scard:nth-child(4) {
   top: 170px;
+}
+/* O último cartão desce 170px (o "top" acima) e encostava na seção de histórias.
+   Esta margem devolve o espaço entre os cartões e as histórias. */
+@media (min-width: 861px) {
+  .nh .why .stack {
+    margin-bottom: 170px;
+  }
 }
 .nh .scard .k {
   font-family: var(--f-body);
@@ -1899,12 +2006,11 @@ html.lenis body {
 /* ---------- Histórias pinadas ---------- */
 .nh .tales {
   position: relative;
-  height: 340svh;
 }
+/* Sem rolagem presa: a seção tem a altura de uma tela e as histórias trocam pelos botões. */
 .nh .tales .stick {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  min-height: 100svh;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1997,11 +2103,25 @@ html.lenis body {
   display: flex;
   gap: 12px;
   align-items: center;
+  width: 100%;
   padding: 14px;
   border-radius: 18px;
   color: rgba(245, 242, 237, 0.55);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: all 0.5s var(--ease);
   border: 1px solid transparent;
+}
+.nh .tales .who:hover:not(.on) {
+  color: rgba(245, 242, 237, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.nh .tales .who:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
 }
 .nh .tales .who .avatar {
   width: 40px;

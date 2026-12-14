@@ -93,19 +93,15 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
         if (k === historia) return;
         historia = k;
         $$('.tq blockquote').forEach((q, i) => q.classList.toggle('on', i === k));
-        $$('.tales .who').forEach((q, i) => q.classList.toggle('on', i === k));
+        $$('.tales .who').forEach((q, i) => {
+          q.classList.toggle('on', i === k);
+          q.setAttribute('aria-pressed', String(i === k));
+        });
         $$('.tales .bg img').forEach((q, i) => q.classList.toggle('on', i === k));
       };
-      ScrollTrigger.create({
-        trigger: '.tales',
-        start: 'top top',
-        end: 'bottom bottom',
-        refreshPriority: -10,
-        onUpdate: (s) => {
-          mostrarHistoria(Math.min(2, Math.floor(s.progress * 3)));
-          gsap.set('#talesBar', { scaleX: s.progress });
-        },
-      });
+      // As histórias não prendem mais a rolagem: a roda do mouse passa direto pela seção
+      // e cada nome (Maria, Rita, João) é um botão que troca a história.
+      $$('.tales .who').forEach((botao, i) => ouvir(botao, 'click', () => mostrarHistoria(i)));
 
       if (reduzir) return;
 
@@ -250,67 +246,6 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
           )
           .from('#film .cap > *', { y: 40, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.6);
       });
-      mm.add('(min-width: 768px)', () => {
-        const trilho = $('#track');
-        if (!trilho) return;
-        const passoAtual = $('#stepNow');
-        const distancia = () =>
-          trilho.scrollWidth -
-          window.innerWidth +
-          parseFloat(getComputedStyle(trilho).paddingRight);
-        const htl = gsap.to(trilho, {
-          x: () => -distancia(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.journey .pin',
-            start: 'top top',
-            end: () => '+=' + distancia(),
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (s) => {
-              gsap.set('#bar', { scaleX: s.progress });
-              if (passoAtual)
-                passoAtual.textContent = String(
-                  Math.min(6, Math.floor(s.progress * 6) + 1),
-                ).padStart(2, '0');
-            },
-          },
-        });
-        // Cada cartão entra girado e endireita conforme avança na tela. A conta é feita aqui,
-        // e não com um ScrollTrigger por cartão, porque os últimos nunca chegavam ao ponto
-        // final antes de o trilho acabar e ficavam tortos; e o ícone dos que já nasciam
-        // visíveis ficava preso no tamanho inicial. O trajeto é reescalado para que todo
-        // cartão fique reto, com o ícone inteiro, no fim da rolagem.
-        const passos = $$('.step', trilho);
-        const suave = gsap.parseEase('power2.out');
-        const endireitar = () => {
-          const vw = window.innerWidth;
-          const faixa = vw * 0.35;
-          const xAtual = Number(gsap.getProperty(trilho, 'x')) || 0;
-          const xFinal = -distancia();
-          passos.forEach((p) => {
-            const t = (x: number) => (vw - (p.offsetLeft + x)) / faixa;
-            const noFim = Math.min(1, Math.max(t(xFinal), 0.0001));
-            const k = gsap.utils.clamp(0, 1, t(xAtual) / noFim);
-            gsap.set(p, {
-              rotateY: -25 * (1 - k),
-              z: -80 * (1 - k),
-              opacity: 0.5 + 0.5 * k,
-              transformPerspective: 900,
-            });
-            const ic = p.querySelector('.ico');
-            if (ic) {
-              const e = suave(k);
-              gsap.set(ic, { rotate: -90 * (1 - e), scale: 0.4 + 0.6 * e });
-            }
-          });
-        };
-        htl.eventCallback('onUpdate', endireitar);
-        endireitar();
-        ScrollTrigger.addEventListener('refresh', endireitar);
-        return () => ScrollTrigger.removeEventListener('refresh', endireitar);
-      });
       mm.add('(min-width: 861px)', () => {
         const cartoes = $$('.scard');
         cartoes.forEach((cartao, i) => {
@@ -410,6 +345,39 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
       },
       { passive: true },
     );
+
+    // "Como funciona": o trilho de etapas não prende mais a rolagem da página. A roda do mouse
+    // passa direto pela seção, e os cartões andam pelas setas (ou pelo dedo no celular).
+    const trilho = $('#track');
+    if (trilho) {
+      const voltar = $<HTMLButtonElement>('#trackPrev');
+      const avancar = $<HTMLButtonElement>('#trackNext');
+      const passoAtual = $('#stepNow');
+      const barra = $('#bar');
+      const passos = $$('.step', trilho);
+      const largura = () => {
+        const p = passos[0];
+        return p ? p.offsetWidth + parseFloat(getComputedStyle(trilho).columnGap || '22') : 300;
+      };
+      const marcar = () => {
+        const max = trilho.scrollWidth - trilho.clientWidth;
+        const prog = max > 0 ? trilho.scrollLeft / max : 0;
+        if (barra) barra.style.transform = `scaleX(${Math.max(prog, 1 / passos.length)})`;
+        if (passoAtual) {
+          const i = Math.round(trilho.scrollLeft / largura()) + 1;
+          passoAtual.textContent = String(clamp(i, 1, passos.length)).padStart(2, '0');
+        }
+        if (voltar) voltar.disabled = trilho.scrollLeft <= 2;
+        if (avancar) avancar.disabled = trilho.scrollLeft >= max - 2;
+      };
+      const mover = (dir: number) =>
+        trilho.scrollBy({ left: dir * largura(), behavior: reduzir ? 'auto' : 'smooth' });
+      if (voltar) ouvir(voltar, 'click', () => mover(-1));
+      if (avancar) ouvir(avancar, 'click', () => mover(1));
+      ouvir(trilho, 'scroll', marcar, { passive: true });
+      ouvir(window, 'resize', marcar);
+      marcar();
+    }
 
     const atualizar = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(atualizar);

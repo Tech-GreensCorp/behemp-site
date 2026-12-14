@@ -63,6 +63,15 @@ const CAMINHOS = {
     </>
   ),
   menu: <path d="M4 8h16M4 16h16" />,
+  chevron: <path d="m9.5 6 6 6-6 6" />,
+  /* Seta da marca: o ponto do logo "be." puxando a seta. */
+  setaMarca: (
+    <>
+      <circle cx="4" cy="12" r="2.4" fill="currentColor" stroke="none" />
+      <path d="M9.5 12h11" />
+      <path d="M15.5 6.5 21 12l-5.5 5.5" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type NomeDoIcone = keyof typeof CAMINHOS;
