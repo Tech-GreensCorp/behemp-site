@@ -222,7 +222,6 @@ export default function Home() {
                 <span>
                   A Be4Hope em <b>números</b>
                 </span>
-                <span id="dataStep">00 / 04</span>
               </div>
               <div className="panel intro on">
                 <span className="k">Role para ver</span>
@@ -418,11 +417,29 @@ export default function Home() {
             </div>
             <div className="wrap">
               <div className="progress">
-                <span id="stepNow">01</span>
+                <button
+                  type="button"
+                  className="j-arrow prev"
+                  id="trackPrev"
+                  aria-label="Etapa anterior"
+                  aria-controls="track"
+                >
+                  <Icone nome="setaMarca" />
+                  <span>Anterior</span>
+                </button>
                 <span className="bar">
                   <i id="bar" />
                 </span>
-                <span>06</span>
+                <button
+                  type="button"
+                  className="j-arrow"
+                  id="trackNext"
+                  aria-label="Próxima etapa"
+                  aria-controls="track"
+                >
+                  <span>Próxima</span>
+                  <Icone nome="setaMarca" />
+                </button>
               </div>
             </div>
           </div>
@@ -513,10 +530,11 @@ export default function Home() {
                 </div>
                 <div className="media">
                   <Image
-                    src="/home/familia-sofa.webp"
+                    src="/home/medicas-consulta.webp"
                     fill
+                    unoptimized
                     sizes="(max-width: 860px) 100vw, 560px"
-                    alt="Família rindo junta no sofá de casa"
+                    alt="Duas médicas conversando com uma menina durante a consulta"
                   />
                 </div>
               </article>
@@ -564,10 +582,11 @@ export default function Home() {
                 </div>
                 <div className="media">
                   <Image
-                    src="/home/familia-ar-livre.webp"
+                    src="/home/medica-atendimento-casa.webp"
                     fill
+                    unoptimized
                     sizes="(max-width: 860px) 100vw, 560px"
-                    alt="Família brincando ao ar livre em frente de casa"
+                    alt="Médica atendendo uma menina em casa, com a mãe ao lado"
                   />
                 </div>
               </article>
@@ -611,13 +630,19 @@ export default function Home() {
                 <div>
                   <div className="who-list">
                     {HISTORIAS.map((h, i) => (
-                      <div key={h.nome} className={i === 0 ? 'who on' : 'who'}>
+                      <button
+                        key={h.nome}
+                        type="button"
+                        className={i === 0 ? 'who on' : 'who'}
+                        aria-pressed={i === 0}
+                        aria-label={`Ver a história de ${h.nome}`}
+                      >
                         <span className="avatar">{h.inicial}</span>
                         <span>
                           <b>{h.nome}</b>
                           <small>{h.contexto}</small>
                         </span>
-                      </div>
+                      </button>
                     ))}
                   </div>
                   <div className="rate">
@@ -631,7 +656,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <span className="bar" id="talesBar" />
           </div>
         </section>
 
