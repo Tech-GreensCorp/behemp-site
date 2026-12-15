@@ -346,8 +346,12 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
       { passive: true },
     );
 
-    // "Como funciona": o trilho de etapas não prende mais a rolagem da página. A roda do mouse
-    // passa direto pela seção, e os cartões andam pelas setas (ou pelo dedo no celular).
+    // "Como funciona": o trilho de etapas não prende a rolagem da página. Os cartões andam pelas
+    // setas, pelo dedo (arrastar de lado) ou pelo trackpad (gesto horizontal).
+    //
+    // O trilho NÃO usa a rolagem do navegador: anda por transform. A rolagem nativa com
+    // scroll-snap no Safari do iPhone parava no meio, passava das pontas e se perdia com cliques
+    // rápidos. Com transform, a posição é sempre a etapa guardada em `indice`, e nada a contesta.
     const trilho = $('#track');
     if (trilho) {
       const voltar = $<HTMLButtonElement>('#trackPrev');
@@ -355,28 +359,114 @@ export function EfeitosDaHome({ raizId }: { raizId: string }) {
       const passoAtual = $('#stepNow');
       const barra = $('#bar');
       const passos = $$('.step', trilho);
-      const largura = () => {
-        const p = passos[0];
-        return p ? p.offsetWidth + parseFloat(getComputedStyle(trilho).columnGap || '22') : 300;
+      let indice = 0;
+
+      // Quanto o conteúdo passa da largura do trilho (os cartões mais o recuo da direita).
+      const limite = () => {
+        const fimDoUltimo = passos.length
+          ? passos[passos.length - 1].offsetLeft + passos[passos.length - 1].offsetWidth
+          : 0;
+        const recuo = parseFloat(getComputedStyle(trilho).paddingRight) || 0;
+        return Math.max(0, fimDoUltimo + recuo - trilho.clientWidth);
       };
-      const marcar = () => {
-        const max = trilho.scrollWidth - trilho.clientWidth;
-        const prog = max > 0 ? trilho.scrollLeft / max : 0;
+      const posicaoDe = (i: number) => {
+        const p = passos[i];
+        return p && passos[0] ? clamp(p.offsetLeft - passos[0].offsetLeft, 0, limite()) : 0;
+      };
+      // Última etapa que ainda muda a posição: as do fim podem caber todas na tela de uma vez.
+      const ultimo = () => {
+        const max = limite();
+        const i = passos.findIndex((_, k) => posicaoDe(k) >= max - 1);
+        return i < 0 ? passos.length - 1 : i;
+      };
+      const pintar = (desloc: number, animado: boolean) => {
+        trilho.style.transition = animado && !reduzir ? 'transform 0.45s var(--ease)' : 'none';
+        trilho.style.transform = `translate3d(${-desloc}px,0,0)`;
+      };
+      const ir = (i: number, animado = true) => {
+        const fim = ultimo();
+        indice = clamp(i, 0, fim);
+        pintar(posicaoDe(indice), animado);
+        const max = limite();
+        const prog = max > 0 ? posicaoDe(indice) / max : 0;
         if (barra) barra.style.transform = `scaleX(${Math.max(prog, 1 / passos.length)})`;
-        if (passoAtual) {
-          const i = Math.round(trilho.scrollLeft / largura()) + 1;
-          passoAtual.textContent = String(clamp(i, 1, passos.length)).padStart(2, '0');
-        }
-        if (voltar) voltar.disabled = trilho.scrollLeft <= 2;
-        if (avancar) avancar.disabled = trilho.scrollLeft >= max - 2;
+        // No fim, a contagem mostra a última etapa, mesmo quando ela entrou junto com outras.
+        const mostrado = indice >= fim ? passos.length : indice + 1;
+        if (passoAtual) passoAtual.textContent = String(mostrado).padStart(2, '0');
+        if (voltar) voltar.disabled = indice <= 0;
+        if (avancar) avancar.disabled = indice >= fim;
       };
-      const mover = (dir: number) =>
-        trilho.scrollBy({ left: dir * largura(), behavior: reduzir ? 'auto' : 'smooth' });
-      if (voltar) ouvir(voltar, 'click', () => mover(-1));
-      if (avancar) ouvir(avancar, 'click', () => mover(1));
-      ouvir(trilho, 'scroll', marcar, { passive: true });
-      ouvir(window, 'resize', marcar);
-      marcar();
+
+      if (voltar) ouvir(voltar, 'click', () => ir(indice - 1));
+      if (avancar) ouvir(avancar, 'click', () => ir(indice + 1));
+      ouvir(window, 'resize', () => ir(indice, false));
+
+      // Dedo: segue o arraste de lado e, ao soltar, vai para a etapa vizinha (ou volta).
+      // Arraste mais vertical que horizontal é rolagem da página e fica com o navegador.
+      let x0 = 0;
+      let y0 = 0;
+      let dx = 0;
+      let eixo: '' | 'x' | 'y' = '';
+      ouvir(
+        trilho,
+        'touchstart',
+        (e: TouchEvent) => {
+          const t = e.touches[0];
+          if (!t) return;
+          x0 = t.clientX;
+          y0 = t.clientY;
+          dx = 0;
+          eixo = '';
+        },
+        { passive: true },
+      );
+      ouvir(
+        trilho,
+        'touchmove',
+        (e: TouchEvent) => {
+          const t = e.touches[0];
+          if (!t) return;
+          const mx = t.clientX - x0;
+          const my = t.clientY - y0;
+          if (!eixo && Math.abs(mx) + Math.abs(my) > 8) {
+            eixo = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+          }
+          if (eixo !== 'x') return;
+          e.preventDefault();
+          dx = mx;
+          // Nas pontas, o arraste resiste (anda um terço) em vez de passar do limite.
+          const max = limite();
+          let d = posicaoDe(indice) - dx;
+          if (d < 0) d /= 3;
+          else if (d > max) d = max + (d - max) / 3;
+          pintar(d, false);
+        },
+        { passive: false },
+      );
+      ouvir(trilho, 'touchend', () => {
+        if (eixo !== 'x') return;
+        const minimo = Math.min(60, (passos[0]?.offsetWidth ?? 300) * 0.2);
+        ir(dx < -minimo ? indice + 1 : dx > minimo ? indice - 1 : indice);
+        eixo = '';
+      });
+
+      // Trackpad: um gesto horizontal anda uma etapa; a pausa evita pular várias de uma vez.
+      let pausa = 0;
+      ouvir(
+        trilho,
+        'wheel',
+        (e: WheelEvent) => {
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+          e.preventDefault();
+          const agora = performance.now();
+          if (agora < pausa) return;
+          pausa = agora + 450;
+          ir(indice + (e.deltaX > 0 ? 1 : -1));
+        },
+        { passive: false },
+      );
+
+      ir(0, false);
     }
 
     const atualizar = () => ScrollTrigger.refresh();

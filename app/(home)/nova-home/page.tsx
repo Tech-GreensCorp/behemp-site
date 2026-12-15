@@ -462,12 +462,12 @@ export default function Home() {
               </p>
               <Image
                 className="product"
-                src="/home/produto-frasco.webp"
+                src="/home/produto-gotas-recorte.webp"
                 unoptimized
-                width={500}
-                height={500}
+                width={2262}
+                height={2123}
                 sizes="300px"
-                alt="Frasco conta-gotas e caixa de produto vendido sob prescrição"
+                alt="Frasco, caixa, seringa dosadora e conta-gotas de produto vendido sob prescrição médica"
               />
             </div>
             <Condicoes />
@@ -504,14 +504,14 @@ export default function Home() {
                     receber o produto sem custo.
                   </p>
                 </div>
-                <div className="media">
+                <div className="media media-branca">
                   <Image
-                    src="/home/produto-frasco.webp"
+                    src="/home/produto-gotas.webp"
                     unoptimized
-                    width={500}
-                    height={500}
+                    width={2168}
+                    height={1874}
                     sizes="400px"
-                    alt="Produto com Medicina Endocanabinoide"
+                    alt="Frasco, caixa, seringa dosadora e conta-gotas de produto vendido sob prescrição médica"
                   />
                 </div>
               </article>

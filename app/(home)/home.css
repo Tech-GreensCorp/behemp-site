@@ -978,26 +978,24 @@ html.lenis body {
   transform-origin: left;
   transform: scaleX(0);
 }
-/* O trilho rola de lado por conta própria (setas ou dedo); a roda do mouse passa direto pela seção. */
+/* O trilho anda de lado por transform (setas, dedo ou trackpad), sem rolagem própria: a rolagem
+   nativa com scroll-snap se perdia no Safari do iPhone. A .journey (overflow: hidden) recorta o
+   que fica fora da tela. A roda do mouse passa direto pela seção. */
 .nh .journey .pin {
   min-height: 0;
 }
 .nh .track {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline-start: max(var(--gut-l), calc((100vw - 1240px) / 2 + 20px));
-  scrollbar-width: none;
-  /* espaço para a sombra dos cartões não ser cortada */
-  padding-block: 10px 50px;
-  margin-block: -10px -50px;
-  will-change: auto;
-}
-.nh .track::-webkit-scrollbar {
-  display: none;
+  overflow: visible;
+  /* o dedo na vertical continua rolando a página; o arraste de lado fica com o trilho */
+  touch-action: pan-y;
+  will-change: transform;
 }
 .nh .track .step {
-  scroll-snap-align: start;
+  /* No Safari do iPhone, preserve-3d (do .tilt) faz o overflow:hidden não recortar o número
+     gigante de fundo (.bg-n), e o que vaza aumenta a largura rolável: a última etapa
+     passava do fim e sobrava espaço vazio. Os cartões não usam profundidade 3D. */
+  transform-style: flat;
+  contain: paint;
 }
 .nh .j-arrow {
   flex: none;
@@ -1342,6 +1340,13 @@ html.lenis body {
   width: 72%;
   height: auto;
   inset: auto;
+}
+/* Foto do produto com fundo branco: o quadro acompanha, sem recorte visível. */
+.nh .scard.c1 .media.media-branca {
+  background: var(--white);
+}
+.nh .scard.c1 .media.media-branca img {
+  width: 90%;
 }
 .nh .scard.c2 {
   background: var(--card);
@@ -1817,7 +1822,10 @@ html.lenis body {
   font-size: 0.42em;
   letter-spacing: -0.03em;
   color: var(--orange);
-  margin-left: 0.04em;
+  margin-left: 0.12em;
+}
+.nh .panel .val span {
+  letter-spacing: -0.01em;
 }
 .nh .panel h3 {
   font-size: clamp(24px, 2.4vw, 34px);
