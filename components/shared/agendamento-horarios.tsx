@@ -191,7 +191,7 @@ export function AgendamentoPerfilHorarios({
           </div>
 
           {medico.valorConsulta !== null && (
-            <p className="border-border/60 mt-6 border-t pt-5 text-sm text-left!">
+            <p className="border-border/60 mt-6 border-t pt-5 text-left! text-sm">
               <span className="text-primary text-2xl font-bold tabular-nums">
                 R$ {formatarValor(medico.valorConsulta)}
               </span>{' '}
@@ -202,7 +202,7 @@ export function AgendamentoPerfilHorarios({
           {medico.bio && (
             <div className="mt-5">
               <h3 className="font-heading text-sm font-semibold">Sobre o médico</h3>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed whitespace-pre-line text-left!">
+              <p className="text-muted-foreground mt-2 text-left! text-sm leading-relaxed whitespace-pre-line">
                 {medico.bio}
               </p>
             </div>
@@ -210,7 +210,7 @@ export function AgendamentoPerfilHorarios({
 
           <div className="bg-primary-soft mt-6 flex items-start gap-2.5 rounded-xl p-3.5">
             <Video size={16} className="text-terracotta dark:text-primary mt-0.5 shrink-0" />
-            <p className="text-muted-foreground text-xs leading-relaxed text-left!">
+            <p className="text-muted-foreground text-left! text-xs leading-relaxed">
               Consulta por videochamada, com duração aproximada de 1 hora. Você pode trocar de
               médico ou data a qualquer momento antes de reservar o horário.
             </p>
@@ -287,7 +287,7 @@ export function AgendamentoPerfilHorarios({
                   aria-selected={ehAtivo}
                   onClick={() => setDiaAtivo(chave)}
                   className={cn(
-                    'flex flex-col items-center rounded-xl px-1 py-2 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                    'focus-visible:ring-ring/50 flex flex-col items-center rounded-xl px-1 py-2 text-center transition-colors outline-none focus-visible:ring-3',
                     ehAtivo ? 'bg-primary-soft @md:bg-transparent' : 'hover:bg-muted/60',
                     semHorarios && 'opacity-55',
                   )}
@@ -326,7 +326,9 @@ export function AgendamentoPerfilHorarios({
                     </div>
                   ) : lista === 'erro' ? (
                     <div className="py-4 text-center">
-                      <p className="text-muted-foreground text-xs text-center!">Não foi possível carregar.</p>
+                      <p className="text-muted-foreground text-center! text-xs">
+                        Não foi possível carregar.
+                      </p>
                       <button
                         type="button"
                         onClick={() => tentarDeNovo(chave)}
@@ -336,7 +338,7 @@ export function AgendamentoPerfilHorarios({
                       </button>
                     </div>
                   ) : lista.length === 0 ? (
-                    <p className="text-muted-foreground py-4 text-center text-xs text-center!">
+                    <p className="text-muted-foreground py-4 text-center text-center! text-xs">
                       Sem horários neste dia
                     </p>
                   ) : (
@@ -370,7 +372,7 @@ export function AgendamentoPerfilHorarios({
 
           {horarioSelecionado && rotuloDoDia && (
             <div className="border-border/60 mt-5 space-y-3 border-t pt-5">
-              <p className="text-sm text-left!">
+              <p className="text-left! text-sm">
                 <span className="text-muted-foreground">Horário escolhido: </span>
                 <span className="font-semibold first-letter:uppercase">{rotuloDoDia}</span>
                 <span className="font-semibold"> às {horarioSelecionado}</span>
@@ -390,10 +392,14 @@ export function AgendamentoPerfilHorarios({
             disabled={!horarioSelecionado || reservando}
             className="btn-pill mt-5 h-11 w-full gap-2 text-sm font-semibold"
           >
-            {reservando ? <Loader2 size={16} className="animate-spin" /> : <ChevronRight size={16} />}
+            {reservando ? (
+              <Loader2 size={16} className="animate-spin" />
+            ) : (
+              <ChevronRight size={16} />
+            )}
             {reservando ? 'Reservando…' : 'Continuar'}
           </Button>
-          <p className="text-muted-foreground mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-center!">
+          <p className="text-muted-foreground mt-3 flex items-center justify-center gap-1.5 text-center text-center! text-xs">
             <Info size={12} className="shrink-0" />
             Horários de Brasília. Selecione um horário para continuar.
           </p>
