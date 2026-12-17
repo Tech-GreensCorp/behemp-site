@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@clerk/nextjs';
 import { useEffect, useRef, useState } from 'react';
 import { LINKS_DA_NAV } from './constantes';
+import { MOSTRAR_AGENDAR_NO_CABECALHO } from '@/lib/agendamento/cabecalho';
 import { Icone, Rolo, Seta } from './icones';
 
 /**
@@ -15,7 +16,7 @@ export function NavDaHome() {
   const [aberto, setAberto] = useState(false);
   // "Agendar consulta" só para quem ainda não entrou: quem tem sessão agenda pelo painel.
   const { isLoaded, isSignedIn } = useAuth();
-  const mostrarAgendar = isLoaded && !isSignedIn;
+  const mostrarAgendar = MOSTRAR_AGENDAR_NO_CABECALHO && isLoaded && !isSignedIn;
   const navRef = useRef<HTMLElement>(null);
   const abertoRef = useRef(aberto);
 

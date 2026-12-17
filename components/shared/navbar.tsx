@@ -22,6 +22,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth, UserButton } from '@clerk/nextjs';
 import { Button } from '@/components/ui/button';
+import { MOSTRAR_AGENDAR_NO_CABECALHO } from '@/lib/agendamento/cabecalho';
 import {
   Sheet,
   SheetContent,
@@ -219,18 +220,22 @@ export function Navbar() {
             ) : (
               /* Não logado: Agendar consulta (público) + Registrar-se + Entrar ghost */
               <div className="flex items-center gap-1.5">
-                <Link href="/agendamento">
-                  <Button
-                    size="sm"
-                    className="h-9 gap-1.5 rounded-full px-4 text-sm font-semibold"
-                    nativeButton={false}
-                  >
-                    <Calendar size={14} />
-                    Agendar consulta
-                  </Button>
-                </Link>
-                {/* Separador visual */}
-                <span className="h-5 w-px bg-border" />
+                {MOSTRAR_AGENDAR_NO_CABECALHO && (
+                  <>
+                    <Link href="/agendamento">
+                      <Button
+                        size="sm"
+                        className="h-9 gap-1.5 rounded-full px-4 text-sm font-semibold"
+                        nativeButton={false}
+                      >
+                        <Calendar size={14} />
+                        Agendar consulta
+                      </Button>
+                    </Link>
+                    {/* Separador visual */}
+                    <span className="h-5 w-px bg-border" />
+                  </>
+                )}
                 <Link href="/registrar-se">
                   <Button
                     variant="ghost"
@@ -358,12 +363,14 @@ export function Navbar() {
                       </>
                     ) : (
                       <>
-                        <Link href="/agendamento" onClick={() => setMobileOpen(false)}>
-                          <Button className="h-11 w-full gap-2 rounded-full" nativeButton={false}>
-                            <Calendar size={16} />
-                            Agendar consulta
-                          </Button>
-                        </Link>
+                        {MOSTRAR_AGENDAR_NO_CABECALHO && (
+                          <Link href="/agendamento" onClick={() => setMobileOpen(false)}>
+                            <Button className="h-11 w-full gap-2 rounded-full" nativeButton={false}>
+                              <Calendar size={16} />
+                              Agendar consulta
+                            </Button>
+                          </Link>
+                        )}
                         <Link href="/registrar-se" onClick={() => setMobileOpen(false)}>
                           <Button
                             variant="outline"

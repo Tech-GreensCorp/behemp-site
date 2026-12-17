@@ -318,7 +318,7 @@ describe('o agendamento público só grava depois da conta', () => {
     });
   });
 
-  describe('5. o botão do cabeçalho aparece só para quem não entrou', () => {
+  describe('5. o botão do cabeçalho tem uma chave, e ligado aparece só para quem não entrou', () => {
     it('Navbar: os dois links ficam no ramo "não logado" do `isSignedIn`', () => {
       const posicoes = [...NAVBAR.matchAll(/href="\/agendamento"/g)].map((m) => m.index!);
       expect(posicoes.length).toBe(2); // desktop e mobile
@@ -330,8 +330,34 @@ describe('o agendamento público só grava depois da conta', () => {
     });
 
     it('Home: os dois links dependem de `mostrarAgendar` (carregado e sem sessão)', () => {
-      expect(NAV_HOME).toMatch(/mostrarAgendar\s*=\s*isLoaded\s*&&\s*!isSignedIn/);
+      expect(NAV_HOME).toMatch(
+        /mostrarAgendar\s*=\s*MOSTRAR_AGENDAR_NO_CABECALHO\s*&&\s*isLoaded\s*&&\s*!isSignedIn/,
+      );
       expect(NAV_HOME.match(/mostrarAgendar && \(\s*<Link href="\/agendamento"/g)?.length).toBe(2);
+    });
+
+    it('Navbar: os dois links só existem atrás da chave `MOSTRAR_AGENDAR_NO_CABECALHO`', () => {
+      expect(NAVBAR).toMatch(
+        /import \{ MOSTRAR_AGENDAR_NO_CABECALHO \} from '@\/lib\/agendamento\/cabecalho'/,
+      );
+      const posicoes = [...NAVBAR.matchAll(/href="\/agendamento"/g)].map((m) => m.index!);
+      expect(posicoes.length).toBe(2); // vacuidade: desktop e mobile
+      for (const i of posicoes) {
+        // A chave abre o bloco logo antes do link (nada entre os dois além de `(` e `<>`).
+        const antes = NAVBAR.slice(Math.max(0, i - 160), i);
+        expect(antes).toMatch(/MOSTRAR_AGENDAR_NO_CABECALHO && \(\s*(<>\s*)?<Link\s*$/);
+      }
+    });
+
+    it('a chave é um booleano literal, num módulo sem efeito colateral', () => {
+      const chave = semComentarios(ler('lib/agendamento/cabecalho.ts'));
+      expect(chave).toMatch(/export const MOSTRAR_AGENDAR_NO_CABECALHO = (true|false);/);
+      expect(chave).not.toMatch(/import |process\.env|window|document/);
+    });
+
+    it('esconder o botão não fecha a página: `/agendamento` segue pública', () => {
+      expect(MIDDLEWARE).toMatch(/^\s*'\/agendamento',/m);
+      expect(PAGINA_PUBLICA).toMatch(/<AgendamentoPublico\s*\/>/);
     });
   });
 });
