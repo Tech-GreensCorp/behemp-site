@@ -217,8 +217,18 @@ export function Navbar() {
                 />
               </div>
             ) : (
-              /* Não logado: Registrar-se + Entrar ghost */
+              /* Não logado: Agendar consulta (público) + Registrar-se + Entrar ghost */
               <div className="flex items-center gap-1.5">
+                <Link href="/agendamento">
+                  <Button
+                    size="sm"
+                    className="h-9 gap-1.5 rounded-full px-4 text-sm font-semibold"
+                    nativeButton={false}
+                  >
+                    <Calendar size={14} />
+                    Agendar consulta
+                  </Button>
+                </Link>
                 {/* Separador visual */}
                 <span className="h-5 w-px bg-border" />
                 <Link href="/registrar-se">
@@ -348,6 +358,12 @@ export function Navbar() {
                       </>
                     ) : (
                       <>
+                        <Link href="/agendamento" onClick={() => setMobileOpen(false)}>
+                          <Button className="h-11 w-full gap-2 rounded-full" nativeButton={false}>
+                            <Calendar size={16} />
+                            Agendar consulta
+                          </Button>
+                        </Link>
                         <Link href="/registrar-se" onClick={() => setMobileOpen(false)}>
                           <Button
                             variant="outline"

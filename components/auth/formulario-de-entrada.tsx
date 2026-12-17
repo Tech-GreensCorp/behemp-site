@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSignIn } from '@clerk/nextjs/legacy';
@@ -62,9 +62,13 @@ const classeDoBotao =
 export function FormularioDeEntrada({
   destino,
   onOutrasFormas,
+  rodape,
 }: {
   destino: string;
   onOutrasFormas: () => void;
+  /** Troca o rodapé "Não tem conta? Registre-se" (que leva a `/registrar-se`) — o agendamento público
+   * oferece o cadastro dentro do próprio fluxo. */
+  rodape?: ReactNode;
 }) {
   const { isLoaded, signIn, setActive } = useSignIn();
   const router = useRouter();
@@ -318,7 +322,8 @@ export function FormularioDeEntrada({
         </form>
       )}
 
-      {etapa === 'credenciais' && (
+      {etapa === 'credenciais' && rodape}
+      {etapa === 'credenciais' && rodape === undefined && (
         <p className="mt-5 border-t border-gray-100 pt-4 text-center text-sm text-gray-500">
           Não tem conta?{' '}
           <Link href="/registrar-se" className="font-semibold text-[#EA5429] hover:text-[#D64319]">

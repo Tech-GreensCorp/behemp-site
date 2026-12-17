@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useAuth } from '@clerk/nextjs';
 import { useEffect, useRef, useState } from 'react';
 import { LINKS_DA_NAV } from './constantes';
 import { Icone, Rolo, Seta } from './icones';
@@ -12,6 +13,9 @@ import { Icone, Rolo, Seta } from './icones';
  */
 export function NavDaHome() {
   const [aberto, setAberto] = useState(false);
+  // "Agendar consulta" só para quem ainda não entrou: quem tem sessão agenda pelo painel.
+  const { isLoaded, isSignedIn } = useAuth();
+  const mostrarAgendar = isLoaded && !isSignedIn;
   const navRef = useRef<HTMLElement>(null);
   const abertoRef = useRef(aberto);
 
@@ -93,6 +97,12 @@ export function NavDaHome() {
             <Link href="/entrar" className="entrar">
               Entrar
             </Link>
+            {mostrarAgendar && (
+              <Link href="/agendamento" className="btn">
+                <Rolo>Agendar consulta</Rolo>
+                <Seta />
+              </Link>
+            )}
             <a href="#comecar" className="btn">
               <Rolo>Agendar triagem</Rolo>
               <Seta />
@@ -118,6 +128,11 @@ export function NavDaHome() {
         <Link href="/entrar" onClick={fechar}>
           Entrar
         </Link>
+        {mostrarAgendar && (
+          <Link href="/agendamento" className="btn" onClick={fechar}>
+            Agendar consulta
+          </Link>
+        )}
         <a href="#comecar" className="btn" onClick={fechar}>
           Agendar triagem gratuita
         </a>

@@ -184,6 +184,35 @@ export async function reservarConsulta(
     } catch (dbError) {
       const codigo = (dbError as { code?: string }).code;
       if (codigo === '23505') {
+        // 🔴 IDEMPOTÊNCIA: o horário pode já estar reservado PELA MESMA PESSOA — duplo clique,
+        // duas abas, ou o link de retomada do agendamento público aberto de novo. Isso não é
+        // "tomado por outra pessoa": devolve a reserva dela, ainda dentro do prazo, em vez de
+        // um erro que a faria escolher outro horário (e, tentando de novo, reservar dois).
+        const [propria] = await db
+          .select({ id: consultas.id, expiraEm: consultas.expiraEm })
+          .from(consultas)
+          .where(
+            and(
+              eq(consultas.medicoId, medicoId),
+              eq(consultas.dataHora, dataConsulta),
+              eq(consultas.pacienteId, pacienteId),
+              eq(consultas.status, 'reservada'),
+              gte(consultas.expiraEm, new Date()),
+              isNull(consultas.deletedAt),
+            ),
+          )
+          .limit(1);
+        if (propria?.expiraEm) {
+          return {
+            sucesso: true,
+            dados: {
+              consultaId: propria.id,
+              expiraEm: propria.expiraEm.toISOString(),
+              valor: Number(medico.valorConsulta),
+              moeda: 'BRL',
+            },
+          };
+        }
         return {
           sucesso: false,
           erro: 'Este horário acabou de ser reservado por outra pessoa. Escolha outro horário.',

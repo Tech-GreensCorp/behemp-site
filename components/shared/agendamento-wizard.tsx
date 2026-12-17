@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
+  listarHorariosLivres,
   listarMedicosDisponiveis,
   reservarConsulta,
   iniciarAguardoPagamento,
@@ -22,19 +23,20 @@ import {
   type MedicoAgendamento,
 } from '@/components/shared/agendamento-medicos';
 import { AgendamentoPerfilHorarios } from '@/components/shared/agendamento-horarios';
+import {
+  AgendamentoEtapas,
+  ETAPAS_LOGADO,
+  ETAPAS_PUBLICO,
+} from '@/components/shared/agendamento-etapas';
+import {
+  AgendamentoRevisao,
+  type PacienteDaRevisao,
+} from '@/components/shared/agendamento-revisao';
+import type { IntencaoDeAgendamento } from '@/lib/agendamento/intencao';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import {
-  CalendarDays,
-  CheckCircle2,
-  ChevronLeft,
-  Clock,
-  CreditCard,
-  Loader2,
-  ShieldCheck,
-  Stethoscope,
-} from 'lucide-react';
+import { ChevronLeft, Clock, Loader2, ShieldCheck } from 'lucide-react';
 
 /**
  * Wizard multi-step para agendamento de consultas — vive dentro da área logada
@@ -59,19 +61,22 @@ interface AgendamentoWizardProps {
   /** Public key do Payment Brick, lida no servidor pela página. `null` = pagamento indisponível. */
   publicKeyMercadoPago: string | null;
   historicoInicial: HistoricoAgendamentoItem[];
+  /**
+   * Médico + horário escolhidos no agendamento público (`/agendamento`) ANTES de haver conta. Vem
+   * da URL, já validada por `lerIntencao`. Uma reserva ativa SEMPRE vence a intenção: quem
+   * volta ao link depois de reservar retoma a reserva, não cria outra.
+   */
+  intencaoInicial?: IntencaoDeAgendamento | null;
+  /** Dados do próprio paciente, para a tela de revisão. */
+  pacienteDaRevisao?: PacienteDaRevisao | null;
 }
-
-const STEPS = [
-  { label: 'Médico', icon: Stethoscope },
-  { label: 'Data/Hora', icon: CalendarDays },
-  { label: 'Confirmação', icon: CheckCircle2 },
-  { label: 'Pagamento', icon: CreditCard },
-];
 
 export function AgendamentoWizard({
   reservaAtivaInicial,
   historicoInicial,
   publicKeyMercadoPago,
+  intencaoInicial = null,
+  pacienteDaRevisao = null,
 }: AgendamentoWizardProps) {
   const router = useRouter();
 
@@ -106,6 +111,9 @@ export function AgendamentoWizard({
   );
   const [observacoes, setObservacoes] = useState(() => reservaAtivaInicial?.observacoes ?? '');
   const [carregando, setCarregando] = useState(() => !reservaAtivaInicial);
+  // Verdadeiro enquanto a intenção vinda do agendamento público é conferida (médico ainda
+  // disponível? horário ainda livre?) — evita piscar a lista de médicos antes da revisão.
+  const [retomando, setRetomando] = useState(() => !!intencaoInicial && !reservaAtivaInicial);
   const [reservando, setReservando] = useState(false);
   const [avancandoPagamento, setAvancandoPagamento] = useState(false);
   const [historico, setHistorico] = useState<HistoricoAgendamentoItem[]>(historicoInicial);
@@ -130,12 +138,39 @@ export function AgendamentoWizard({
     // inicializador acima) — não precisa da lista de médicos nem de um fetch aqui.
     if (reservaAtivaInicial) return;
 
+    async function retomarIntencao(lista: MedicoAgendamento[], intencao: IntencaoDeAgendamento) {
+      const medico = lista.find((m) => m.id === intencao.medicoId);
+      if (!medico || !medico.agendavel) {
+        toast.error('O médico escolhido não está disponível para agendamento. Escolha outro.');
+        setRetomando(false);
+        return;
+      }
+
+      const quando = new Date(intencao.dataHora);
+      const hora = format(quando, 'HH:mm');
+      const livres = await listarHorariosLivres({
+        medicoId: medico.id,
+        data: format(quando, 'yyyy-MM-dd'),
+      });
+
+      setMedicoSelecionado(medico);
+      if (livres.sucesso && livres.dados?.includes(hora)) {
+        setDataSelecionada(quando);
+        setHorarioSelecionado(hora);
+        setStep(2); // Revisão — ainda sem reserva
+      } else {
+        toast.error('Esse horário acabou de ser ocupado. Escolha outro horário.');
+        setStep(1);
+      }
+      setRetomando(false);
+    }
+
     async function carregarMedicos() {
       setCarregando(true);
       const res = await listarMedicosDisponiveis();
-      if (res.sucesso && res.dados) {
-        setMedicos(res.dados);
-      }
+      const lista = res.sucesso && res.dados ? res.dados : [];
+      setMedicos(lista);
+      if (intencaoInicial) await retomarIntencao(lista, intencaoInicial);
       setCarregando(false);
     }
     carregarMedicos();
@@ -166,22 +201,19 @@ export function AgendamentoWizard({
   // Data/Hora → Confirmação: reserva o horário (trava com prazo). Se falhar, não
   // avança — outra pessoa pode ter acabado de reservar o mesmo horário, ou algo
   // real está quebrado (auth, banco).
-  async function handleReservar() {
-    if (!medicoSelecionado) return;
+  async function reservarHorario() {
+    if (!medicoSelecionado) return null;
     const dataHora = horarioSelecionadoParaData();
-    if (!dataHora) return;
+    if (!dataHora) return null;
 
-    setReservando(true);
     const res = await reservarConsulta({
       medicoId: medicoSelecionado.id,
       dataHora: dataHora.toISOString(),
       observacoes: observacoes || undefined,
     });
-    setReservando(false);
 
     if (res.sucesso && res.dados) {
       setReserva(res.dados);
-      setStep(2); // Confirmação
 
       // Atualização otimista do histórico — evita esperar um reload para o paciente ver
       // a reserva que acabou de criar na lista abaixo do wizard.
@@ -202,11 +234,42 @@ export function AgendamentoWizard({
         },
         ...atual,
       ]);
+      return res.dados;
+    }
+
+    toast.error(res.erro ?? 'Não foi possível reservar este horário. Tente novamente.');
+    // O horário pode ter sido tomado por outra pessoa: limpa a escolha e atualiza a grade.
+    setHorarioSelecionado(null);
+    setVersaoDosHorarios((v) => v + 1);
+    return null;
+  }
+
+  async function handleReservar() {
+    setReservando(true);
+    const dados = await reservarHorario();
+    setReservando(false);
+    if (dados) setStep(2); // Confirmação
+  }
+
+  // Revisão (vinda do agendamento público) → Pagamento, num clique só: reserva e já abre o
+  // pagamento. `reservando` fica ligado nas duas chamadas — é o que impede um segundo clique
+  // de criar outra reserva. Se a reserva sai e o avanço falha, a tela de confirmação da
+  // reserva (step 2 com `reserva`) assume, com o botão "Continuar para pagamento".
+  async function handleConfirmarRevisao() {
+    setReservando(true);
+    const dados = await reservarHorario();
+    if (!dados) {
+      setReservando(false);
+      setStep(1);
+      return;
+    }
+    const ir = await iniciarAguardoPagamento({ consultaId: dados.consultaId });
+    setReservando(false);
+    if (ir.sucesso) {
+      toast.success('Horário reservado! Finalize o pagamento para confirmar sua consulta.');
+      setStep(3); // Pagamento
     } else {
-      toast.error(res.erro ?? 'Não foi possível reservar este horário. Tente novamente.');
-      // O horário pode ter sido tomado por outra pessoa: limpa a escolha e atualiza a grade.
-      setHorarioSelecionado(null);
-      setVersaoDosHorarios((v) => v + 1);
+      toast.error(ir.erro ?? 'Erro ao avançar para o pagamento');
     }
   }
 
@@ -261,40 +324,30 @@ export function AgendamentoWizard({
 
   const dataHoraReserva = horarioSelecionadoParaData();
 
+  // Quem veio do agendamento público já passou pela "Identificação": o indicador mostra as 5
+  // etapas, e Confirmação/Pagamento passam a ser a 4ª e a 5ª. Quem agenda logado vê as 4 de sempre.
+  const veioDoPublico = !!intencaoInicial;
+  const etapas = veioDoPublico ? ETAPAS_PUBLICO : ETAPAS_LOGADO;
+  const etapaVisual = veioDoPublico && step >= 2 ? step + 1 : step;
+
   return (
     <div className="space-y-8">
 
-      {/* Step indicator */}
-      <div className="flex items-center justify-center gap-2">
-        {STEPS.map((s, i) => (
-          <div key={s.label} className="flex items-center gap-2">
-            <div
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-all ${
-                i < step
-                  ? 'bg-primary text-primary-foreground'
-                  : i === step
-                    ? 'bg-primary text-primary-foreground ring-4 ring-primary/20'
-                    : 'bg-muted text-muted-foreground'
-              }`}
-            >
-              {i < step ? <CheckCircle2 size={16} /> : i + 1}
-            </div>
-            <span
-              className={`hidden text-sm font-medium sm:block ${
-                i <= step ? 'text-foreground' : 'text-muted-foreground'
-              }`}
-            >
-              {s.label}
-            </span>
-            {i < STEPS.length - 1 && (
-              <div className={`mx-2 h-1 w-8 rounded-full transition-colors ${i < step ? 'bg-primary' : 'bg-border'}`} />
-            )}
-          </div>
-        ))}
-      </div>
+      {/* Indicador de etapas — o mesmo componente da vitrine pública */}
+      <AgendamentoEtapas etapas={etapas} atual={etapaVisual} />
+
+      {/* Conferindo a escolha vinda do agendamento público */}
+      {retomando && (
+        <Card className="mx-auto w-full max-w-2xl rounded-2xl border-0 shadow-sm">
+          <CardContent className="text-muted-foreground flex items-center justify-center gap-2 py-12 text-sm">
+            <Loader2 size={16} className="animate-spin" />
+            Preparando seu agendamento…
+          </CardContent>
+        </Card>
+      )}
 
       {/* Step 0 — Seleção de médico */}
-      {step === 0 && (
+      {step === 0 && !retomando && (
         <AgendamentoListaMedicos
           medicos={medicos}
           carregando={carregando}
@@ -315,6 +368,20 @@ export function AgendamentoWizard({
           onObservacoesChange={setObservacoes}
           onReservar={handleReservar}
           onVoltar={() => setStep(0)}
+        />
+      )}
+
+      {/* Step 2 (revisão) — veio do agendamento público: AINDA NÃO existe reserva */}
+      {step === 2 && medicoSelecionado && dataHoraReserva && !reserva && (
+        <AgendamentoRevisao
+          medico={medicoSelecionado}
+          dataHora={dataHoraReserva}
+          paciente={pacienteDaRevisao}
+          observacoes={observacoes}
+          confirmando={reservando}
+          onObservacoesChange={setObservacoes}
+          onVoltar={() => setStep(1)}
+          onConfirmar={handleConfirmarRevisao}
         />
       )}
 

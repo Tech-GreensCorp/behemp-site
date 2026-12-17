@@ -23,6 +23,11 @@ const isPublicRoute = createRouteMatcher([
   '/programa-acesso-solidario',
   '/contato',
   '/triagem',
+  /**
+   * Agendamento público: a vitrine de médicos e horários, sem login. Não grava nada — a reserva
+   * só nasce em `/paciente/agendamento`, que continua protegido.
+   */
+  '/agendamento',
   '/simulador',
   '/politica-de-privacidade',
   '/termos-de-uso',
