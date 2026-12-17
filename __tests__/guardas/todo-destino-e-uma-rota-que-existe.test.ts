@@ -81,7 +81,8 @@ describe('todo destino é uma rota que existe', () => {
   });
 
   it('🔴 e uma rota inventada NÃO passa — o controle contra falso verde', () => {
-    expect(existeNoDisco('/agendamento')).toBe(false);
+    // '/agendamento' deixou de ser o exemplo: a vitrine pública (ADR-0033) passou a existir nesse caminho.
+    expect(existeNoDisco('/agendamento-que-nunca-existiu')).toBe(false);
     expect(existeNoDisco('/rota-que-nunca-existiu')).toBe(false);
   });
 

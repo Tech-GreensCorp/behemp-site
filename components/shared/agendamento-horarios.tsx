@@ -61,12 +61,15 @@ interface AgendamentoPerfilHorariosProps {
   medico: MedicoAgendamento;
   dataSelecionada: Date | undefined;
   horarioSelecionado: string | null;
-  observacoes: string;
+  /** Omitidos juntos no agendamento público: lá as observações são pedidas depois do login. */
+  observacoes?: string;
+  onObservacoesChange?: (valor: string) => void;
   reservando: boolean;
   onSelecionarHorario: (data: Date, horario: string) => void;
-  onObservacoesChange: (valor: string) => void;
   onReservar: () => void;
   onVoltar: () => void;
+  /** Texto do botão principal. Padrão: "Continuar". */
+  rotuloContinuar?: string;
 }
 
 export function AgendamentoPerfilHorarios({
@@ -74,11 +77,12 @@ export function AgendamentoPerfilHorarios({
   dataSelecionada,
   horarioSelecionado,
   observacoes,
+  onObservacoesChange,
   reservando,
   onSelecionarHorario,
-  onObservacoesChange,
   onReservar,
   onVoltar,
+  rotuloContinuar = 'Continuar',
 }: AgendamentoPerfilHorariosProps) {
   const [hoje] = useState(() => proximoDiaUtil(new Date()));
 
@@ -220,7 +224,7 @@ export function AgendamentoPerfilHorarios({
         {/* Horários */}
         <section
           aria-label="Horários disponíveis"
-          className="border-border/60 bg-card @container rounded-2xl border p-5 shadow-sm sm:p-6"
+          className="border-border/60 bg-card @container rounded-2xl border p-5 shadow-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
             <h2 className="font-heading text-lg font-bold tracking-tight">Horários disponíveis</h2>
@@ -273,7 +277,7 @@ export function AgendamentoPerfilHorarios({
           </div>
 
           {/* Cabeçalho dos dias — abas quando estreito, títulos de coluna quando largo */}
-          <div role="tablist" aria-label="Dias da semana" className="mt-4 grid grid-cols-5 gap-1">
+          <div role="tablist" aria-label="Dias da semana" className="mt-3 grid grid-cols-5 gap-1">
             {dias.map((d) => {
               const chave = chaveDoDia(d);
               const lista = horarios[chave];
@@ -353,7 +357,7 @@ export function AgendamentoPerfilHorarios({
                             aria-label={`${format(d, "dd 'de' MMMM", { locale: ptBR })}, ${h}`}
                             onClick={() => onSelecionarHorario(d, h)}
                             className={cn(
-                              'focus-visible:ring-ring/50 h-10 rounded-lg px-2 text-sm font-semibold tabular-nums transition-colors outline-none focus-visible:ring-3 @md:h-9',
+                              'focus-visible:ring-ring/50 h-10 rounded-lg px-2 text-sm font-semibold tabular-nums transition-colors outline-none focus-visible:ring-3 @md:h-8',
                               escolhido
                                 ? 'bg-primary text-primary-foreground shadow-sm'
                                 : 'bg-primary-soft text-terracotta hover:bg-primary/20 dark:text-primary',
@@ -377,12 +381,14 @@ export function AgendamentoPerfilHorarios({
                 <span className="font-semibold first-letter:uppercase">{rotuloDoDia}</span>
                 <span className="font-semibold"> às {horarioSelecionado}</span>
               </p>
-              <Textarea
-                value={observacoes}
-                onChange={(e) => onObservacoesChange(e.target.value)}
-                placeholder="Observações para o médico (opcional)"
-                className="min-h-[72px]"
-              />
+              {onObservacoesChange && (
+                <Textarea
+                  value={observacoes ?? ''}
+                  onChange={(e) => onObservacoesChange(e.target.value)}
+                  placeholder="Observações para o médico (opcional)"
+                  className="min-h-[72px]"
+                />
+              )}
             </div>
           )}
 
@@ -390,16 +396,16 @@ export function AgendamentoPerfilHorarios({
             type="button"
             onClick={onReservar}
             disabled={!horarioSelecionado || reservando}
-            className="btn-pill mt-5 h-11 w-full gap-2 text-sm font-semibold"
+            className="btn-pill mt-4 h-10 w-full gap-2 text-sm font-semibold"
           >
             {reservando ? (
               <Loader2 size={16} className="animate-spin" />
             ) : (
               <ChevronRight size={16} />
             )}
-            {reservando ? 'Reservando…' : 'Continuar'}
+            {reservando ? 'Aguarde…' : rotuloContinuar}
           </Button>
-          <p className="text-muted-foreground mt-3 flex items-center justify-center gap-1.5 text-center text-center! text-xs">
+          <p className="text-muted-foreground mt-2 flex items-center justify-center gap-1.5 text-center text-center! text-xs">
             <Info size={12} className="shrink-0" />
             Horários de Brasília. Selecione um horário para continuar.
           </p>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useSignUp } from '@clerk/nextjs/legacy';
+import { destinoInternoSeguro } from '@/lib/auth/destino-interno';
 import { useEffect, useState, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -91,7 +92,11 @@ export default function SignUpPage() {
   const [particles, setParticles] = useState<Particle[]>([]);
   const searchParams = useSearchParams();
   const router = useRouter();
-  const redirectUrl = searchParams.get('redirect_url') || '/redirect';
+  // 🔴 `redirect_url` é entrada do usuário: o login já o confere (`destinoInternoSeguro`), e este
+  // cadastro o entregava cru ao `router.push` — `/registrar-se?redirect_url=//site-falso.com`
+  // levaria quem acabou de criar a conta para fora. O agendamento público passou a usar este
+  // parâmetro (`/agendamento` → cadastro → `/paciente/agendamento`), então ele fica restrito a caminho nosso.
+  const redirectUrl = destinoInternoSeguro(searchParams.get('redirect_url'));
 
   const { isLoaded, signUp, setActive } = useSignUp();
 
@@ -383,7 +388,8 @@ export default function SignUpPage() {
       await signUp.authenticateWithRedirect({
         strategy: 'oauth_google',
         redirectUrl: '/redirect',
-        redirectUrlComplete: '/redirect',
+        // O padrão é `/redirect` (igual a antes); com `?redirect_url=` vai ao destino pedido.
+        redirectUrlComplete: redirectUrl,
       });
     } catch (err) {
       setErro(translateClerkError(err));
