@@ -2729,3 +2729,10 @@ html.lenis body {
     margin-inline: auto;
   }
 }
+
+/* Links do menu no meio, entre a logo e os botões (igual ao login novo). */
+.nh .nav .nav-links {
+  flex: 1;
+  justify-content: center;
+  margin-left: 0;
+}

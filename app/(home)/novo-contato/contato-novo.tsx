@@ -276,7 +276,7 @@ export function ContatoNovo() {
                     />
                     <span>
                       Li e concordo com a{' '}
-                      <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">
+                      <a href="/nova-privacidade" target="_blank" rel="noopener noreferrer">
                         Política de Privacidade
                       </a>
                       .

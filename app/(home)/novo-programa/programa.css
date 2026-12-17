@@ -222,3 +222,26 @@
     padding: 4px 20px;
   }
 }
+
+/* Sem preto: compromissos em pêssego claro, com chips e textos no tom do site. */
+.np .comp {
+  background: var(--peach);
+  color: var(--ink);
+  border: 1px solid #f3d9cb;
+}
+.np .comp .chips span {
+  background: #fff;
+  border-color: #f0cdbb;
+  color: var(--orange-d);
+  font-weight: 500;
+}
+.np .comp p {
+  color: var(--ink-2);
+}
+.np .comp .botao.contorno {
+  color: var(--orange-d);
+  border-color: var(--orange);
+}
+.np .comp .botao.contorno:hover {
+  background: #fff;
+}

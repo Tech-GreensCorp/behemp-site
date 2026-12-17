@@ -39,6 +39,11 @@ const isPublicRoute = createRouteMatcher([
   '/novo-ebooks',
   '/novo-programa',
   '/novo-contato',
+  '/novo-registrar(.*)',
+  '/novo-regulamento',
+  '/nova-privacidade',
+  '/novos-termos',
+  '/novos-parceiros',
   '/redirect',
   /**
    * P4 — a tela que pergunta se o paciente já tem conta (fluxo Greens 3, recompra).

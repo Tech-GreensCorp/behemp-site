@@ -485,7 +485,7 @@ export function FormularioNovo({ destino }: { destino: string }) {
 
           <div className="lgf-rodape">
             <p>
-              Não tem conta? <Link href="/registrar-se">Registre-se</Link>
+              Não tem conta? <Link href="/novo-registrar">Registre-se</Link>
             </p>
           </div>
         </>

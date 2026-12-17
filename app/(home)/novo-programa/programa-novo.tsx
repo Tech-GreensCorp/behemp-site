@@ -135,9 +135,6 @@ export function ProgramaNovo() {
                   </label>
                 ))}
               </div>
-              <div className="progresso" aria-hidden="true">
-                <i style={{ width: `${(n / REQUISITOS.length) * 100}%` }} />
-              </div>
               <div className={`resultado${todos ? 'ok' : ''}`} aria-live="polite">
                 {resultado}
               </div>
@@ -154,11 +151,7 @@ export function ProgramaNovo() {
                 Respostas claras, <em>sem letra miúda.</em>
               </h2>
               <p>O regulamento completo, organizado nas dúvidas mais comuns das famílias.</p>
-              <Link
-                className="botao escuro"
-                href="/programa-acesso-solidario"
-                style={{ marginTop: 22 }}
-              >
+              <Link className="botao" href="/novo-regulamento" style={{ marginTop: 22 }}>
                 Ler o regulamento completo
               </Link>
             </div>
@@ -180,9 +173,7 @@ export function ProgramaNovo() {
           </section>
 
           <section className="comp">
-            <span className="rotulo" style={{ color: 'var(--sun)' }}>
-              Nossos compromissos
-            </span>
+            <span className="rotulo">Nossos compromissos</span>
             <div className="chips">
               {COMPROMISSOS.map((c) => (
                 <span key={c}>{c}</span>

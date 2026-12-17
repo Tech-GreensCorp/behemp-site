@@ -5,11 +5,11 @@ export const WHATSAPP_URL =
 
 export const LINKS_DA_NAV = [
   { href: '#quem-somos', rotulo: 'Quem somos' },
-  { href: '#jornada', rotulo: 'Como funciona' },
-  { href: '#condicoes', rotulo: 'Para quem' },
-  { href: '#acesso', rotulo: 'Programa de acesso' },
-  { href: '#historias', rotulo: 'Histórias' },
-  { href: '#duvidas', rotulo: 'Dúvidas' },
+  { href: '/nova-triagem', rotulo: 'Triagem' },
+  { href: '/nova-historias', rotulo: 'Histórias' },
+  { href: '/novo-ebooks', rotulo: 'Ebooks' },
+  { href: '/novo-programa', rotulo: 'Programas de Acesso' },
+  { href: '/novo-contato', rotulo: 'Contato' },
 ] as const;
 
 export const CONDICOES = [

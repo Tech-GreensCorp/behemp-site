@@ -15,7 +15,7 @@ const LINKS: { rotulo: string; href: string; pagina?: PaginaNova }[] = [
 ];
 
 /** Topo das páginas novas (o visual aprovado nas opções). */
-export function Topo({ atual, escuro = false }: { atual: PaginaNova; escuro?: boolean }) {
+export function Topo({ atual, escuro = false }: { atual?: PaginaNova; escuro?: boolean }) {
   const [aberto, setAberto] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -49,7 +49,7 @@ export function Topo({ atual, escuro = false }: { atual: PaginaNova; escuro?: bo
           <Link
             key={l.href}
             href={l.href}
-            aria-current={l.pagina === atual ? 'page' : undefined}
+            aria-current={atual && l.pagina === atual ? 'page' : undefined}
             onClick={() => setAberto(false)}
           >
             {l.rotulo}
@@ -90,8 +90,8 @@ export function Rodape() {
     <footer className="rodape largura">
       <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
       <nav aria-label="Institucional">
-        <Link href="/politica-de-privacidade">Privacidade</Link>
-        <Link href="/termos-de-uso">Termos de uso</Link>
+        <Link href="/nova-privacidade">Privacidade</Link>
+        <Link href="/novos-termos">Termos de uso</Link>
         <Link href="/novo-entrar">Entrar</Link>
       </nav>
     </footer>

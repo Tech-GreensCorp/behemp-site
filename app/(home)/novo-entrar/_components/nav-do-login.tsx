@@ -35,7 +35,7 @@ export function NavDoLogin() {
             ))}
           </nav>
           <div className="nav-cta">
-            <Link href="/registrar-se" className="entrar">
+            <Link href="/novo-registrar" className="entrar">
               Registrar-se
             </Link>
             <Link href="/nova-triagem" className="btn">
@@ -60,7 +60,7 @@ export function NavDoLogin() {
             {l.rotulo}
           </Link>
         ))}
-        <Link href="/registrar-se" onClick={fechar}>
+        <Link href="/novo-registrar" onClick={fechar}>
           Registrar-se
         </Link>
         <Link href="/nova-triagem" className="btn" onClick={fechar}>

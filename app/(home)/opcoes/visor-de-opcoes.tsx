@@ -16,15 +16,17 @@ type Pagina = {
 const PAGINAS: readonly Pagina[] = [
   { id: 'site', nome: 'Site', opcoes: [], src: '/nova-home' },
   { id: 'login', nome: 'Login', opcoes: [], src: '/novo-entrar' },
-  { id: 'historias', nome: 'Histórias', opcoes: ['Editorial', 'Imersiva', 'Mural'] },
-  { id: 'ebooks', nome: 'Ebooks', opcoes: ['Biblioteca', 'Destaque', 'Estante'] },
+  { id: 'triagem', nome: 'Triagem', opcoes: [], src: '/nova-triagem' },
+  { id: 'historias', nome: 'Histórias', opcoes: [], src: '/nova-historias' },
+  { id: 'ebooks', nome: 'Ebooks', opcoes: [], src: '/novo-ebooks' },
   {
     id: 'programa',
     nome: 'Programas de Acesso',
     curto: 'Programas',
-    opcoes: ['Guia em etapas', 'Checklist', 'Simulador'],
+    opcoes: [],
+    src: '/novo-programa',
   },
-  { id: 'contato', nome: 'Contato', opcoes: ['Canais em cartões', 'Conversa', 'Central de ajuda'] },
+  { id: 'contato', nome: 'Contato', opcoes: [], src: '/novo-contato' },
 ];
 
 const LETRAS = ['A', 'B', 'C'] as const;
@@ -132,7 +134,7 @@ export function VisorDeOpcoes({
         </nav>
 
         {pronta ? (
-          <span className="op-pronta">Página pronta · sem opções</span>
+          <span className="op-pronta">Tela aprovada</span>
         ) : (
           <div className="op-troca" role="group" aria-label="Opção">
             {LETRAS.map((letra, i) => (

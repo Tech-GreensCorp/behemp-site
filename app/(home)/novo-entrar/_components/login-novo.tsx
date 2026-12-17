@@ -1,7 +1,6 @@
 'use client';
 
 import { SignIn, useAuth } from '@clerk/nextjs';
-import Image from 'next/image';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { destinoInternoSeguro } from '@/lib/auth/destino-interno';
@@ -99,45 +98,30 @@ export function LoginNovo() {
             </ul>
           </div>
 
-          <div className="lg-palco">
-            <div className="lg-anel" aria-hidden="true" />
-            <div className="lg-orbe" aria-hidden="true" />
-            <div className="lg-pop">
-              <Image
-                src="/home/login-voluntaria-recorte.webp"
-                alt="Voluntária da Be4Hope de camisa polo com o logo be. sorrindo"
-                width={832}
-                height={1262}
-                unoptimized
-                priority
-              />
-            </div>
-            <div className="lg-chip c1">
-              <span className="dot">
-                <Icone nome="estetoscopio" />
-              </span>
-              {texto.chips[0]}
-            </div>
-            <div className="lg-chip c2">
-              <span className="dot">
-                <Icone nome="escudo" />
-              </span>
-              {texto.chips[1]}
-            </div>
-          </div>
-
-          <figure className="lg-depo">
-            <span className="lg-avatar" aria-hidden="true">
-              M
-            </span>
-            <div>
-              <blockquote>
-                “O que mais me marcou foi não ter ninguém me empurrando nada, só me explicando, no
-                meu tempo.”
-              </blockquote>
-              <figcaption>Maria S., 47 · Campinas</figcaption>
-            </div>
-          </figure>
+          {/* Como funciona: ocupa o espaço onde ficava a foto. */}
+          <ol className="lg-passos" aria-label="Como funciona">
+            <li>
+              <span className="lg-passo-n">1</span>
+              <div>
+                <b>Triagem gratuita</b>
+                <small>Conte o seu caso em poucos minutos.</small>
+              </div>
+            </li>
+            <li>
+              <span className="lg-passo-n">2</span>
+              <div>
+                <b>Consulta on-line</b>
+                <small>Com médico habilitado, por videochamada.</small>
+              </div>
+            </li>
+            <li>
+              <span className="lg-passo-n">3</span>
+              <div>
+                <b>Acompanhamento aqui</b>
+                <small>Receitas, documentos e dose em um só lugar.</small>
+              </div>
+            </li>
+          </ol>
         </section>
 
         {/* ── Formulário ── */}
@@ -154,7 +138,7 @@ export function LoginNovo() {
               // etapas do Clerk em andamento (volta do Google, por exemplo)
               <SignIn
                 path="/novo-entrar"
-                signUpUrl="/registrar-se"
+                signUpUrl="/novo-registrar"
                 forceRedirectUrl={redirectUrl}
                 appearance={{
                   options: { logoPlacement: 'none', socialButtonsVariant: 'iconButton' },

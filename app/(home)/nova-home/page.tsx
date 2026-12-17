@@ -774,13 +774,13 @@ export default function Home() {
                   <Link href="/novo-programa">Programa de Acesso Solidário</Link>
                 </li>
                 <li>
-                  <Link href="/parceiros">Parceiros</Link>
+                  <Link href="/novos-parceiros">Parceiros</Link>
                 </li>
                 <li>
-                  <Link href="/politica-de-privacidade">Política de Privacidade</Link>
+                  <Link href="/nova-privacidade">Política de Privacidade</Link>
                 </li>
                 <li>
-                  <Link href="/termos-de-uso">Termos de Uso</Link>
+                  <Link href="/novos-termos">Termos de Uso</Link>
                 </li>
               </ul>
             </div>

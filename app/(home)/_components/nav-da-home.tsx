@@ -90,13 +90,16 @@ export function NavDaHome() {
             ))}
           </nav>
           <div className="nav-cta">
+            <Link href="/novo-registrar" className="entrar">
+              Registrar-se
+            </Link>
             <Link href="/novo-entrar" className="entrar">
               Entrar
             </Link>
-            <a href="#comecar" className="btn">
+            <Link href="/nova-triagem" className="btn">
               <Rolo>Agendar triagem</Rolo>
               <Seta />
-            </a>
+            </Link>
             <button
               type="button"
               className="menu-btn"
@@ -115,12 +118,15 @@ export function NavDaHome() {
             {l.rotulo}
           </a>
         ))}
+        <Link href="/novo-registrar" onClick={fechar}>
+          Registrar-se
+        </Link>
         <Link href="/novo-entrar" onClick={fechar}>
           Entrar
         </Link>
-        <a href="#comecar" className="btn" onClick={fechar}>
+        <Link href="/nova-triagem" className="btn" onClick={fechar}>
           Agendar triagem gratuita
-        </a>
+        </Link>
       </div>
     </>
   );

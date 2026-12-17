@@ -191,7 +191,7 @@ export const JanelaEbook = forwardRef<JanelaEbookRef>(function JanelaEbook(_, re
                 />
                 <span>
                   Concordo com a{' '}
-                  <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">
+                  <a href="/nova-privacidade" target="_blank" rel="noopener noreferrer">
                     Política de Privacidade
                   </a>{' '}
                   e em receber conteúdos da Be4Hope.

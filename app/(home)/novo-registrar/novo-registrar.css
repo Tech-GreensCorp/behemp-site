@@ -1,0 +1,31 @@
+/* Cadastro no visual do novo login: o formulário fica no mesmo cartão branco com a faixa
+   laranja em cima (.lgf do login), e o título centralizado como o "Bem-vindo". */
+.nh.lg-registro .lg-caixa > div.mb-6:first-child {
+  text-align: center;
+}
+.nh.lg-registro .lg-caixa > div.mb-6:first-child h2 {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 2.4vw, 38px);
+}
+.nh.lg-registro .lg-caixa form > div.rounded-2xl {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 2.2vw, 26px);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid rgba(26, 22, 18, 0.05);
+  box-shadow:
+    0 1px 2px rgba(26, 22, 18, 0.04),
+    0 30px 60px -30px rgba(26, 22, 18, 0.28);
+}
+.nh.lg-registro .lg-caixa form > div.rounded-2xl::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--sun));
+}
+.nh.lg-registro .lg-caixa input {
+  background: var(--cream);
+  border-radius: 16px;
+}
