@@ -89,15 +89,19 @@ export function AgendamentoListaMedicos({
         >
           Encontre seu médico
         </h2>
-        <p className="text-muted-foreground mt-1 text-sm text-left!">
-          Escolha o especialista, veja o perfil e agende sua consulta online. Todos os
-          profissionais são especializados em medicina endocanabinóide.
+        <p className="text-muted-foreground mt-1 text-left! text-sm">
+          Escolha o especialista, veja o perfil e agende sua consulta online. Todos os profissionais
+          são especializados em medicina endocanabinóide.
         </p>
       </div>
 
       {carregando ? (
         <div className="flex justify-center py-16">
-          <Loader2 size={28} className="text-primary animate-spin" aria-label="Carregando médicos" />
+          <Loader2
+            size={28}
+            className="text-primary animate-spin"
+            aria-label="Carregando médicos"
+          />
         </div>
       ) : medicos.length === 0 ? (
         <div className="border-border/60 bg-card flex flex-col items-center justify-center rounded-2xl border px-6 py-14 text-center">
@@ -131,7 +135,7 @@ export function AgendamentoListaMedicos({
                 {m.crm && <p className="text-muted-foreground mt-1 text-xs">{m.crm}</p>}
 
                 {m.bio && (
-                  <p className="text-muted-foreground mt-3 line-clamp-2 text-xs leading-relaxed text-center!">
+                  <p className="text-muted-foreground mt-3 line-clamp-2 text-center! text-xs leading-relaxed">
                     {m.bio}
                   </p>
                 )}
@@ -154,7 +158,7 @@ export function AgendamentoListaMedicos({
                     Ver perfil e horários
                   </Button>
                   {!m.agendavel && (
-                    <p className="text-muted-foreground mt-2 text-xs leading-snug text-center!">
+                    <p className="text-muted-foreground mt-2 text-center! text-xs leading-snug">
                       Agendamento pelo site ainda indisponível para este médico. Escolha outro
                       profissional ou fale com a clínica.
                     </p>
@@ -166,7 +170,7 @@ export function AgendamentoListaMedicos({
         </ul>
       )}
 
-      <p className="text-muted-foreground text-xs text-left!">
+      <p className="text-muted-foreground text-left! text-xs">
         Escolha um médico para ver o perfil completo e os horários disponíveis.
       </p>
     </section>

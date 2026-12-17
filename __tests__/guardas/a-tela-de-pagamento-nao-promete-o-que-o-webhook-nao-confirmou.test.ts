@@ -344,6 +344,8 @@ describe('🔴 3. a chave vem do servidor, e o Brick só oferece crédito e PIX'
       'components/shared/agendamento-pagamento-brick.tsx',
       'components/shared/agendamento-pagamento-step.tsx',
       'components/shared/agendamento-wizard.tsx',
+      'components/shared/agendamento-medicos.tsx',
+      'components/shared/agendamento-horarios.tsx',
       'app/(paciente)/paciente/agendamento/page.tsx',
     ]) {
       const codigo = ler(arquivo);
@@ -425,11 +427,18 @@ describe('🔴 6. médico sem conta não recebe oferta de pagamento', () => {
     const acoes = ler('app/(public)/_actions/agendamento.ts');
     expect(acoes).toMatch(/resultado\.map\(\(m\) => podeAgendarCom\(m\.id\)\)/);
     expect(acoes).toMatch(/agendavel: permissoes\[i\]\.permitido,/);
+    // O cartão mora em `agendamento-medicos.tsx` desde o novo layout (a lista saiu do wizard);
+    // o wizard segue com a segunda trava, no handler. As DUAS precisam existir: o `disabled`
+    // impede o clique, e o `return` impede que outro caminho chegue ao passo de horários.
+    const cartoes = ler('components/shared/agendamento-medicos.tsx');
     const wizard = ler('components/shared/agendamento-wizard.tsx');
     // `(?<!aria-)`: sem ele, o `aria-disabled` casava sozinho e a remoção do `disabled` real
     // passava verde — a sabotagem M2 mostrou, em 28/09/2026.
-    expect(wizard).toMatch(/(?<!aria-)disabled=\{!m\.agendavel\}/);
+    expect(cartoes).toMatch(/(?<!aria-)disabled=\{!m\.agendavel\}/);
     expect(wizard).toMatch(/if \(!medico\.agendavel\) return;/);
+    // E o wizard continua usando o componente dos cartões — sem isso o `disabled` acima seria
+    // código órfão e a lista voltaria a ser outra coisa.
+    expect(wizard).toMatch(/<AgendamentoListaMedicos/);
   });
 
   it('o Brick só aparece com o médico CONECTADO — com o interruptor desligado ele chega até aqui', () => {
