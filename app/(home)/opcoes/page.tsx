@@ -13,6 +13,17 @@ export const metadata: Metadata = {
   title: { absolute: 'Opções de visual · Be4Hope' },
 };
 
-export default function PaginaOpcoes() {
-  return <VisorDeOpcoes />;
+export default async function PaginaOpcoes({
+  searchParams,
+}: {
+  searchParams: Promise<{ pagina?: string | string[]; opcao?: string | string[] }>;
+}) {
+  // Abre na página e opção do endereço (?pagina=ebooks&opcao=b), para dar para mandar o link.
+  const { pagina, opcao } = await searchParams;
+  return (
+    <VisorDeOpcoes
+      paginaInicial={typeof pagina === 'string' ? pagina : null}
+      opcaoInicial={typeof opcao === 'string' ? opcao : null}
+    />
+  );
 }

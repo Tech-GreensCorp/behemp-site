@@ -245,7 +245,7 @@ export const JanelaEbook = forwardRef<JanelaEbookRef>(function JanelaEbook(_, re
           </div>
         )}
       </dialog>
-      <div className={`aviso${aviso ? ' visivel' : ''}`} role="status">
+      <div className={`aviso${aviso ? 'visivel' : ''}`} role="status">
         {aviso}
       </div>
     </>

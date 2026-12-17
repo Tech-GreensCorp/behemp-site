@@ -1,217 +1,640 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Histórias — Opção A Editorial</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/opcoes/_base.css">
-<style>
-.jh-cabeca{display:flex;align-items:center;gap:14px}
-.jh-cabeca .avatar{width:52px;height:52px;font-size:20px}
-.jh-depo{font-family:var(--f-display);font-size:22px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
-.jh-etapas{display:grid;gap:14px;margin-top:4px}
-.jh-etapas div{background:var(--cream);border-radius:20px;padding:18px 20px}
-.jh-etapas b{display:block;margin-bottom:6px}
-.jh-etapas p{font-size:15px;line-height:1.6;color:var(--ink-2)}
-.jh-aviso{font-size:12.5px;color:var(--muted)}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:700 18px var(--f-display);flex:none}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Histórias — Opção A Editorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/opcoes/_base.css" />
+    <style>
+      .jh-cabeca {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .jh-cabeca .avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+      }
+      .jh-depo {
+        font-family: var(--f-display);
+        font-size: 22px;
+        line-height: 1.35;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .jh-etapas {
+        display: grid;
+        gap: 14px;
+        margin-top: 4px;
+      }
+      .jh-etapas div {
+        background: var(--cream);
+        border-radius: 20px;
+        padding: 18px 20px;
+      }
+      .jh-etapas b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .jh-etapas p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+      .jh-aviso {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 18px var(--f-display);
+        flex: none;
+      }
 
-.hero{max-width:760px}
-.hero h1{font-size:clamp(44px,7vw,76px);line-height:.95;margin-top:20px}
-.hero p{font-size:18px;line-height:1.6;color:var(--muted);max-width:540px;margin-top:20px}
-.busca-mini{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 18px;height:46px;width:320px;flex:none}
-.busca-mini svg{width:18px;height:18px;color:var(--muted);flex:none}
-.busca-mini input{border:0;outline:none;font:15px var(--f-body);flex:1;min-width:0;background:transparent}
-.busca-mini:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px rgba(234,84,41,.14)}
-.lado-filtros{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.conte{background:transparent;border:2px dashed #e7b8a2;justify-content:center;align-items:flex-start}
-.conte:hover{transform:none;box-shadow:none;border-color:var(--orange)}
-.conte b{font-family:var(--f-display);font-size:20px}
-.destaque{margin-top:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff;border-radius:32px;overflow:hidden;box-shadow:var(--sombra)}
-.destaque-aspas{background:radial-gradient(circle at 25% 25%,#f08a5d,var(--orange) 55%,var(--orange-d));display:flex;flex-direction:column;justify-content:space-between;padding:40px;color:#fff;min-height:340px}
-.destaque-aspas span{font:800 200px/0.8 var(--f-display);opacity:.92}
-.destaque-aspas b{font-family:var(--f-display);font-size:15px;font-weight:600;opacity:.9}
-.destaque-texto{padding:56px;display:flex;flex-direction:column;gap:22px;justify-content:center}
-.destaque-texto p.citacao{font-family:var(--f-display);font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:500;letter-spacing:-.02em}
-.pessoa{display:flex;align-items:center;gap:14px}
-.pessoa b{font-family:var(--f-display);font-size:17px}
-.pessoa div div{font-size:14px;color:var(--muted)}
-.link-forte{align-self:flex-start;font-weight:600;font-size:15px;background:none;border:0;padding:0;color:var(--orange-d)}
-.link-forte:hover{color:var(--orange)}
-.grade{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.cartao{background:#fff;border-radius:var(--raio);padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid transparent;transition:transform .25s,box-shadow .25s,border-color .25s;text-align:left;color:inherit;font:inherit;width:100%}
-.cartao:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:#f3d9cb}
-.cartao p{font-size:16px;line-height:1.55}
-.cartao .quem{margin-top:auto;font-size:14px;color:var(--muted)}
-.cartao .quem b{color:var(--ink)}
-.cartao .ler{font-weight:600;font-size:14px;color:var(--orange-d)}
-.vazio{margin-top:28px;background:#fff;border-radius:var(--raio);padding:40px;text-align:center;color:var(--muted)}
-.convite{margin-top:72px;border-radius:32px;background:var(--moss);color:#fff;padding:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.convite div{flex:1 1 480px}
-.convite h2{font-size:clamp(30px,4vw,44px);line-height:1.05;color:#fff}
-.convite h2 em{color:var(--sun)}
-.convite p{color:rgba(255,255,255,.78);font-size:17px;line-height:1.55;margin-top:14px}
-@media (max-width:860px){
-  .destaque{grid-template-columns:minmax(0,1fr)}
-  .destaque-aspas{min-height:180px;flex-direction:row;align-items:flex-end;padding:28px}
-  .destaque-aspas span{font-size:130px}
-  .destaque-texto{padding:32px 28px}
-}
-@media (max-width:640px){
-  .busca-mini{width:100%}
-  .convite{padding:36px 26px}
-  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
-  .filtros button{flex:none}
-}
-</style>
-</head>
-<body>
-<div class="pagina fundo-pessego">
-  <header class="topo largura">
-    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
-    <nav class="topo-nav" id="menu" aria-label="Principal">
-      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias" aria-current="page">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
-    </nav>
-    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
-    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
-  <main class="largura conteudo">
-    <section class="hero">
-      <div>
-        <span class="selo">Histórias reais</span>
-        <h1>Histórias que <em>importam.</em></h1>
-        <p>Conheça jornadas de pacientes acolhidos pela Be4Hope no tratamento com a Medicina Endocanabinoide.</p>
-      </div>
-    </section>
-    <section class="lado-filtros">
-        <div class="filtros" role="group" aria-label="Filtrar por condição" id="filtros"></div>
-        <label class="busca-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" hidden>Buscar</span><input id="busca" type="search" placeholder="Buscar por nome ou condição" aria-label="Buscar história"></label>
-    </section>
+      .hero {
+        max-width: 760px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 7vw, 76px);
+        line-height: 0.95;
+        margin-top: 20px;
+      }
+      .hero p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 540px;
+        margin-top: 20px;
+      }
+      .busca-mini {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0 18px;
+        height: 46px;
+        width: 320px;
+        flex: none;
+      }
+      .busca-mini svg {
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+        flex: none;
+      }
+      .busca-mini input {
+        border: 0;
+        outline: none;
+        font: 15px var(--f-body);
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+      }
+      .busca-mini:focus-within {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 4px rgba(234, 84, 41, 0.14);
+      }
+      .lado-filtros {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .conte {
+        background: transparent;
+        border: 2px dashed #e7b8a2;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      .conte:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: var(--orange);
+      }
+      .conte b {
+        font-family: var(--f-display);
+        font-size: 20px;
+      }
+      .destaque {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        background: #fff;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--sombra);
+      }
+      .destaque-aspas {
+        background: radial-gradient(circle at 25% 25%, #f08a5d, var(--orange) 55%, var(--orange-d));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px;
+        color: #fff;
+        min-height: 340px;
+      }
+      .destaque-aspas span {
+        font: 800 200px/0.8 var(--f-display);
+        opacity: 0.92;
+      }
+      .destaque-aspas b {
+        font-family: var(--f-display);
+        font-size: 15px;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .destaque-texto {
+        padding: 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        justify-content: center;
+      }
+      .destaque-texto p.citacao {
+        font-family: var(--f-display);
+        font-size: clamp(22px, 2.4vw, 30px);
+        line-height: 1.25;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .pessoa {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .pessoa b {
+        font-family: var(--f-display);
+        font-size: 17px;
+      }
+      .pessoa div div {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .link-forte {
+        align-self: flex-start;
+        font-weight: 600;
+        font-size: 15px;
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--orange-d);
+      }
+      .link-forte:hover {
+        color: var(--orange);
+      }
+      .grade {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .cartao {
+        background: #fff;
+        border-radius: var(--raio);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        border: 1px solid transparent;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+        text-align: left;
+        color: inherit;
+        font: inherit;
+        width: 100%;
+      }
+      .cartao:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--sombra);
+        border-color: #f3d9cb;
+      }
+      .cartao p {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .cartao .quem {
+        margin-top: auto;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .cartao .quem b {
+        color: var(--ink);
+      }
+      .cartao .ler {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--orange-d);
+      }
+      .vazio {
+        margin-top: 28px;
+        background: #fff;
+        border-radius: var(--raio);
+        padding: 40px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .convite {
+        margin-top: 72px;
+        border-radius: 32px;
+        background: var(--moss);
+        color: #fff;
+        padding: 56px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+      .convite div {
+        flex: 1 1 480px;
+      }
+      .convite h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.05;
+        color: #fff;
+      }
+      .convite h2 em {
+        color: var(--sun);
+      }
+      .convite p {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 17px;
+        line-height: 1.55;
+        margin-top: 14px;
+      }
+      @media (max-width: 860px) {
+        .destaque {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .destaque-aspas {
+          min-height: 180px;
+          flex-direction: row;
+          align-items: flex-end;
+          padding: 28px;
+        }
+        .destaque-aspas span {
+          font-size: 130px;
+        }
+        .destaque-texto {
+          padding: 32px 28px;
+        }
+      }
+      @media (max-width: 640px) {
+        .busca-mini {
+          width: 100%;
+        }
+        .convite {
+          padding: 36px 26px;
+        }
+        .filtros {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          margin: 0 -20px;
+          padding: 0 20px 6px;
+          scrollbar-width: none;
+        }
+        .filtros button {
+          flex: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina fundo-pessego">
+      <header class="topo largura">
+        <a
+          class="topo-logo"
+          href="/nova-home"
+          target="_top"
+          data-pagina="site"
+          aria-label="Be4Hope, página inicial"
+          ><span>be.</span><span>4hope</span></a
+        >
+        <nav class="topo-nav" id="menu" aria-label="Principal">
+          <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a
+          ><a href="/nova-triagem" target="_top">Triagem</a
+          ><a
+            href="/opcoes?pagina=historias"
+            target="_top"
+            data-pagina="historias"
+            aria-current="page"
+            >Histórias</a
+          ><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a
+          ><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa"
+            >Programas de Acesso</a
+          ><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a
+          ><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+        </nav>
+        <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+        <button
+          class="topo-menu"
+          type="button"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </header>
+      <main class="largura conteudo">
+        <section class="hero">
+          <div>
+            <span class="selo">Histórias reais</span>
+            <h1>Histórias que <em>importam.</em></h1>
+            <p>
+              Conheça jornadas de pacientes acolhidos pela Be4Hope no tratamento com a Medicina
+              Endocanabinoide.
+            </p>
+          </div>
+        </section>
+        <section class="lado-filtros">
+          <div class="filtros" role="group" aria-label="Filtrar por condição" id="filtros"></div>
+          <label class="busca-mini"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" /></svg
+            ><span class="sr" hidden>Buscar</span
+            ><input
+              id="busca"
+              type="search"
+              placeholder="Buscar por nome ou condição"
+              aria-label="Buscar história"
+          /></label>
+        </section>
 
-    <article class="destaque" id="destaque" aria-live="polite">
-      <div class="destaque-aspas" aria-hidden="true"><span>“</span><b id="d-cat"></b></div>
-      <div class="destaque-texto">
-        <span class="rotulo" id="d-rotulo">Em destaque</span>
-        <p class="citacao" id="d-citacao"></p>
-        <div class="pessoa"><span class="avatar" id="d-ini"></span><div><b id="d-nome"></b><div id="d-meta"></div></div></div>
-        <button class="link-forte" type="button" id="d-ler">Ler a história completa →</button>
-      </div>
-    </article>
+        <article class="destaque" id="destaque" aria-live="polite">
+          <div class="destaque-aspas" aria-hidden="true"><span>“</span><b id="d-cat"></b></div>
+          <div class="destaque-texto">
+            <span class="rotulo" id="d-rotulo">Em destaque</span>
+            <p class="citacao" id="d-citacao"></p>
+            <div class="pessoa">
+              <span class="avatar" id="d-ini"></span>
+              <div>
+                <b id="d-nome"></b>
+                <div id="d-meta"></div>
+              </div>
+            </div>
+            <button class="link-forte" type="button" id="d-ler">Ler a história completa →</button>
+          </div>
+        </article>
 
-    <section class="grade" id="grade" aria-label="Outras histórias"></section>
-    <div class="vazio" id="vazio" hidden>
-      <p style="font-size:17px">Nenhuma história encontrada para essa busca.</p>
-      <button class="botao claro" type="button" id="limpar" style="margin-top:16px;border:1px solid var(--line)">Ver todas as histórias</button>
+        <section class="grade" id="grade" aria-label="Outras histórias"></section>
+        <div class="vazio" id="vazio" hidden>
+          <p style="font-size: 17px">Nenhuma história encontrada para essa busca.</p>
+          <button
+            class="botao claro"
+            type="button"
+            id="limpar"
+            style="margin-top: 16px; border: 1px solid var(--line)"
+          >
+            Ver todas as histórias
+          </button>
+        </div>
+
+        <section class="convite">
+          <div>
+            <h2>A Medicina Endocanabinoide é <em>indicada</em> para o seu caso?</h2>
+            <p>Comece pela triagem gratuita. Uma pessoa da equipe acompanha você em cada etapa.</p>
+          </div>
+          <a class="botao grande" href="/nova-triagem" target="_top"
+            >Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+          >
+        </section>
+      </main>
+      <footer class="rodape largura">
+        <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+        <nav aria-label="Institucional">
+          <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+          <a href="/termos-de-uso" target="_top">Termos de uso</a>
+          <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+        </nav>
+      </footer>
+      <dialog class="janela larga" id="janela-historia" aria-labelledby="jh-nome">
+        <button class="janela-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+        <div class="janela-corpo">
+          <span class="rotulo" id="jh-cat"></span>
+          <div class="jh-cabeca">
+            <span class="avatar" id="jh-ini"></span>
+            <div>
+              <h2 id="jh-nome" style="font-size: 26px"></h2>
+              <div id="jh-meta" style="font-size: 14px; color: var(--muted)"></div>
+            </div>
+          </div>
+          <p class="jh-depo" id="jh-depo"></p>
+          <div class="jh-etapas">
+            <div>
+              <b class="rotulo">01 · Antes</b>
+              <p id="jh-antes"></p>
+            </div>
+            <div>
+              <b class="rotulo">02 · Acolhimento</b>
+              <p id="jh-acolh"></p>
+            </div>
+            <div>
+              <b class="rotulo">03 · Hoje</b>
+              <p id="jh-hoje"></p>
+            </div>
+          </div>
+          <p class="jh-aviso">
+            Relato compartilhado com autorização. Resultados variam de pessoa para pessoa e dependem
+            de avaliação médica.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="botao" href="/nova-triagem" target="_top"
+              >Iniciar minha triagem <span class="seta" aria-hidden="true">→</span></a
+            >
+            <button
+              class="botao claro"
+              type="button"
+              data-fechar
+              style="border: 1px solid var(--line)"
+            >
+              Voltar às histórias
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
+    <script src="/opcoes/_dados.js"></script>
+    <script src="/opcoes/_base.js"></script>
+    <script>
+      var B = window.Be4,
+        D = window.Be4Dados;
+      var filtro = 'todas',
+        termo = '';
 
-    <section class="convite">
-      <div>
-        <h2>A Medicina Endocanabinoide é <em>indicada</em> para o seu caso?</h2>
-        <p>Comece pela triagem gratuita. Uma pessoa da equipe acompanha você em cada etapa.</p>
-      </div>
-      <a class="botao grande" href="/nova-triagem" target="_top">Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-    </section>
-  </main>
-  <footer class="rodape largura">
-    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
-    <nav aria-label="Institucional">
-      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
-      <a href="/termos-de-uso" target="_top">Termos de uso</a>
-      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
-    </nav>
-  </footer>
-  <dialog class="janela larga" id="janela-historia" aria-labelledby="jh-nome">
-    <button class="janela-fechar" type="button" data-fechar aria-label="Fechar">×</button>
-    <div class="janela-corpo">
-      <span class="rotulo" id="jh-cat"></span>
-      <div class="jh-cabeca"><span class="avatar" id="jh-ini"></span><div><h2 id="jh-nome" style="font-size:26px"></h2><div id="jh-meta" style="font-size:14px;color:var(--muted)"></div></div></div>
-      <p class="jh-depo" id="jh-depo"></p>
-      <div class="jh-etapas">
-        <div><b class="rotulo">01 · Antes</b><p id="jh-antes"></p></div>
-        <div><b class="rotulo">02 · Acolhimento</b><p id="jh-acolh"></p></div>
-        <div><b class="rotulo">03 · Hoje</b><p id="jh-hoje"></p></div>
-      </div>
-      <p class="jh-aviso">Relato compartilhado com autorização. Resultados variam de pessoa para pessoa e dependem de avaliação médica.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="botao" href="/nova-triagem" target="_top">Iniciar minha triagem <span class="seta" aria-hidden="true">→</span></a>
-        <button class="botao claro" type="button" data-fechar style="border:1px solid var(--line)">Voltar às histórias</button>
-      </div>
-    </div>
-  </dialog>
-</div>
-<script src="/opcoes/_dados.js"></script>
-<script src="/opcoes/_base.js"></script>
-<script>
-var B=window.Be4,D=window.Be4Dados;
-var filtro='todas',termo='';
+      function abrirHistoria(id) {
+        var h = D.historias.filter(function (x) {
+          return x.id === id;
+        })[0];
+        if (!h) return;
+        B.$('#jh-cat').textContent = h.categoriaNome + ' · ' + h.tempo;
+        B.$('#jh-ini').textContent = h.nome[0];
+        B.$('#jh-nome').textContent = h.nome;
+        B.$('#jh-meta').textContent =
+          h.condicao + (h.relatoPor ? ' · ' + h.relatoPor : ' · ' + h.idade + ' anos');
+        B.$('#jh-depo').textContent = '“' + h.depoimento + '”';
+        B.$('#jh-antes').textContent = h.antes;
+        B.$('#jh-acolh').textContent = h.acolhimento;
+        B.$('#jh-hoje').textContent = h.hoje;
+        B.abrirJanela(B.$('#janela-historia'));
+      }
 
-function abrirHistoria(id){
-  var h=D.historias.filter(function(x){return x.id===id})[0]; if(!h) return;
-  B.$('#jh-cat').textContent=h.categoriaNome+' · '+h.tempo;
-  B.$('#jh-ini').textContent=h.nome[0];
-  B.$('#jh-nome').textContent=h.nome;
-  B.$('#jh-meta').textContent=h.condicao+(h.relatoPor?' · '+h.relatoPor:' · '+h.idade+' anos');
-  B.$('#jh-depo').textContent='“'+h.depoimento+'”';
-  B.$('#jh-antes').textContent=h.antes;
-  B.$('#jh-acolh').textContent=h.acolhimento;
-  B.$('#jh-hoje').textContent=h.hoje;
-  B.abrirJanela(B.$('#janela-historia'));
-}
-
-function semAcento(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-function lista(){
-  return D.historias.filter(function(h){
-    var okCat=filtro==='todas'||h.categoria===filtro;
-    var t=semAcento(termo.trim());
-    var okBusca=!t||semAcento(h.nome+' '+h.condicao+' '+h.depoimento+' '+h.categoriaNome).indexOf(t)>-1;
-    return okCat&&okBusca;
-  });
-}
-function desenharFiltros(){
-  B.$('#filtros').innerHTML=D.categoriasHistorias.map(function(c){
-    var n=c.id==='todas'?D.historias.length:D.historias.filter(function(h){return h.categoria===c.id}).length;
-    return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===filtro)+'">'+c.nome+'<small>'+n+'</small></button>';
-  }).join('');
-}
-function desenhar(){
-  var l=lista();
-  var vazio=!l.length;
-  B.$('#vazio').hidden=!vazio;
-  B.$('#destaque').hidden=vazio;
-  B.$('#grade').hidden=vazio;
-  if(vazio) return;
-  var d=l[0];
-  B.$('#d-cat').textContent=d.categoriaNome;
-  B.$('#d-rotulo').textContent='Em destaque · '+d.categoriaNome;
-  B.$('#d-citacao').textContent='“'+d.depoimento+'”';
-  B.$('#d-ini').textContent=d.nome[0];
-  B.$('#d-nome').textContent=d.nome;
-  B.$('#d-meta').textContent=d.condicao+' · '+d.tempo;
-  B.$('#d-ler').setAttribute('data-id',d.id);
-  B.animar(B.$('#destaque'));
-  var resto=l.slice(1);
-  B.$('#grade').innerHTML=resto.map(function(h){
-    return '<button class="cartao" type="button" data-id="'+h.id+'">'+
-      '<span class="etiqueta">'+h.categoriaNome+'</span>'+
-      '<p>“'+h.destaque.charAt(0).toUpperCase()+h.destaque.slice(1)+'”</p>'+
-      '<span class="quem"><b>'+h.nome+'</b> · '+(h.relatoPor||h.condicao)+' · '+h.tempo.replace(' de tratamento','')+'</span>'+
-      '<span class="ler">Ler a história →</span></button>';
-  }).join('')+(filtro==='todas'&&!termo.trim()?'<a class="cartao conte" data-whatsapp="Olá! Sou paciente da Be4Hope e gostaria de compartilhar a minha história." href="'+B.linkWhatsApp('Olá! Sou paciente da Be4Hope e gostaria de compartilhar a minha história.')+'" target="_blank" rel="noopener"><span class="etiqueta">Sua vez</span><b>Também quer contar a sua história?</b><p style="color:var(--muted);font-size:15px">Só publicamos com a sua autorização.</p><span class="ler">Contar pelo WhatsApp →</span></a>':'');
-  B.animar(B.$('#grade'));
-}
-B.$('#filtros').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-cat]'); if(!b) return;
-  filtro=b.getAttribute('data-cat'); desenharFiltros(); desenhar();
-});
-B.$('#busca').addEventListener('input',function(e){termo=e.target.value; desenhar();});
-B.$('#limpar').addEventListener('click',function(){filtro='todas';termo='';B.$('#busca').value='';desenharFiltros();desenhar();});
-B.$('#grade').addEventListener('click',function(e){var c=e.target.closest('[data-id]'); if(c) abrirHistoria(c.getAttribute('data-id'));});
-B.$('#d-ler').addEventListener('click',function(){abrirHistoria(this.getAttribute('data-id'));});
-desenharFiltros(); desenhar();
-</script>
-</body>
+      function semAcento(s) {
+        return s
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+      function lista() {
+        return D.historias.filter(function (h) {
+          var okCat = filtro === 'todas' || h.categoria === filtro;
+          var t = semAcento(termo.trim());
+          var okBusca =
+            !t ||
+            semAcento(
+              h.nome + ' ' + h.condicao + ' ' + h.depoimento + ' ' + h.categoriaNome,
+            ).indexOf(t) > -1;
+          return okCat && okBusca;
+        });
+      }
+      function desenharFiltros() {
+        B.$('#filtros').innerHTML = D.categoriasHistorias
+          .map(function (c) {
+            var n =
+              c.id === 'todas'
+                ? D.historias.length
+                : D.historias.filter(function (h) {
+                    return h.categoria === c.id;
+                  }).length;
+            return (
+              '<button type="button" data-cat="' +
+              c.id +
+              '" aria-pressed="' +
+              (c.id === filtro) +
+              '">' +
+              c.nome +
+              '<small>' +
+              n +
+              '</small></button>'
+            );
+          })
+          .join('');
+      }
+      function desenhar() {
+        var l = lista();
+        var vazio = !l.length;
+        B.$('#vazio').hidden = !vazio;
+        B.$('#destaque').hidden = vazio;
+        B.$('#grade').hidden = vazio;
+        if (vazio) return;
+        var d = l[0];
+        B.$('#d-cat').textContent = d.categoriaNome;
+        B.$('#d-rotulo').textContent = 'Em destaque · ' + d.categoriaNome;
+        B.$('#d-citacao').textContent = '“' + d.depoimento + '”';
+        B.$('#d-ini').textContent = d.nome[0];
+        B.$('#d-nome').textContent = d.nome;
+        B.$('#d-meta').textContent = d.condicao + ' · ' + d.tempo;
+        B.$('#d-ler').setAttribute('data-id', d.id);
+        B.animar(B.$('#destaque'));
+        var resto = l.slice(1);
+        B.$('#grade').innerHTML =
+          resto
+            .map(function (h) {
+              return (
+                '<button class="cartao" type="button" data-id="' +
+                h.id +
+                '">' +
+                '<span class="etiqueta">' +
+                h.categoriaNome +
+                '</span>' +
+                '<p>“' +
+                h.destaque.charAt(0).toUpperCase() +
+                h.destaque.slice(1) +
+                '”</p>' +
+                '<span class="quem"><b>' +
+                h.nome +
+                '</b> · ' +
+                (h.relatoPor || h.condicao) +
+                ' · ' +
+                h.tempo.replace(' de tratamento', '') +
+                '</span>' +
+                '<span class="ler">Ler a história →</span></button>'
+              );
+            })
+            .join('') +
+          (filtro === 'todas' && !termo.trim()
+            ? '<a class="cartao conte" data-whatsapp="Olá! Sou paciente da Be4Hope e gostaria de compartilhar a minha história." href="' +
+              B.linkWhatsApp(
+                'Olá! Sou paciente da Be4Hope e gostaria de compartilhar a minha história.',
+              ) +
+              '" target="_blank" rel="noopener"><span class="etiqueta">Sua vez</span><b>Também quer contar a sua história?</b><p style="color:var(--muted);font-size:15px">Só publicamos com a sua autorização.</p><span class="ler">Contar pelo WhatsApp →</span></a>'
+            : '');
+        B.animar(B.$('#grade'));
+      }
+      B.$('#filtros').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-cat]');
+        if (!b) return;
+        filtro = b.getAttribute('data-cat');
+        desenharFiltros();
+        desenhar();
+      });
+      B.$('#busca').addEventListener('input', function (e) {
+        termo = e.target.value;
+        desenhar();
+      });
+      B.$('#limpar').addEventListener('click', function () {
+        filtro = 'todas';
+        termo = '';
+        B.$('#busca').value = '';
+        desenharFiltros();
+        desenhar();
+      });
+      B.$('#grade').addEventListener('click', function (e) {
+        var c = e.target.closest('[data-id]');
+        if (c) abrirHistoria(c.getAttribute('data-id'));
+      });
+      B.$('#d-ler').addEventListener('click', function () {
+        abrirHistoria(this.getAttribute('data-id'));
+      });
+      desenharFiltros();
+      desenhar();
+    </script>
+  </body>
 </html>

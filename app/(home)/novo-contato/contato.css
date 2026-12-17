@@ -18,7 +18,7 @@
   gap: 28px;
 }
 .np .lado::after {
-  content: "be.";
+  content: 'be.';
   position: absolute;
   right: -30px;
   bottom: -80px;
@@ -128,7 +128,7 @@
 .np .assuntos button:hover {
   border-color: var(--orange);
 }
-.np .assuntos button[aria-pressed="true"] {
+.np .assuntos button[aria-pressed='true'] {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;

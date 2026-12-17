@@ -44,7 +44,9 @@
       'https://wa.me/' +
       WHATSAPP +
       '?text=' +
-      encodeURIComponent(texto || 'Olá! Vim pelo site da Be4Hope e gostaria de iniciar meu acolhimento.')
+      encodeURIComponent(
+        texto || 'Olá! Vim pelo site da Be4Hope e gostaria de iniciar meu acolhimento.',
+      )
     );
   };
   B.abrirWhatsApp = function (texto) {

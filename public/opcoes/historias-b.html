@@ -1,178 +1,577 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Histórias — Opção B Imersiva</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/opcoes/_base.css">
-<style>
-.jh-cabeca{display:flex;align-items:center;gap:14px}
-.jh-cabeca .avatar{width:52px;height:52px;font-size:20px}
-.jh-depo{font-family:var(--f-display);font-size:22px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
-.jh-etapas{display:grid;gap:14px;margin-top:4px}
-.jh-etapas div{background:var(--cream);border-radius:20px;padding:18px 20px}
-.jh-etapas b{display:block;margin-bottom:6px}
-.jh-etapas p{font-size:15px;line-height:1.6;color:var(--ink-2)}
-.jh-aviso{font-size:12.5px;color:var(--muted)}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:700 18px var(--f-display);flex:none}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Histórias — Opção B Imersiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/opcoes/_base.css" />
+    <style>
+      .jh-cabeca {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .jh-cabeca .avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+      }
+      .jh-depo {
+        font-family: var(--f-display);
+        font-size: 22px;
+        line-height: 1.35;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .jh-etapas {
+        display: grid;
+        gap: 14px;
+        margin-top: 4px;
+      }
+      .jh-etapas div {
+        background: var(--cream);
+        border-radius: 20px;
+        padding: 18px 20px;
+      }
+      .jh-etapas b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .jh-etapas p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+      .jh-aviso {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 18px var(--f-display);
+        flex: none;
+      }
 
-.palco{position:relative;min-height:760px;color:#fff;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 20%,rgba(234,84,41,.45),transparent 45%),radial-gradient(circle at 70% 90%,rgba(232,180,74,.3),transparent 40%),linear-gradient(135deg,var(--moss) 0%,var(--moss-d) 60%,var(--ink) 100%)}
-.palco::after{content:'be.';position:absolute;right:-40px;bottom:-90px;font:800 420px/1 var(--f-display);color:rgba(255,255,255,.04);pointer-events:none}
-.palco-corpo{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:48px;padding-top:40px;padding-bottom:64px}
-.palco .selo{background:rgba(255,255,255,.14);color:#fff}
-.citacao{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:-.03em;margin-top:24px;max-width:860px}
-.citacao em{color:var(--sun);font-style:italic}
-.quem{margin-top:24px;font-size:16px;color:rgba(255,255,255,.8)}
-.quem b{color:#fff}
-.palco-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
-.seta-redonda{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;transition:background .2s}
-.seta-redonda:hover{background:rgba(255,255,255,.2)}
-.seta-redonda svg{width:20px;height:20px}
-.contador{font-family:var(--f-mono);font-size:13px;color:rgba(255,255,255,.7);min-width:54px;text-align:center}
-.pessoas{display:flex;flex-direction:column;gap:8px}
-.pessoas button{text-align:left;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;transition:background .2s,border-color .2s,transform .2s}
-.pessoas button:hover{background:rgba(255,255,255,.14);transform:translateX(-3px)}
-.pessoas button[aria-pressed="true"]{background:rgba(255,255,255,.95);color:var(--ink);border-color:#fff}
-.pessoas .ini{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:700 15px var(--f-display);flex:none}
-.pessoas button[aria-pressed="true"] .ini{background:var(--orange);color:#fff}
-.pessoas b{font-family:var(--f-display);font-size:15px}
-.pessoas small{font-size:12.5px;opacity:.75}
-.jornada{padding-top:80px;padding-bottom:40px}
-.jornada h2{font-size:clamp(34px,4.5vw,52px);line-height:1}
-.passos{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:p}
-.passo{background:#fff;border-radius:var(--raio);padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
-.passo:not(:last-child)::after{content:'';position:absolute;top:44px;right:-20px;width:20px;height:2px;background:var(--line)}
-.passo p{font-size:16px;line-height:1.6;color:var(--ink-2)}
-.passo:nth-child(3){background:var(--peach)}
-.ver-mais{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.ver-mais small{color:var(--muted);font-size:13px}
-.final{margin-top:56px;margin-bottom:80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
-.final > div{border-radius:32px;padding:48px}
-.final .chamada{background:var(--orange);color:#fff}
-.final .chamada h2{font-size:clamp(30px,4vw,44px);line-height:1.02;color:#fff}
-.final .chamada h2 em{color:var(--ink)}
-.final .chamada p{margin-top:12px;font-size:17px;opacity:.9}
-.final .numero{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.final .numero b{font:800 64px/1 var(--f-display);color:var(--sun);letter-spacing:-.04em}
-.final .numero span{color:rgba(255,255,255,.75);font-size:15px;line-height:1.5}
-@media (max-width:960px){
-  .palco{min-height:0}
-  .palco-corpo{grid-template-columns:minmax(0,1fr);gap:32px}
-  .pessoas{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px 4px}
-  .pessoas button{flex:none}
-  .passos{grid-template-columns:minmax(0,1fr)}
-  .passo:not(:last-child)::after{display:none}
-  .final{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:640px){
-  .pessoas{margin:0 -20px;padding:0 20px 4px}
-  .final > div{padding:34px 26px}
-  .jornada{padding-top:56px}
-}
-</style>
-</head>
-<body>
-<div class="pagina">
-  <section class="palco" aria-label="História em destaque">
-    <header class="topo largura topo-escuro">
-    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
-    <nav class="topo-nav" id="menu" aria-label="Principal">
-      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias" aria-current="page">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
-    </nav>
-    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
-    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
-    <div class="palco-corpo largura">
-      <div>
-        <span class="selo" id="p-cat">Histórias reais</span>
-        <p class="citacao" id="p-citacao" aria-live="polite"></p>
-        <p class="quem" id="p-quem"></p>
-        <div class="palco-acoes">
-          <button class="seta-redonda" type="button" id="anterior" aria-label="História anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
-          <span class="contador" id="contador">1 / 6</span>
-          <button class="seta-redonda" type="button" id="proxima" aria-label="Próxima história"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-          <a class="botao" href="#jornada" style="margin-left:8px">Ver a jornada completa ↓</a>
+      .palco {
+        position: relative;
+        min-height: 760px;
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(circle at 85% 20%, rgba(234, 84, 41, 0.45), transparent 45%),
+          radial-gradient(circle at 70% 90%, rgba(232, 180, 74, 0.3), transparent 40%),
+          linear-gradient(135deg, var(--moss) 0%, var(--moss-d) 60%, var(--ink) 100%);
+      }
+      .palco::after {
+        content: 'be.';
+        position: absolute;
+        right: -40px;
+        bottom: -90px;
+        font: 800 420px/1 var(--f-display);
+        color: rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+      }
+      .palco-corpo {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        align-items: end;
+        gap: 48px;
+        padding-top: 40px;
+        padding-bottom: 64px;
+      }
+      .palco .selo {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+      .citacao {
+        font-family: var(--f-display);
+        font-weight: 600;
+        font-size: clamp(30px, 4.4vw, 56px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin-top: 24px;
+        max-width: 860px;
+      }
+      .citacao em {
+        color: var(--sun);
+        font-style: italic;
+      }
+      .quem {
+        margin-top: 24px;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .quem b {
+        color: #fff;
+      }
+      .palco-acoes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .seta-redonda {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        transition: background 0.2s;
+      }
+      .seta-redonda:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .seta-redonda svg {
+        width: 20px;
+        height: 20px;
+      }
+      .contador {
+        font-family: var(--f-mono);
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        min-width: 54px;
+        text-align: center;
+      }
+      .pessoas {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pessoas button {
+        text-align: left;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .pessoas button:hover {
+        background: rgba(255, 255, 255, 0.14);
+        transform: translateX(-3px);
+      }
+      .pessoas button[aria-pressed='true'] {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--ink);
+        border-color: #fff;
+      }
+      .pessoas .ini {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+        display: grid;
+        place-items: center;
+        font: 700 15px var(--f-display);
+        flex: none;
+      }
+      .pessoas button[aria-pressed='true'] .ini {
+        background: var(--orange);
+        color: #fff;
+      }
+      .pessoas b {
+        font-family: var(--f-display);
+        font-size: 15px;
+      }
+      .pessoas small {
+        font-size: 12.5px;
+        opacity: 0.75;
+      }
+      .jornada {
+        padding-top: 80px;
+        padding-bottom: 40px;
+      }
+      .jornada h2 {
+        font-size: clamp(34px, 4.5vw, 52px);
+        line-height: 1;
+      }
+      .passos {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        counter-reset: p;
+      }
+      .passo {
+        background: #fff;
+        border-radius: var(--raio);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+      }
+      .passo:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 44px;
+        right: -20px;
+        width: 20px;
+        height: 2px;
+        background: var(--line);
+      }
+      .passo p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+      .passo:nth-child(3) {
+        background: var(--peach);
+      }
+      .ver-mais {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ver-mais small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .final {
+        margin-top: 56px;
+        margin-bottom: 80px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 20px;
+      }
+      .final > div {
+        border-radius: 32px;
+        padding: 48px;
+      }
+      .final .chamada {
+        background: var(--orange);
+        color: #fff;
+      }
+      .final .chamada h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.02;
+        color: #fff;
+      }
+      .final .chamada h2 em {
+        color: var(--ink);
+      }
+      .final .chamada p {
+        margin-top: 12px;
+        font-size: 17px;
+        opacity: 0.9;
+      }
+      .final .numero {
+        background: var(--ink);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+      .final .numero b {
+        font: 800 64px/1 var(--f-display);
+        color: var(--sun);
+        letter-spacing: -0.04em;
+      }
+      .final .numero span {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      @media (max-width: 960px) {
+        .palco {
+          min-height: 0;
+        }
+        .palco-corpo {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+        .pessoas {
+          flex-direction: row;
+          overflow-x: auto;
+          scrollbar-width: none;
+          margin: 0 -32px;
+          padding: 0 32px 4px;
+        }
+        .pessoas button {
+          flex: none;
+        }
+        .passos {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .passo:not(:last-child)::after {
+          display: none;
+        }
+        .final {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .pessoas {
+          margin: 0 -20px;
+          padding: 0 20px 4px;
+        }
+        .final > div {
+          padding: 34px 26px;
+        }
+        .jornada {
+          padding-top: 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina">
+      <section class="palco" aria-label="História em destaque">
+        <header class="topo largura topo-escuro">
+          <a
+            class="topo-logo"
+            href="/nova-home"
+            target="_top"
+            data-pagina="site"
+            aria-label="Be4Hope, página inicial"
+            ><span>be.</span><span>4hope</span></a
+          >
+          <nav class="topo-nav" id="menu" aria-label="Principal">
+            <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a
+            ><a href="/nova-triagem" target="_top">Triagem</a
+            ><a
+              href="/opcoes?pagina=historias"
+              target="_top"
+              data-pagina="historias"
+              aria-current="page"
+              >Histórias</a
+            ><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a
+            ><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa"
+              >Programas de Acesso</a
+            ><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a
+            ><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+          </nav>
+          <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+          <button
+            class="topo-menu"
+            type="button"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </header>
+        <div class="palco-corpo largura">
+          <div>
+            <span class="selo" id="p-cat">Histórias reais</span>
+            <p class="citacao" id="p-citacao" aria-live="polite"></p>
+            <p class="quem" id="p-quem"></p>
+            <div class="palco-acoes">
+              <button
+                class="seta-redonda"
+                type="button"
+                id="anterior"
+                aria-label="História anterior"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18 9 12l6-6" />
+                </svg>
+              </button>
+              <span class="contador" id="contador">1 / 6</span>
+              <button class="seta-redonda" type="button" id="proxima" aria-label="Próxima história">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <a class="botao" href="#jornada" style="margin-left: 8px">Ver a jornada completa ↓</a>
+            </div>
+          </div>
+          <div class="pessoas" role="group" aria-label="Escolher história" id="pessoas"></div>
         </div>
-      </div>
-      <div class="pessoas" role="group" aria-label="Escolher história" id="pessoas"></div>
+      </section>
+      <main class="largura">
+        <section class="jornada" id="jornada">
+          <span class="rotulo" id="j-tempo"></span>
+          <h2 style="margin-top: 12px">
+            A jornada d<span id="j-artigo">o</span> <em id="j-nome"></em>
+          </h2>
+          <div class="passos" id="passos" aria-live="polite">
+            <div class="passo">
+              <span class="rotulo">01 · Antes</span>
+              <p id="j-antes"></p>
+            </div>
+            <div class="passo">
+              <span class="rotulo">02 · Acolhimento</span>
+              <p id="j-acolh"></p>
+            </div>
+            <div class="passo">
+              <span class="rotulo">03 · Hoje</span>
+              <p id="j-hoje"></p>
+            </div>
+          </div>
+          <div class="ver-mais">
+            <small
+              >Relato compartilhado com autorização. Resultados variam de pessoa para pessoa e
+              dependem de avaliação médica.</small
+            >
+            <button class="botao escuro pequeno" type="button" id="seguinte">
+              Próxima história <span class="seta" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+        <section class="final">
+          <div class="chamada">
+            <h2>Sua história pode ser a <em>próxima.</em></h2>
+            <p>A triagem é gratuita e leva poucos minutos.</p>
+            <a
+              class="botao claro grande"
+              href="/nova-triagem"
+              target="_top"
+              style="margin-top: 26px"
+              >Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="numero">
+            <b>8.000+</b>
+            <span>pacientes acolhidos em 26 estados, com atendimento 100% on-line.</span>
+          </div>
+        </section>
+      </main>
+      <footer class="rodape largura">
+        <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+        <nav aria-label="Institucional">
+          <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+          <a href="/termos-de-uso" target="_top">Termos de uso</a>
+          <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+        </nav>
+      </footer>
     </div>
-  </section>
-  <main class="largura">
-    <section class="jornada" id="jornada">
-      <span class="rotulo" id="j-tempo"></span>
-      <h2 style="margin-top:12px">A jornada d<span id="j-artigo">o</span> <em id="j-nome"></em></h2>
-      <div class="passos" id="passos" aria-live="polite">
-        <div class="passo"><span class="rotulo">01 · Antes</span><p id="j-antes"></p></div>
-        <div class="passo"><span class="rotulo">02 · Acolhimento</span><p id="j-acolh"></p></div>
-        <div class="passo"><span class="rotulo">03 · Hoje</span><p id="j-hoje"></p></div>
-      </div>
-      <div class="ver-mais">
-        <small>Relato compartilhado com autorização. Resultados variam de pessoa para pessoa e dependem de avaliação médica.</small>
-        <button class="botao escuro pequeno" type="button" id="seguinte">Próxima história <span class="seta" aria-hidden="true">→</span></button>
-      </div>
-    </section>
-    <section class="final">
-      <div class="chamada">
-        <h2>Sua história pode ser a <em>próxima.</em></h2>
-        <p>A triagem é gratuita e leva poucos minutos.</p>
-        <a class="botao claro grande" href="/nova-triagem" target="_top" style="margin-top:26px">Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-      </div>
-      <div class="numero">
-        <b>8.000+</b>
-        <span>pacientes acolhidos em 26 estados, com atendimento 100% on-line.</span>
-      </div>
-    </section>
-  </main>
-  <footer class="rodape largura">
-    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
-    <nav aria-label="Institucional">
-      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
-      <a href="/termos-de-uso" target="_top">Termos de uso</a>
-      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
-    </nav>
-  </footer>
-</div>
-<script src="/opcoes/_dados.js"></script>
-<script src="/opcoes/_base.js"></script>
-<script>
-var B=window.Be4,D=window.Be4Dados,H=D.historias;
-var atual=Math.max(0,H.map(function(h){return h.id}).indexOf('roberto'));
-var FEMININOS={helena:1,mariana:1,beatriz:1};
-B.$('#pessoas').innerHTML=H.map(function(h,i){
-  return '<button type="button" data-i="'+i+'" aria-pressed="false"><span class="ini">'+h.nome[0]+'</span><span><b>'+h.nome+'</b><br><small>'+h.curta+'</small></span></button>';
-}).join('');
-function mostrar(i,rolar){
-  atual=(i+H.length)%H.length;
-  var h=H[atual];
-  var d=h.depoimento, x=d.lastIndexOf(h.destaque.replace(/[.]$/,''));
-  var html = x>-1 ? esc(d.slice(0,x))+'<em>'+esc(d.slice(x))+'</em>' : esc(d);
-  B.$('#p-citacao').innerHTML='“'+html+'”';
-  B.$('#p-quem').innerHTML='<b>'+esc(h.nome)+'</b> · '+esc(h.condicao)+' · '+esc(h.relatoPor||h.tempo);
-  B.$('#p-cat').textContent=h.categoriaNome;
-  B.$('#contador').textContent=(atual+1)+' / '+H.length;
-  B.$('#j-tempo').textContent=h.tempo;
-  B.$('#j-artigo').textContent=FEMININOS[h.id]?'a':'o';
-  B.$('#j-nome').textContent=h.primeiroNome;
-  B.$('#j-antes').textContent=h.antes;
-  B.$('#j-acolh').textContent=h.acolhimento;
-  B.$('#j-hoje').textContent=h.hoje;
-  B.$$('#pessoas button').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===atual))});
-  // Rola só a fileira de pessoas (scrollIntoView empurraria também o visor que mostra esta página).
-  var ativo=B.$('#pessoas button[aria-pressed="true"]'), fila=B.$('#pessoas');
-  if(ativo&&window.innerWidth<=960) fila.scrollTo({left:ativo.offsetLeft-(fila.clientWidth-ativo.offsetWidth)/2,behavior:'smooth'});
-  B.animar(B.$('#p-citacao')); B.animar(B.$('#passos'));
-  if(rolar) B.$('#jornada').scrollIntoView({behavior:'smooth'});
-}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-B.$('#pessoas').addEventListener('click',function(e){var b=e.target.closest('button[data-i]'); if(b) mostrar(+b.getAttribute('data-i'));});
-B.$('#anterior').addEventListener('click',function(){mostrar(atual-1)});
-B.$('#proxima').addEventListener('click',function(){mostrar(atual+1)});
-B.$('#seguinte').addEventListener('click',function(){mostrar(atual+1);window.scrollTo({top:0,behavior:'smooth'})});
-mostrar(atual);
-</script>
-</body>
+    <script src="/opcoes/_dados.js"></script>
+    <script src="/opcoes/_base.js"></script>
+    <script>
+      var B = window.Be4,
+        D = window.Be4Dados,
+        H = D.historias;
+      var atual = Math.max(
+        0,
+        H.map(function (h) {
+          return h.id;
+        }).indexOf('roberto'),
+      );
+      var FEMININOS = { helena: 1, mariana: 1, beatriz: 1 };
+      B.$('#pessoas').innerHTML = H.map(function (h, i) {
+        return (
+          '<button type="button" data-i="' +
+          i +
+          '" aria-pressed="false"><span class="ini">' +
+          h.nome[0] +
+          '</span><span><b>' +
+          h.nome +
+          '</b><br><small>' +
+          h.curta +
+          '</small></span></button>'
+        );
+      }).join('');
+      function mostrar(i, rolar) {
+        atual = (i + H.length) % H.length;
+        var h = H[atual];
+        var d = h.depoimento,
+          x = d.lastIndexOf(h.destaque.replace(/[.]$/, ''));
+        var html = x > -1 ? esc(d.slice(0, x)) + '<em>' + esc(d.slice(x)) + '</em>' : esc(d);
+        B.$('#p-citacao').innerHTML = '“' + html + '”';
+        B.$('#p-quem').innerHTML =
+          '<b>' + esc(h.nome) + '</b> · ' + esc(h.condicao) + ' · ' + esc(h.relatoPor || h.tempo);
+        B.$('#p-cat').textContent = h.categoriaNome;
+        B.$('#contador').textContent = atual + 1 + ' / ' + H.length;
+        B.$('#j-tempo').textContent = h.tempo;
+        B.$('#j-artigo').textContent = FEMININOS[h.id] ? 'a' : 'o';
+        B.$('#j-nome').textContent = h.primeiroNome;
+        B.$('#j-antes').textContent = h.antes;
+        B.$('#j-acolh').textContent = h.acolhimento;
+        B.$('#j-hoje').textContent = h.hoje;
+        B.$$('#pessoas button').forEach(function (b, k) {
+          b.setAttribute('aria-pressed', String(k === atual));
+        });
+        // Rola só a fileira de pessoas (scrollIntoView empurraria também o visor que mostra esta página).
+        var ativo = B.$('#pessoas button[aria-pressed="true"]'),
+          fila = B.$('#pessoas');
+        if (ativo && window.innerWidth <= 960)
+          fila.scrollTo({
+            left: ativo.offsetLeft - (fila.clientWidth - ativo.offsetWidth) / 2,
+            behavior: 'smooth',
+          });
+        B.animar(B.$('#p-citacao'));
+        B.animar(B.$('#passos'));
+        if (rolar) B.$('#jornada').scrollIntoView({ behavior: 'smooth' });
+      }
+      function esc(s) {
+        return s.replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+      B.$('#pessoas').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]');
+        if (b) mostrar(+b.getAttribute('data-i'));
+      });
+      B.$('#anterior').addEventListener('click', function () {
+        mostrar(atual - 1);
+      });
+      B.$('#proxima').addEventListener('click', function () {
+        mostrar(atual + 1);
+      });
+      B.$('#seguinte').addEventListener('click', function () {
+        mostrar(atual + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      mostrar(atual);
+    </script>
+  </body>
 </html>

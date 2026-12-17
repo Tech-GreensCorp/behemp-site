@@ -10,14 +10,14 @@
   function lerLead() {
     try {
       return JSON.parse(sessionStorage.getItem(CHAVE) || 'null');
-    } catch (e) {
+    } catch {
       return null;
     }
   }
   function guardarLead(dados) {
     try {
       sessionStorage.setItem(CHAVE, JSON.stringify(dados));
-    } catch (e) {
+    } catch {
       /* sem armazenamento: segue sem lembrar */
     }
   }

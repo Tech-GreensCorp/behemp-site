@@ -8,7 +8,13 @@
  */
 
 export type TipoCampo =
-  'input' | 'textarea' | 'select' | 'radio' | 'checkbox-group' | 'file' | 'currency';
+  | 'input'
+  | 'textarea'
+  | 'select'
+  | 'radio'
+  | 'checkbox-group'
+  | 'file'
+  | 'currency';
 
 export interface Campo {
   id: string;

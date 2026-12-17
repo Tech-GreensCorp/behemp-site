@@ -1,146 +1,601 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Programas de Acesso — Opção A Guia em etapas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/opcoes/_base.css">
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
-.hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;margin-top:18px}
-.hero p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:620px}
-.parceiros{display:grid;gap:14px}
-.parceiro{background:#fff;border-radius:24px;padding:22px 24px;display:flex;gap:16px;align-items:center}
-.parceiro .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 18px var(--f-display);color:#fff;flex:none}
-.parceiro b{font-family:var(--f-display);font-size:18px}
-.parceiro div div{font-size:14px;color:var(--muted);margin-top:2px}
-.bloco{margin-top:72px}
-.bloco > h2{font-size:clamp(32px,4vw,46px);line-height:1.05}
-.etapas{margin-top:30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;padding:0}
-.etapas button{width:100%;height:100%;text-align:left;background:rgba(255,255,255,.6);border:1px solid transparent;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;color:var(--ink);transition:background .25s,border-color .25s,transform .25s}
-.etapas button:hover{background:#fff;transform:translateY(-2px)}
-.etapas button[aria-selected="true"]{background:var(--ink);color:#fff}
-.etapas .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font:700 15px var(--f-display)}
-.etapas button[aria-selected="true"] .n{background:var(--sun);color:var(--ink)}
-.etapas b{font-family:var(--f-display);font-size:16px;line-height:1.2}
-.detalhe{margin-top:14px;background:#fff;border-radius:26px;padding:30px 32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.detalhe p{font-size:17px;line-height:1.6;color:var(--ink-2);max-width:760px}
-.detalhe .tempo{font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);background:#e6efe8;border-radius:999px;padding:8px 14px}
-.detalhe .nav{display:flex;gap:8px}
-.detalhe .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink)}
-.detalhe .nav button:disabled{opacity:.35;cursor:default}
-.detalhe .nav svg{width:18px;height:18px}
-.tres{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tres > div{background:#fff;border-radius:var(--raio);padding:30px;display:flex;flex-direction:column;gap:16px}
-.tres ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.tres li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
-.tres li::before{content:'';width:20px;height:20px;border-radius:50%;flex:none;margin-top:1px;background:var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9431c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center/12px no-repeat}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:8px 14px;border-radius:999px;background:var(--peach);color:var(--orange-d);font-size:14px;font-weight:500}
-.chips small{font-size:13px;color:var(--muted)}
-.duo{margin-top:20px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
-.duo > div{border-radius:var(--raio);padding:32px}
-.duo .beneficio{background:var(--moss);color:#fff}
-.duo .beneficio .rotulo{color:var(--sun)}
-.duo .beneficio p{margin-top:12px;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.85)}
-.duo .transp{background:var(--peach)}
-.duo .transp b{font-family:var(--f-display);font-size:20px}
-.duo .transp p{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
-.fim{margin-top:72px;border-radius:32px;background:var(--ink);color:#fff;padding:52px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-.fim h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
-.fim h2 em{color:var(--sun)}
-.fim p{margin-top:12px;color:rgba(255,255,255,.75);font-size:16.5px}
-.fim .acoes{display:flex;flex-wrap:wrap;gap:12px}
-@media (max-width:1000px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .etapas{grid-template-columns:minmax(0,1fr);gap:8px}
-  .etapas button{flex-direction:row;align-items:center}
-  .tres{grid-template-columns:minmax(0,1fr)}
-  .duo{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:640px){.fim{padding:34px 24px}.detalhe{padding:24px}}
-</style>
-</head>
-<body>
-<div class="pagina fundo-pessego">
-  <header class="topo largura">
-    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
-    <nav class="topo-nav" id="menu" aria-label="Principal">
-      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa" aria-current="page">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
-    </nav>
-    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
-    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
-  <main class="largura conteudo">
-    <section class="hero">
-      <div>
-        <span class="selo">Programa de Acesso Solidário</span>
-        <h1>Tratamento ao alcance de <em>quem precisa.</em></h1>
-        <p>Parceria entre a Greens Pharmaceutical e a Fundação Be4Hope para ampliar o acesso de pacientes em vulnerabilidade social ou econômica à Medicina Endocanabinoide.</p>
-      </div>
-      <div class="parceiros">
-        <div class="parceiro"><span class="ic" style="background:var(--moss)">G</span><div><b>Greens Pharmaceutical</b><div>Medicamentos, qualidade, regulatório e logística</div></div></div>
-        <div class="parceiro"><span class="ic" style="background:var(--orange)">be.</span><div><b>Fundação Be4Hope</b><div>Acolhimento, avaliação social e acompanhamento</div></div></div>
-      </div>
-    </section>
-    <section class="bloco">
-      <h2>Como funciona, <em>passo a passo</em></h2>
-      <ol class="etapas" role="tablist" aria-label="Etapas do programa" id="etapas"><li><button type="button" role="tab" aria-selected="true" data-i="0"><span class="n">1</span><b>Cadastro e acolhimento</b></button></li><li><button type="button" role="tab" aria-selected="false" data-i="1"><span class="n">2</span><b>Conferência documental</b></button></li><li><button type="button" role="tab" aria-selected="false" data-i="2"><span class="n">3</span><b>Avaliação social e técnica</b></button></li><li><button type="button" role="tab" aria-selected="false" data-i="3"><span class="n">4</span><b>Aprovação e benefício</b></button></li><li><button type="button" role="tab" aria-selected="false" data-i="4"><span class="n">5</span><b>Tratamento e acompanhamento</b></button></li></ol>
-      <div class="detalhe" role="tabpanel" id="detalhe" aria-live="polite">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <span class="tempo" id="d-tempo" style="align-self:flex-start"></span>
-          <p id="d-texto"></p>
-        </div>
-        <div class="nav"><button type="button" id="d-ant" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button><button type="button" id="d-prox" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
-      </div>
-    </section>
-    <section class="tres">
-      <div><span class="rotulo">Quem pode participar</span><ul><li>Prescrição médica válida</li><li>Indicação clínica compatível</li><li>Documentação exigida</li><li>Renda dentro dos critérios do programa</li><li>Cadastro sempre atualizado</li></ul></div>
-      <div><span class="rotulo">Podem ter prioridade</span><div class="chips"><span>Doenças raras</span><span>Epilepsia refratária</span><span>Autismo (TEA)</span><span>Paralisia cerebral</span><span>Doenças neurodegenerativas</span><span>Dor crônica refratária</span><span>Pacientes oncológicos</span></div><small style="font-size:13px;color:var(--muted)">E outras condições aprovadas pela comissão técnica.</small></div>
-      <div><span class="rotulo">Documentos</span><ul><li>Documento de identificação</li><li>Comprovante de residência</li><li>Prescrição médica e relatório clínico</li><li>Exames, quando necessários</li><li>Comprovante de renda</li></ul></div>
-    </section>
-    <section class="duo">
-      <div class="beneficio"><span class="rotulo">Benefícios possíveis</span><p>Acesso subsidiado aos medicamentos, apoio técnico, orientação farmacêutica e suporte ao uso correto da medicação. O percentual de subsídio é definido pelos critérios do programa e pode variar em cada caso.</p></div>
-      <div class="transp"><b>Transparência</b><p>Nenhum paciente tem benefício garantido automaticamente. Toda concessão depende da análise de elegibilidade, que pode ser revista periodicamente.</p></div>
-    </section>
-    <section class="fim">
-      <div><h2>O primeiro passo é a <em>triagem.</em></h2><p>Nela avaliamos seu caso e explicamos se o programa pode ajudar.</p></div>
-      <div class="acoes">
-        <a class="botao grande" href="/nova-triagem" target="_top">Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-        <a class="botao grande contorno" href="/programa-acesso-solidario" target="_top">Ler o regulamento completo</a>
-      </div>
-    </section>
-  </main>
-  <footer class="rodape largura">
-    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
-    <nav aria-label="Institucional">
-      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
-      <a href="/termos-de-uso" target="_top">Termos de uso</a>
-      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
-    </nav>
-  </footer>
-</div>
-<script src="/opcoes/_dados.js"></script>
-<script src="/opcoes/_base.js"></script>
-<script>
-var B=window.Be4,P=[["Cadastro e acolhimento", "Você faz a triagem gratuita e uma pessoa da Fundação Be4Hope entra em contato para entender o seu caso.", "Leva poucos minutos, on-line"], ["Conferência documental", "A equipe confere a prescrição, o relatório médico, os documentos pessoais e o comprovante de renda.", "Você envia tudo pela plataforma"], ["Avaliação social e técnica", "A Fundação analisa a situação socioeconômica, a renda familiar e a indicação clínica do seu caso.", "Análise individual e sigilosa"], ["Aprovação e benefício", "Se o caso for aprovado, definimos o tipo de benefício: acesso subsidiado, orientação e suporte ao tratamento.", "O percentual varia caso a caso"], ["Tratamento e acompanhamento", "O produto chega até você e a equipe acompanha o uso, a dose e a evolução, com revisões periódicas.", "Acompanhamento contínuo"]],atual=0;
-function mostrar(i){
-  atual=Math.max(0,Math.min(P.length-1,i));
-  B.$$('#etapas button').forEach(function(b,k){b.setAttribute('aria-selected',String(k===atual))});
-  B.$('#d-tempo').textContent='Etapa '+(atual+1)+' de '+P.length+' · '+P[atual][2];
-  B.$('#d-texto').textContent=P[atual][1];
-  B.$('#d-ant').disabled=atual===0; B.$('#d-prox').disabled=atual===P.length-1;
-  B.animar(B.$('#detalhe'));
-}
-B.$('#etapas').addEventListener('click',function(e){var b=e.target.closest('button[data-i]'); if(b) mostrar(+b.getAttribute('data-i'))});
-B.$('#etapas').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();mostrar(atual+1);B.$$('#etapas button')[atual].focus()} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();mostrar(atual-1);B.$$('#etapas button')[atual].focus()}});
-B.$('#d-ant').addEventListener('click',function(){mostrar(atual-1)});
-B.$('#d-prox').addEventListener('click',function(){mostrar(atual+1)});
-mostrar(0);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Programas de Acesso — Opção A Guia em etapas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/opcoes/_base.css" />
+    <style>
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 48px;
+        align-items: end;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 72px);
+        line-height: 0.98;
+        margin-top: 18px;
+      }
+      .hero p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-top: 18px;
+        max-width: 620px;
+      }
+      .parceiros {
+        display: grid;
+        gap: 14px;
+      }
+      .parceiro {
+        background: #fff;
+        border-radius: 24px;
+        padding: 22px 24px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .parceiro .ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font: 800 18px var(--f-display);
+        color: #fff;
+        flex: none;
+      }
+      .parceiro b {
+        font-family: var(--f-display);
+        font-size: 18px;
+      }
+      .parceiro div div {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .bloco {
+        margin-top: 72px;
+      }
+      .bloco > h2 {
+        font-size: clamp(32px, 4vw, 46px);
+        line-height: 1.05;
+      }
+      .etapas {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        list-style: none;
+        padding: 0;
+      }
+      .etapas button {
+        width: 100%;
+        height: 100%;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid transparent;
+        border-radius: 22px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        color: var(--ink);
+        transition:
+          background 0.25s,
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .etapas button:hover {
+        background: #fff;
+        transform: translateY(-2px);
+      }
+      .etapas button[aria-selected='true'] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .etapas .n {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--orange);
+        color: #fff;
+        font: 700 15px var(--f-display);
+      }
+      .etapas button[aria-selected='true'] .n {
+        background: var(--sun);
+        color: var(--ink);
+      }
+      .etapas b {
+        font-family: var(--f-display);
+        font-size: 16px;
+        line-height: 1.2;
+      }
+      .detalhe {
+        margin-top: 14px;
+        background: #fff;
+        border-radius: 26px;
+        padding: 30px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .detalhe p {
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--ink-2);
+        max-width: 760px;
+      }
+      .detalhe .tempo {
+        font-family: var(--f-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--moss);
+        background: #e6efe8;
+        border-radius: 999px;
+        padding: 8px 14px;
+      }
+      .detalhe .nav {
+        display: flex;
+        gap: 8px;
+      }
+      .detalhe .nav button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+      }
+      .detalhe .nav button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .detalhe .nav svg {
+        width: 18px;
+        height: 18px;
+      }
+      .tres {
+        margin-top: 72px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .tres > div {
+        background: #fff;
+        border-radius: var(--raio);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .tres ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .tres li {
+        display: flex;
+        gap: 10px;
+        font-size: 15.5px;
+        line-height: 1.45;
+      }
+      .tres li::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        flex: none;
+        margin-top: 1px;
+        background: var(--peach)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9431c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E")
+          center/12px no-repeat;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips span {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--peach);
+        color: var(--orange-d);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .chips small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .duo {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 20px;
+      }
+      .duo > div {
+        border-radius: var(--raio);
+        padding: 32px;
+      }
+      .duo .beneficio {
+        background: var(--moss);
+        color: #fff;
+      }
+      .duo .beneficio .rotulo {
+        color: var(--sun);
+      }
+      .duo .beneficio p {
+        margin-top: 12px;
+        font-size: 16.5px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .duo .transp {
+        background: var(--peach);
+      }
+      .duo .transp b {
+        font-family: var(--f-display);
+        font-size: 20px;
+      }
+      .duo .transp p {
+        margin-top: 10px;
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+      .fim {
+        margin-top: 72px;
+        border-radius: 32px;
+        background: var(--ink);
+        color: #fff;
+        padding: 52px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .fim h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.05;
+      }
+      .fim h2 em {
+        color: var(--sun);
+      }
+      .fim p {
+        margin-top: 12px;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 16.5px;
+      }
+      .fim .acoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      @media (max-width: 1000px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .etapas {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 8px;
+        }
+        .etapas button {
+          flex-direction: row;
+          align-items: center;
+        }
+        .tres {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .duo {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .fim {
+          padding: 34px 24px;
+        }
+        .detalhe {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina fundo-pessego">
+      <header class="topo largura">
+        <a
+          class="topo-logo"
+          href="/nova-home"
+          target="_top"
+          data-pagina="site"
+          aria-label="Be4Hope, página inicial"
+          ><span>be.</span><span>4hope</span></a
+        >
+        <nav class="topo-nav" id="menu" aria-label="Principal">
+          <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a
+          ><a href="/nova-triagem" target="_top">Triagem</a
+          ><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a
+          ><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a
+          ><a
+            href="/opcoes?pagina=programa"
+            target="_top"
+            data-pagina="programa"
+            aria-current="page"
+            >Programas de Acesso</a
+          ><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a
+          ><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+        </nav>
+        <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+        <button
+          class="topo-menu"
+          type="button"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </header>
+      <main class="largura conteudo">
+        <section class="hero">
+          <div>
+            <span class="selo">Programa de Acesso Solidário</span>
+            <h1>Tratamento ao alcance de <em>quem precisa.</em></h1>
+            <p>
+              Parceria entre a Greens Pharmaceutical e a Fundação Be4Hope para ampliar o acesso de
+              pacientes em vulnerabilidade social ou econômica à Medicina Endocanabinoide.
+            </p>
+          </div>
+          <div class="parceiros">
+            <div class="parceiro">
+              <span class="ic" style="background: var(--moss)">G</span>
+              <div>
+                <b>Greens Pharmaceutical</b>
+                <div>Medicamentos, qualidade, regulatório e logística</div>
+              </div>
+            </div>
+            <div class="parceiro">
+              <span class="ic" style="background: var(--orange)">be.</span>
+              <div>
+                <b>Fundação Be4Hope</b>
+                <div>Acolhimento, avaliação social e acompanhamento</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="bloco">
+          <h2>Como funciona, <em>passo a passo</em></h2>
+          <ol class="etapas" role="tablist" aria-label="Etapas do programa" id="etapas">
+            <li>
+              <button type="button" role="tab" aria-selected="true" data-i="0">
+                <span class="n">1</span><b>Cadastro e acolhimento</b>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" data-i="1">
+                <span class="n">2</span><b>Conferência documental</b>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" data-i="2">
+                <span class="n">3</span><b>Avaliação social e técnica</b>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" data-i="3">
+                <span class="n">4</span><b>Aprovação e benefício</b>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" data-i="4">
+                <span class="n">5</span><b>Tratamento e acompanhamento</b>
+              </button>
+            </li>
+          </ol>
+          <div class="detalhe" role="tabpanel" id="detalhe" aria-live="polite">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <span class="tempo" id="d-tempo" style="align-self: flex-start"></span>
+              <p id="d-texto"></p>
+            </div>
+            <div class="nav">
+              <button type="button" id="d-ant" aria-label="Etapa anterior">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18 9 12l6-6" />
+                </svg></button
+              ><button type="button" id="d-prox" aria-label="Próxima etapa">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="tres">
+          <div>
+            <span class="rotulo">Quem pode participar</span>
+            <ul>
+              <li>Prescrição médica válida</li>
+              <li>Indicação clínica compatível</li>
+              <li>Documentação exigida</li>
+              <li>Renda dentro dos critérios do programa</li>
+              <li>Cadastro sempre atualizado</li>
+            </ul>
+          </div>
+          <div>
+            <span class="rotulo">Podem ter prioridade</span>
+            <div class="chips">
+              <span>Doenças raras</span><span>Epilepsia refratária</span><span>Autismo (TEA)</span
+              ><span>Paralisia cerebral</span><span>Doenças neurodegenerativas</span
+              ><span>Dor crônica refratária</span><span>Pacientes oncológicos</span>
+            </div>
+            <small style="font-size: 13px; color: var(--muted)"
+              >E outras condições aprovadas pela comissão técnica.</small
+            >
+          </div>
+          <div>
+            <span class="rotulo">Documentos</span>
+            <ul>
+              <li>Documento de identificação</li>
+              <li>Comprovante de residência</li>
+              <li>Prescrição médica e relatório clínico</li>
+              <li>Exames, quando necessários</li>
+              <li>Comprovante de renda</li>
+            </ul>
+          </div>
+        </section>
+        <section class="duo">
+          <div class="beneficio">
+            <span class="rotulo">Benefícios possíveis</span>
+            <p>
+              Acesso subsidiado aos medicamentos, apoio técnico, orientação farmacêutica e suporte
+              ao uso correto da medicação. O percentual de subsídio é definido pelos critérios do
+              programa e pode variar em cada caso.
+            </p>
+          </div>
+          <div class="transp">
+            <b>Transparência</b>
+            <p>
+              Nenhum paciente tem benefício garantido automaticamente. Toda concessão depende da
+              análise de elegibilidade, que pode ser revista periodicamente.
+            </p>
+          </div>
+        </section>
+        <section class="fim">
+          <div>
+            <h2>O primeiro passo é a <em>triagem.</em></h2>
+            <p>Nela avaliamos seu caso e explicamos se o programa pode ajudar.</p>
+          </div>
+          <div class="acoes">
+            <a class="botao grande" href="/nova-triagem" target="_top"
+              >Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+            >
+            <a class="botao grande contorno" href="/programa-acesso-solidario" target="_top"
+              >Ler o regulamento completo</a
+            >
+          </div>
+        </section>
+      </main>
+      <footer class="rodape largura">
+        <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+        <nav aria-label="Institucional">
+          <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+          <a href="/termos-de-uso" target="_top">Termos de uso</a>
+          <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+        </nav>
+      </footer>
+    </div>
+    <script src="/opcoes/_dados.js"></script>
+    <script src="/opcoes/_base.js"></script>
+    <script>
+      var B = window.Be4,
+        P = [
+          [
+            'Cadastro e acolhimento',
+            'Você faz a triagem gratuita e uma pessoa da Fundação Be4Hope entra em contato para entender o seu caso.',
+            'Leva poucos minutos, on-line',
+          ],
+          [
+            'Conferência documental',
+            'A equipe confere a prescrição, o relatório médico, os documentos pessoais e o comprovante de renda.',
+            'Você envia tudo pela plataforma',
+          ],
+          [
+            'Avaliação social e técnica',
+            'A Fundação analisa a situação socioeconômica, a renda familiar e a indicação clínica do seu caso.',
+            'Análise individual e sigilosa',
+          ],
+          [
+            'Aprovação e benefício',
+            'Se o caso for aprovado, definimos o tipo de benefício: acesso subsidiado, orientação e suporte ao tratamento.',
+            'O percentual varia caso a caso',
+          ],
+          [
+            'Tratamento e acompanhamento',
+            'O produto chega até você e a equipe acompanha o uso, a dose e a evolução, com revisões periódicas.',
+            'Acompanhamento contínuo',
+          ],
+        ],
+        atual = 0;
+      function mostrar(i) {
+        atual = Math.max(0, Math.min(P.length - 1, i));
+        B.$$('#etapas button').forEach(function (b, k) {
+          b.setAttribute('aria-selected', String(k === atual));
+        });
+        B.$('#d-tempo').textContent =
+          'Etapa ' + (atual + 1) + ' de ' + P.length + ' · ' + P[atual][2];
+        B.$('#d-texto').textContent = P[atual][1];
+        B.$('#d-ant').disabled = atual === 0;
+        B.$('#d-prox').disabled = atual === P.length - 1;
+        B.animar(B.$('#detalhe'));
+      }
+      B.$('#etapas').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]');
+        if (b) mostrar(+b.getAttribute('data-i'));
+      });
+      B.$('#etapas').addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          mostrar(atual + 1);
+          B.$$('#etapas button')[atual].focus();
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          mostrar(atual - 1);
+          B.$$('#etapas button')[atual].focus();
+        }
+      });
+      B.$('#d-ant').addEventListener('click', function () {
+        mostrar(atual - 1);
+      });
+      B.$('#d-prox').addEventListener('click', function () {
+        mostrar(atual + 1);
+      });
+      mostrar(0);
+    </script>
+  </body>
 </html>

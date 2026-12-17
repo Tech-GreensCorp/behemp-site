@@ -11,14 +11,10 @@
   aspect-ratio: 3/4;
 }
 .np .capa::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 100% 0%,
-    rgba(255, 255, 255, 0.22),
-    transparent 50%
-  );
+  background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.22), transparent 50%);
   pointer-events: none;
 }
 .np .capa .selo-capa {
@@ -96,7 +92,7 @@
   color: var(--ink-2);
 }
 .np .painel li::before {
-  content: "✓";
+  content: '✓';
   color: var(--leaf);
   font-weight: 700;
 }
@@ -116,7 +112,7 @@
   perspective: 1400px;
 }
 .np .prateleira::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 6%;
   right: 6%;
@@ -142,7 +138,7 @@
   border-radius: 16px 22px 22px 16px;
 }
 .np .livro3d .capa::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 10px;
   top: 0;
@@ -150,16 +146,16 @@
   width: 2px;
   background: rgba(255, 255, 255, 0.25);
 }
-.np .livro3d[data-pos="0"] {
+.np .livro3d[data-pos='0'] {
   transform: translateX(0) translateZ(80px);
   z-index: 3;
 }
-.np .livro3d[data-pos="-1"] {
+.np .livro3d[data-pos='-1'] {
   transform: translateX(-62%) rotateY(28deg) scale(0.82);
   z-index: 2;
   filter: brightness(0.82);
 }
-.np .livro3d[data-pos="1"] {
+.np .livro3d[data-pos='1'] {
   transform: translateX(62%) rotateY(-28deg) scale(0.82);
   z-index: 2;
   filter: brightness(0.82);
@@ -208,7 +204,7 @@
     width 0.3s,
     background 0.3s;
 }
-.np .pontos button[aria-current="true"] {
+.np .pontos button[aria-current='true'] {
   width: 28px;
   border-radius: 99px;
   background: var(--orange);
@@ -266,10 +262,10 @@
   .np .livro3d {
     width: 190px;
   }
-  .np .livro3d[data-pos="-1"] {
+  .np .livro3d[data-pos='-1'] {
     transform: translateX(-52%) rotateY(28deg) scale(0.78);
   }
-  .np .livro3d[data-pos="1"] {
+  .np .livro3d[data-pos='1'] {
     transform: translateX(52%) rotateY(-28deg) scale(0.78);
   }
 }

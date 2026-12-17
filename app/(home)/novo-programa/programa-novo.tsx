@@ -138,7 +138,7 @@ export function ProgramaNovo() {
               <div className="progresso" aria-hidden="true">
                 <i style={{ width: `${(n / REQUISITOS.length) * 100}%` }} />
               </div>
-              <div className={`resultado${todos ? ' ok' : ''}`} aria-live="polite">
+              <div className={`resultado${todos ? 'ok' : ''}`} aria-live="polite">
                 {resultado}
               </div>
               <Link className="botao grande" href="/nova-triagem">

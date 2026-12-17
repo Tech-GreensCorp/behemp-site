@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Check,
   ChevronLeft,
@@ -38,6 +38,14 @@ type Rascunho = {
   dados: Record<string, string>;
   marcados: Record<string, string[]>;
 };
+
+/** Lido uma vez por carregamento: o que já estava guardado quando a tela abriu. */
+let rascunhoInicial: Rascunho | null | undefined;
+function rascunhoDaAbertura(): Rascunho | null {
+  if (rascunhoInicial === undefined) rascunhoInicial = lerRascunho();
+  return rascunhoInicial;
+}
+const semAssinatura = () => () => {};
 
 function lerRascunho(): Rascunho | null {
   try {
@@ -91,7 +99,10 @@ export function TriagemNova() {
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const [guardar, setGuardar] = useState(false);
-  const [rascunhoAchado, setRascunhoAchado] = useState<Rascunho | null>(null);
+  // Ao abrir: oferece continuar uma triagem guardada neste aparelho (no servidor, nada).
+  const rascunhoGuardado = useSyncExternalStore(semAssinatura, rascunhoDaAbertura, () => null);
+  const [rascunhoResolvido, setRascunhoResolvido] = useState(false);
+  const rascunhoAchado = rascunhoResolvido ? null : rascunhoGuardado;
   const cartaoRef = useRef<HTMLDivElement>(null);
   const arquivoRef = useRef<HTMLInputElement>(null);
   const rolagemRef = useRef<HTMLDivElement>(null);
@@ -105,12 +116,6 @@ export function TriagemNova() {
   useEffect(() => {
     rolagemRef.current?.scrollTo({ top: 0 });
   }, [etapa]);
-
-  // Ao abrir: oferece continuar uma triagem guardada neste aparelho.
-  useEffect(() => {
-    const r = lerRascunho();
-    if (r) setRascunhoAchado(r);
-  }, []);
 
   // Guarda o progresso (só se a pessoa ligou a opção). O arquivo anexado nunca é guardado.
   useEffect(() => {
@@ -129,12 +134,12 @@ export function TriagemNova() {
     setMarcados(rascunhoAchado.marcados);
     setEtapa(Math.min(rascunhoAchado.etapa, total - 1));
     setGuardar(true);
-    setRascunhoAchado(null);
+    setRascunhoResolvido(true);
   }
 
   function descartarRascunho() {
     apagarRascunho();
-    setRascunhoAchado(null);
+    setRascunhoResolvido(true);
   }
 
   function alternarGuardar(ligar: boolean) {

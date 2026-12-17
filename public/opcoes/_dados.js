@@ -19,8 +19,7 @@ window.Be4Dados = {
         'Helena sofria há mais de 10 anos com dores generalizadas e fadiga crônica. As noites eram em claro, o que piorava o cansaço do dia seguinte, e os remédios mais pesados causavam gastrite.',
       acolhimento:
         'Fez a triagem gratuita, foi acolhida pela equipe e encaminhada a um médico de dor habilitado. Recebeu prescrição personalizada de óleo de CBD e apoio para a autorização da Anvisa.',
-      hoje:
-        'Em 3 semanas de uso orientado, relatou melhora de mais de 80% nas crises de dor. O sono se regularizou e ela deixou os analgésicos tradicionais.',
+      hoje: 'Em 3 semanas de uso orientado, relatou melhora de mais de 80% nas crises de dor. O sono se regularizou e ela deixou os analgésicos tradicionais.',
       tempo: '1 ano de tratamento',
     },
     {
@@ -40,8 +39,7 @@ window.Be4Dados = {
         'Júlio vivia com ansiedade alta e hipersensibilidade sensorial, com crises intensas que afetavam a casa e a escola. Era difícil manter o foco nas sessões de terapia.',
       acolhimento:
         'Com um neurologista infantil parceiro, a família iniciou um protocolo com fitocanabinoides. A Be4Hope ajudou na documentação e acompanhou a dosagem depois da consulta.',
-      hoje:
-        'Com a dose estável, as crises de choro caíram muito. Júlio passou a se comunicar melhor, a dormir a noite toda e a render mais nas terapias.',
+      hoje: 'Com a dose estável, as crises de choro caíram muito. Júlio passou a se comunicar melhor, a dormir a noite toda e a render mais nas terapias.',
       tempo: '8 meses de tratamento',
     },
     {
@@ -60,8 +58,7 @@ window.Be4Dados = {
         'Com duas hérnias de disco lombares, sentia dor constante irradiada para as pernas. Passou por bloqueios e cirurgias, mas a dor neuropática continuava limitando o trabalho.',
       acolhimento:
         'Fez a triagem na Be4Hope e foi encaminhado a um especialista parceiro, que prescreveu uma formulação com proporções controladas de CBD e THC.',
-      hoje:
-        'Reduziu em mais de 70% o uso de analgésicos opioides, voltou ao trabalho no escritório e retomou os exercícios de fortalecimento.',
+      hoje: 'Reduziu em mais de 70% o uso de analgésicos opioides, voltou ao trabalho no escritório e retomou os exercícios de fortalecimento.',
       tempo: '18 meses de tratamento',
     },
     {
@@ -80,8 +77,7 @@ window.Be4Dados = {
         'Com ansiedade generalizada, enfrentava insônia, taquicardia diária e crises de pânico que começaram a isolá-la. Os ansiolíticos causavam cansaço extremo durante o dia.',
       acolhimento:
         'Pelo acolhimento Be4Hope, foi direcionada a uma psiquiatra integrativa. Juntas, montaram um tratamento diário com CBD de amplo espectro.',
-      hoje:
-        'Com a dose ajustada, sente calma contínua sem sonolência. As crises de pânico sumiram e ela retirou a medicação controlada com supervisão médica.',
+      hoje: 'Com a dose ajustada, sente calma contínua sem sonolência. As crises de pânico sumiram e ela retirou a medicação controlada com supervisão médica.',
       tempo: '6 meses de tratamento',
     },
     {
@@ -100,8 +96,7 @@ window.Be4Dados = {
         'No início da quimioterapia, tinha náuseas fortes que os remédios comuns não controlavam. A perda de peso colocava em risco a continuidade do tratamento.',
       acolhimento:
         'A Be4Hope a conectou a um oncologista integrativo, que receitou um óleo com proporções balanceadas de CBD e THC para os efeitos colaterais.',
-      hoje:
-        'A náusea quase desapareceu. Beatriz recuperou o apetite, ganhou peso e completou todas as sessões de quimioterapia com mais energia.',
+      hoje: 'A náusea quase desapareceu. Beatriz recuperou o apetite, ganhou peso e completou todas as sessões de quimioterapia com mais energia.',
       tempo: '5 meses de tratamento',
     },
     {
@@ -120,8 +115,7 @@ window.Be4Dados = {
         'Com TDAH desde a infância, tinha mente acelerada e ansiedade nas provas da faculdade. Os estimulantes convencionais causavam taquicardia e irritação.',
       acolhimento:
         'A Be4Hope o conectou a um neurologista, que indicou óleo de CBD isolado associado a outros canabinoides para foco e ansiedade.',
-      hoje:
-        'Passou a estudar com foco mais calmo e prolongado, sem efeito rebote. O sono melhorou e o estresse das provas diminuiu.',
+      hoje: 'Passou a estudar com foco mais calmo e prolongado, sem efeito rebote. O sono melhorou e o estresse das provas diminuiu.',
       tempo: '1 ano de tratamento',
     },
   ],
@@ -138,7 +132,8 @@ window.Be4Dados = {
     {
       id: 'guia',
       titulo: 'Guia de Medicina Endocanabinoide',
-      resumo: 'Um guia prático sobre a história, a ciência e os tratamentos com canabinoides no Brasil.',
+      resumo:
+        'Um guia prático sobre a história, a ciência e os tratamentos com canabinoides no Brasil.',
       categoria: 'cannabis',
       selo: 'Guia prático',
       paginas: 33,

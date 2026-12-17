@@ -1,119 +1,505 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Programas de Acesso — Opção B Checklist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/opcoes/_base.css">
-<style>
-.topo-bloco{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
-.cartaz{position:relative;overflow:hidden;border-radius:32px;background:var(--moss);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-height:480px}
-.cartaz::after{content:'be.';position:absolute;right:-30px;bottom:-70px;font:800 300px/1 var(--f-display);color:rgba(255,255,255,.06)}
-.cartaz .parc{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
-.cartaz h1{font-size:clamp(40px,5.4vw,66px);line-height:.98;margin-top:40px}
-.cartaz h1 em{color:var(--sun)}
-.cartaz p{margin-top:18px;font-size:17.5px;line-height:1.6;color:rgba(255,255,255,.85);max-width:540px;position:relative;z-index:1}
-.checagem{background:#fff;border-radius:32px;padding:36px;display:flex;flex-direction:column;gap:16px}
-.checagem h2{font-size:30px;line-height:1.05}
-.checagem > p{color:var(--muted);font-size:15px}
-.itens{display:grid;gap:10px}
-.itens label{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--cream);font-size:15.5px;cursor:pointer;transition:background .2s}
-.itens label:hover{background:var(--peach)}
-.itens input{position:absolute;opacity:0;pointer-events:none}
-.itens .caixa{width:26px;height:26px;border-radius:8px;border:2px solid #cfc7bd;background:#fff;display:grid;place-items:center;color:#fff;flex:none;transition:background .2s,border-color .2s}
-.itens .caixa svg{width:16px;height:16px;opacity:0;transition:opacity .2s}
-.itens input:checked + .caixa{background:var(--leaf);border-color:var(--leaf)}
-.itens input:checked + .caixa svg{opacity:1}
-.itens input:focus-visible + .caixa{outline:3px solid var(--orange);outline-offset:2px}
-.progresso{height:8px;border-radius:99px;background:var(--cream);overflow:hidden}
-.progresso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--sun));border-radius:99px;transition:width .4s}
-.resultado{border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.5;background:var(--cream);color:var(--ink-2)}
-.resultado.ok{background:#e5f2e9;color:#1d4d2e}
-.faq{margin-top:72px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
-.faq h2{font-size:clamp(32px,4vw,46px);line-height:1.02;margin-top:12px}
-.faq .lado p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:14px}
-.faq .acordeao{background:#fff;border-radius:28px;padding:8px 32px}
-.faq .acordeao details:last-child{border-bottom:0}
-.comp{margin-top:56px;background:var(--ink);color:#fff;border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:18px}
-.comp .chips{display:flex;flex-wrap:wrap;gap:10px}
-.comp .chips span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;font-size:15px}
-.comp p{color:rgba(255,255,255,.7);font-size:15px}
-.comp .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-@media (max-width:960px){.topo-bloco,.faq{grid-template-columns:minmax(0,1fr)}.faq{gap:20px}.cartaz{min-height:0}}
-@media (max-width:640px){.cartaz,.checagem,.comp{padding:30px 22px}.faq .acordeao{padding:4px 20px}}
-</style>
-</head>
-<body>
-<div class="pagina fundo-pessego">
-  <header class="topo largura">
-    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
-    <nav class="topo-nav" id="menu" aria-label="Principal">
-      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa" aria-current="page">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
-    </nav>
-    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
-    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
-  <main class="largura conteudo">
-    <section class="topo-bloco">
-      <div class="cartaz">
-        <span class="parc">Greens Pharmaceutical + Fundação Be4Hope</span>
-        <div>
-          <h1>Programa de Acesso <em>Solidário.</em></h1>
-          <p>Acesso responsável, ético e transparente à Medicina Endocanabinoide para pacientes em vulnerabilidade social ou econômica.</p>
-        </div>
-      </div>
-      <form class="checagem" id="checagem" onsubmit="return false">
-        <h2>Será que posso <em>participar?</em></h2>
-        <p>Marque o que já vale para você:</p>
-        <div class="itens"><label><input type="checkbox" name="req0"><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Tenho prescrição médica válida</label><label><input type="checkbox" name="req1"><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Tenho indicação clínica compatível</label><label><input type="checkbox" name="req2"><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Consigo apresentar os documentos</label><label><input type="checkbox" name="req3"><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Comprovo renda dentro dos critérios</label></div>
-        <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-        <div class="resultado" id="resultado" aria-live="polite">Marque os itens acima para ver o resultado.</div>
-        <a class="botao grande" href="/nova-triagem" target="_top" id="cta-check">Começar pela triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-      </form>
-    </section>
-    <section class="faq">
-      <div class="lado">
-        <span class="rotulo">Tudo sobre o programa</span>
-        <h2>Respostas claras, <em>sem letra miúda.</em></h2>
-        <p>O regulamento completo, organizado nas dúvidas mais comuns das famílias.</p>
-        <a class="botao escuro" href="/programa-acesso-solidario" target="_top" style="margin-top:22px">Ler o regulamento completo</a>
-      </div>
-      <div class="acordeao"><details open><summary>Quem tem prioridade?</summary><div><p>Pacientes com doenças raras, epilepsia refratária, autismo (TEA), paralisia cerebral, doenças neurodegenerativas, dor crônica refratária, pacientes oncológicos e outras condições aprovadas pela comissão técnica.</p></div></details><details><summary>Quais documentos preciso enviar?</summary><div><ul><li>Documento de identificação</li><li>Comprovante de residência</li><li>Prescrição médica e relatório clínico</li><li>Exames, quando necessários</li><li>Comprovante de renda</li><li>Outros documentos que a equipe solicitar</li></ul></div></details><details><summary>Como a Fundação avalia meu caso?</summary><div><p>A análise é individual e considera a renda familiar, a composição da família, a situação de vulnerabilidade e a indicação clínica. Os critérios são técnicos e iguais para todos.</p></div></details><details><summary>Quais benefícios posso receber?</summary><div><p>Conforme a disponibilidade do programa: acesso subsidiado aos medicamentos, apoio técnico, orientação farmacêutica, acompanhamento educacional e suporte ao uso correto da medicação.</p></div></details><details><summary>Quais são minhas responsabilidades?</summary><div><ul><li>Usar o medicamento conforme a prescrição</li><li>Manter os dados atualizados e comunicar mudanças de renda</li><li>Comparecer às avaliações e enviar documentos quando solicitado</li><li>Usar os produtos só para o próprio tratamento</li></ul></div></details><details><summary>O benefício pode ser encerrado?</summary><div><p>Sim, por pedido do próprio paciente, perda dos critérios de elegibilidade, uso inadequado, descumprimento do regulamento ou fim do tratamento médico. A participação é revista periodicamente.</p></div></details></div>
-    </section>
-    <section class="comp">
-      <span class="rotulo" style="color:var(--sun)">Nossos compromissos</span>
-      <div class="chips"><span>Transparência</span><span>Impessoalidade</span><span>Responsabilidade social</span><span>Rastreabilidade</span><span>Compliance</span><span>Proteção de dados</span></div>
-      <p>Nenhum paciente tem benefício garantido automaticamente: toda concessão depende da análise de elegibilidade.</p>
-      <div class="acoes"><a class="botao" href="/nova-triagem" target="_top">Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a><a class="botao contorno" data-whatsapp="Olá! Tenho dúvidas sobre o Programa de Acesso Solidário da Be4Hope." href="#">Tirar dúvidas no WhatsApp</a></div>
-    </section>
-  </main>
-  <footer class="rodape largura">
-    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
-    <nav aria-label="Institucional">
-      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
-      <a href="/termos-de-uso" target="_top">Termos de uso</a>
-      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
-    </nav>
-  </footer>
-</div>
-<script src="/opcoes/_dados.js"></script>
-<script src="/opcoes/_base.js"></script>
-<script>
-var B=window.Be4;
-function atualizar(){
-  var c=B.$$('#checagem input'), n=c.filter(function(x){return x.checked}).length, t=c.length;
-  B.$('#barra').style.width=(n/t*100)+'%';
-  var r=B.$('#resultado'); r.classList.toggle('ok',n===t);
-  if(n===0) r.textContent='Marque os itens acima para ver o resultado.';
-  else if(n<t) r.textContent=n+' de '+t+' itens. Mesmo sem todos, a triagem gratuita orienta você sobre o que falta, como conseguir a prescrição, por exemplo.';
-  else r.textContent='Ótimo! Você cumpre os requisitos básicos. O próximo passo é a triagem, onde a Fundação avalia o seu caso.';
-  B.$('#cta-check').firstChild.textContent=n===t?'Fazer minha triagem agora ':'Começar pela triagem gratuita ';
-}
-B.$('#checagem').addEventListener('change',atualizar);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Programas de Acesso — Opção B Checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/opcoes/_base.css" />
+    <style>
+      .topo-bloco {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 20px;
+      }
+      .cartaz {
+        position: relative;
+        overflow: hidden;
+        border-radius: 32px;
+        background: var(--moss);
+        color: #fff;
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 480px;
+      }
+      .cartaz::after {
+        content: 'be.';
+        position: absolute;
+        right: -30px;
+        bottom: -70px;
+        font: 800 300px/1 var(--f-display);
+        color: rgba(255, 255, 255, 0.06);
+      }
+      .cartaz .parc {
+        font-family: var(--f-mono);
+        font-size: 12.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sun);
+      }
+      .cartaz h1 {
+        font-size: clamp(40px, 5.4vw, 66px);
+        line-height: 0.98;
+        margin-top: 40px;
+      }
+      .cartaz h1 em {
+        color: var(--sun);
+      }
+      .cartaz p {
+        margin-top: 18px;
+        font-size: 17.5px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 540px;
+        position: relative;
+        z-index: 1;
+      }
+      .checagem {
+        background: #fff;
+        border-radius: 32px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .checagem h2 {
+        font-size: 30px;
+        line-height: 1.05;
+      }
+      .checagem > p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .itens {
+        display: grid;
+        gap: 10px;
+      }
+      .itens label {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-size: 15.5px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .itens label:hover {
+        background: var(--peach);
+      }
+      .itens input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .itens .caixa {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        border: 2px solid #cfc7bd;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        flex: none;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .itens .caixa svg {
+        width: 16px;
+        height: 16px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .itens input:checked + .caixa {
+        background: var(--leaf);
+        border-color: var(--leaf);
+      }
+      .itens input:checked + .caixa svg {
+        opacity: 1;
+      }
+      .itens input:focus-visible + .caixa {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+      }
+      .progresso {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--cream);
+        overflow: hidden;
+      }
+      .progresso i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--orange), var(--sun));
+        border-radius: 99px;
+        transition: width 0.4s;
+      }
+      .resultado {
+        border-radius: 18px;
+        padding: 16px 18px;
+        font-size: 15px;
+        line-height: 1.5;
+        background: var(--cream);
+        color: var(--ink-2);
+      }
+      .resultado.ok {
+        background: #e5f2e9;
+        color: #1d4d2e;
+      }
+      .faq {
+        margin-top: 72px;
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: 48px;
+      }
+      .faq h2 {
+        font-size: clamp(32px, 4vw, 46px);
+        line-height: 1.02;
+        margin-top: 12px;
+      }
+      .faq .lado p {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.6;
+        margin-top: 14px;
+      }
+      .faq .acordeao {
+        background: #fff;
+        border-radius: 28px;
+        padding: 8px 32px;
+      }
+      .faq .acordeao details:last-child {
+        border-bottom: 0;
+      }
+      .comp {
+        margin-top: 56px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 32px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .comp .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .comp .chips span {
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 15px;
+      }
+      .comp p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 15px;
+      }
+      .comp .acoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      @media (max-width: 960px) {
+        .topo-bloco,
+        .faq {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .faq {
+          gap: 20px;
+        }
+        .cartaz {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        .cartaz,
+        .checagem,
+        .comp {
+          padding: 30px 22px;
+        }
+        .faq .acordeao {
+          padding: 4px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina fundo-pessego">
+      <header class="topo largura">
+        <a
+          class="topo-logo"
+          href="/nova-home"
+          target="_top"
+          data-pagina="site"
+          aria-label="Be4Hope, página inicial"
+          ><span>be.</span><span>4hope</span></a
+        >
+        <nav class="topo-nav" id="menu" aria-label="Principal">
+          <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a
+          ><a href="/nova-triagem" target="_top">Triagem</a
+          ><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a
+          ><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a
+          ><a
+            href="/opcoes?pagina=programa"
+            target="_top"
+            data-pagina="programa"
+            aria-current="page"
+            >Programas de Acesso</a
+          ><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a
+          ><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+        </nav>
+        <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+        <button
+          class="topo-menu"
+          type="button"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </header>
+      <main class="largura conteudo">
+        <section class="topo-bloco">
+          <div class="cartaz">
+            <span class="parc">Greens Pharmaceutical + Fundação Be4Hope</span>
+            <div>
+              <h1>Programa de Acesso <em>Solidário.</em></h1>
+              <p>
+                Acesso responsável, ético e transparente à Medicina Endocanabinoide para pacientes
+                em vulnerabilidade social ou econômica.
+              </p>
+            </div>
+          </div>
+          <form class="checagem" id="checagem" onsubmit="return false">
+            <h2>Será que posso <em>participar?</em></h2>
+            <p>Marque o que já vale para você:</p>
+            <div class="itens">
+              <label
+                ><input type="checkbox" name="req0" /><span class="caixa"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span
+                >Tenho prescrição médica válida</label
+              ><label
+                ><input type="checkbox" name="req1" /><span class="caixa"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span
+                >Tenho indicação clínica compatível</label
+              ><label
+                ><input type="checkbox" name="req2" /><span class="caixa"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span
+                >Consigo apresentar os documentos</label
+              ><label
+                ><input type="checkbox" name="req3" /><span class="caixa"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span
+                >Comprovo renda dentro dos critérios</label
+              >
+            </div>
+            <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+            <div class="resultado" id="resultado" aria-live="polite">
+              Marque os itens acima para ver o resultado.
+            </div>
+            <a class="botao grande" href="/nova-triagem" target="_top" id="cta-check"
+              >Começar pela triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+            >
+          </form>
+        </section>
+        <section class="faq">
+          <div class="lado">
+            <span class="rotulo">Tudo sobre o programa</span>
+            <h2>Respostas claras, <em>sem letra miúda.</em></h2>
+            <p>O regulamento completo, organizado nas dúvidas mais comuns das famílias.</p>
+            <a
+              class="botao escuro"
+              href="/programa-acesso-solidario"
+              target="_top"
+              style="margin-top: 22px"
+              >Ler o regulamento completo</a
+            >
+          </div>
+          <div class="acordeao">
+            <details open>
+              <summary>Quem tem prioridade?</summary>
+              <div>
+                <p>
+                  Pacientes com doenças raras, epilepsia refratária, autismo (TEA), paralisia
+                  cerebral, doenças neurodegenerativas, dor crônica refratária, pacientes
+                  oncológicos e outras condições aprovadas pela comissão técnica.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Quais documentos preciso enviar?</summary>
+              <div>
+                <ul>
+                  <li>Documento de identificação</li>
+                  <li>Comprovante de residência</li>
+                  <li>Prescrição médica e relatório clínico</li>
+                  <li>Exames, quando necessários</li>
+                  <li>Comprovante de renda</li>
+                  <li>Outros documentos que a equipe solicitar</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Como a Fundação avalia meu caso?</summary>
+              <div>
+                <p>
+                  A análise é individual e considera a renda familiar, a composição da família, a
+                  situação de vulnerabilidade e a indicação clínica. Os critérios são técnicos e
+                  iguais para todos.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Quais benefícios posso receber?</summary>
+              <div>
+                <p>
+                  Conforme a disponibilidade do programa: acesso subsidiado aos medicamentos, apoio
+                  técnico, orientação farmacêutica, acompanhamento educacional e suporte ao uso
+                  correto da medicação.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Quais são minhas responsabilidades?</summary>
+              <div>
+                <ul>
+                  <li>Usar o medicamento conforme a prescrição</li>
+                  <li>Manter os dados atualizados e comunicar mudanças de renda</li>
+                  <li>Comparecer às avaliações e enviar documentos quando solicitado</li>
+                  <li>Usar os produtos só para o próprio tratamento</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>O benefício pode ser encerrado?</summary>
+              <div>
+                <p>
+                  Sim, por pedido do próprio paciente, perda dos critérios de elegibilidade, uso
+                  inadequado, descumprimento do regulamento ou fim do tratamento médico. A
+                  participação é revista periodicamente.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="comp">
+          <span class="rotulo" style="color: var(--sun)">Nossos compromissos</span>
+          <div class="chips">
+            <span>Transparência</span><span>Impessoalidade</span><span>Responsabilidade social</span
+            ><span>Rastreabilidade</span><span>Compliance</span><span>Proteção de dados</span>
+          </div>
+          <p>
+            Nenhum paciente tem benefício garantido automaticamente: toda concessão depende da
+            análise de elegibilidade.
+          </p>
+          <div class="acoes">
+            <a class="botao" href="/nova-triagem" target="_top"
+              >Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+            ><a
+              class="botao contorno"
+              data-whatsapp="Olá! Tenho dúvidas sobre o Programa de Acesso Solidário da Be4Hope."
+              href="#"
+              >Tirar dúvidas no WhatsApp</a
+            >
+          </div>
+        </section>
+      </main>
+      <footer class="rodape largura">
+        <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+        <nav aria-label="Institucional">
+          <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+          <a href="/termos-de-uso" target="_top">Termos de uso</a>
+          <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+        </nav>
+      </footer>
+    </div>
+    <script src="/opcoes/_dados.js"></script>
+    <script src="/opcoes/_base.js"></script>
+    <script>
+      var B = window.Be4;
+      function atualizar() {
+        var c = B.$$('#checagem input'),
+          n = c.filter(function (x) {
+            return x.checked;
+          }).length,
+          t = c.length;
+        B.$('#barra').style.width = (n / t) * 100 + '%';
+        var r = B.$('#resultado');
+        r.classList.toggle('ok', n === t);
+        if (n === 0) r.textContent = 'Marque os itens acima para ver o resultado.';
+        else if (n < t)
+          r.textContent =
+            n +
+            ' de ' +
+            t +
+            ' itens. Mesmo sem todos, a triagem gratuita orienta você sobre o que falta, como conseguir a prescrição, por exemplo.';
+        else
+          r.textContent =
+            'Ótimo! Você cumpre os requisitos básicos. O próximo passo é a triagem, onde a Fundação avalia o seu caso.';
+        B.$('#cta-check').firstChild.textContent =
+          n === t ? 'Fazer minha triagem agora ' : 'Começar pela triagem gratuita ';
+      }
+      B.$('#checagem').addEventListener('change', atualizar);
+    </script>
+  </body>
 </html>

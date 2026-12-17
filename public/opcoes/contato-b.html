@@ -1,155 +1,584 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Contato — Opção B Conversa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/opcoes/_base.css">
-<style>
-.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff;border-radius:36px;overflow:hidden;box-shadow:var(--sombra)}
-.lado{position:relative;overflow:hidden;background:var(--moss);color:#fff;padding:52px 44px;display:flex;flex-direction:column;gap:28px}
-.lado::after{content:'be.';position:absolute;right:-30px;bottom:-80px;font:800 280px/1 var(--f-display);color:rgba(255,255,255,.06);pointer-events:none}
-.lado h1{font-size:clamp(38px,4.6vw,56px);line-height:1}
-.lado h1 em{color:var(--sun)}
-.lado p{color:rgba(255,255,255,.8);font-size:16.5px;line-height:1.6;margin-top:14px}
-.lado .lista{display:grid;gap:10px;position:relative;z-index:1}
-.lado a.item{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;transition:background .2s,transform .2s}
-.lado a.item:hover{background:rgba(255,255,255,.16);transform:translateX(4px);color:#fff}
-.lado a.item.zap{background:#fff;color:var(--ink)}
-.lado a.item.zap:hover{color:var(--ink)}
-.lado .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
-.lado .zap .ic{background:#25d366;color:#fff}
-.lado b{font-family:var(--f-display);font-size:16px}
-.lado small{font-size:13px;opacity:.75}
-.lado .rodinha{margin-top:auto;font-size:13.5px;color:rgba(255,255,255,.65);position:relative;z-index:1}
-.formulario{padding:52px 56px;display:flex;flex-direction:column;gap:18px}
-.formulario h2{font-size:clamp(28px,3vw,36px);line-height:1.08}
-.assuntos{display:flex;flex-wrap:wrap;gap:8px}
-.assuntos button{border:1px solid var(--line);padding:11px 16px;border-radius:999px;background:#fff;color:var(--ink-2);font-size:14px;transition:background .2s,border-color .2s,color .2s}
-.assuntos button:hover{border-color:var(--orange)}
-.assuntos button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.assuntos[data-erro] button{border-color:#c0392b}
-.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.dica-assunto{font-size:14px;line-height:1.5;color:var(--moss);background:#e6efe8;border-radius:14px;padding:12px 14px}
-.rapidas{margin-top:72px}
-.rapidas h2{font-size:clamp(32px,4vw,44px)}
-.grade{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.grade > div{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.grade b{font-family:var(--f-display);font-size:18px}
-.grade p{font-size:15px;line-height:1.55;color:var(--muted)}
-.grade .cta{background:var(--orange);color:#fff}
-.grade .cta b{color:#fff}
-.grade .cta p{color:rgba(255,255,255,.85)}
-@media (max-width:1000px){.palco{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.lado{padding:36px 24px}.formulario{padding:32px 22px}.dupla{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:minmax(0,1fr)}}
-</style>
-</head>
-<body>
-<div class="pagina fundo-pessego">
-  <header class="topo largura">
-    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
-    <nav class="topo-nav" id="menu" aria-label="Principal">
-      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato" aria-current="page">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
-    </nav>
-    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
-    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
-  <main class="largura conteudo">
-    <section class="palco">
-      <div class="lado">
-        <div><h1>Fale com <em>gente de verdade.</em></h1><p>Escolha como prefere falar. Do outro lado tem sempre uma pessoa da nossa equipe.</p></div>
-        <div class="lista"><a class="item zap" href="#" data-whatsapp=""><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></span><span><b>WhatsApp</b><br><small>Resposta em até 4h úteis</small></span></a><a class="item" href="mailto:hello@be4hope.org"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>hello@be4hope.org</b><br><small>Resposta em até 24h</small></span></a><a class="item" href="https://instagram.com/be_4hope" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><b>@be_4hope</b><br><small>Novidades e bastidores</small></span></a></div>
-        <span class="rodinha">São Paulo, SP · atendimento 100% on-line</span>
-      </div>
-      <div class="formulario">
-        <form id="form" novalidate style="display:flex;flex-direction:column;gap:18px">
-          <span class="rotulo">Envie uma mensagem</span>
-          <h2>Conte para a gente <em>como podemos ajudar.</em></h2>
-          <div class="assuntos" role="group" aria-label="Assunto" id="assuntos">
-            <button type="button" aria-pressed="false">Quero começar um tratamento</button>
-            <button type="button" aria-pressed="false">Já sou paciente</button>
-            <button type="button" aria-pressed="false">Sou médico</button>
-            <button type="button" aria-pressed="false">Outro assunto</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Contato — Opção B Conversa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/opcoes/_base.css" />
+    <style>
+      .palco {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        background: #fff;
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow: var(--sombra);
+      }
+      .lado {
+        position: relative;
+        overflow: hidden;
+        background: var(--moss);
+        color: #fff;
+        padding: 52px 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .lado::after {
+        content: 'be.';
+        position: absolute;
+        right: -30px;
+        bottom: -80px;
+        font: 800 280px/1 var(--f-display);
+        color: rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+      }
+      .lado h1 {
+        font-size: clamp(38px, 4.6vw, 56px);
+        line-height: 1;
+      }
+      .lado h1 em {
+        color: var(--sun);
+      }
+      .lado p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16.5px;
+        line-height: 1.6;
+        margin-top: 14px;
+      }
+      .lado .lista {
+        display: grid;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+      }
+      .lado a.item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #fff;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .lado a.item:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateX(4px);
+        color: #fff;
+      }
+      .lado a.item.zap {
+        background: #fff;
+        color: var(--ink);
+      }
+      .lado a.item.zap:hover {
+        color: var(--ink);
+      }
+      .lado .ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.12);
+        flex: none;
+      }
+      .lado .zap .ic {
+        background: #25d366;
+        color: #fff;
+      }
+      .lado b {
+        font-family: var(--f-display);
+        font-size: 16px;
+      }
+      .lado small {
+        font-size: 13px;
+        opacity: 0.75;
+      }
+      .lado .rodinha {
+        margin-top: auto;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.65);
+        position: relative;
+        z-index: 1;
+      }
+      .formulario {
+        padding: 52px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .formulario h2 {
+        font-size: clamp(28px, 3vw, 36px);
+        line-height: 1.08;
+      }
+      .assuntos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .assuntos button {
+        border: 1px solid var(--line);
+        padding: 11px 16px;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink-2);
+        font-size: 14px;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .assuntos button:hover {
+        border-color: var(--orange);
+      }
+      .assuntos button[aria-pressed='true'] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .assuntos[data-erro] button {
+        border-color: #c0392b;
+      }
+      .dupla {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .dica-assunto {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--moss);
+        background: #e6efe8;
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .rapidas {
+        margin-top: 72px;
+      }
+      .rapidas h2 {
+        font-size: clamp(32px, 4vw, 44px);
+      }
+      .grade {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .grade > div {
+        background: #fff;
+        border-radius: 24px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .grade b {
+        font-family: var(--f-display);
+        font-size: 18px;
+      }
+      .grade p {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .grade .cta {
+        background: var(--orange);
+        color: #fff;
+      }
+      .grade .cta b {
+        color: #fff;
+      }
+      .grade .cta p {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      @media (max-width: 1000px) {
+        .palco {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .grade {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .lado {
+          padding: 36px 24px;
+        }
+        .formulario {
+          padding: 32px 22px;
+        }
+        .dupla {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .grade {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina fundo-pessego">
+      <header class="topo largura">
+        <a
+          class="topo-logo"
+          href="/nova-home"
+          target="_top"
+          data-pagina="site"
+          aria-label="Be4Hope, página inicial"
+          ><span>be.</span><span>4hope</span></a
+        >
+        <nav class="topo-nav" id="menu" aria-label="Principal">
+          <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a
+          ><a href="/nova-triagem" target="_top">Triagem</a
+          ><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a
+          ><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a
+          ><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa"
+            >Programas de Acesso</a
+          ><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato" aria-current="page"
+            >Contato</a
+          ><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+        </nav>
+        <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+        <button
+          class="topo-menu"
+          type="button"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </header>
+      <main class="largura conteudo">
+        <section class="palco">
+          <div class="lado">
+            <div>
+              <h1>Fale com <em>gente de verdade.</em></h1>
+              <p>
+                Escolha como prefere falar. Do outro lado tem sempre uma pessoa da nossa equipe.
+              </p>
+            </div>
+            <div class="lista">
+              <a class="item zap" href="#" data-whatsapp=""
+                ><span class="ic"
+                  ><svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"
+                    /></svg></span
+                ><span><b>WhatsApp</b><br /><small>Resposta em até 4h úteis</small></span></a
+              ><a class="item" href="mailto:hello@be4hope.org"
+                ><span class="ic"
+                  ><svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="m4 7 8 6 8-6" /></svg></span
+                ><span><b>hello@be4hope.org</b><br /><small>Resposta em até 24h</small></span></a
+              ><a class="item" href="https://instagram.com/be_4hope" target="_blank" rel="noopener"
+                ><span class="ic"
+                  ><svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg></span
+                ><span><b>@be_4hope</b><br /><small>Novidades e bastidores</small></span></a
+              >
+            </div>
+            <span class="rodinha">São Paulo, SP · atendimento 100% on-line</span>
           </div>
-          <p class="dica-assunto" id="dica" hidden></p>
-          <div class="dupla">
-            <label class="campo" data-regra="nome">Nome completo<input name="nome" autocomplete="name" placeholder="Seu nome completo"></label>
-            <label class="campo" data-regra="email">E-mail<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"></label>
+          <div class="formulario">
+            <form id="form" novalidate style="display: flex; flex-direction: column; gap: 18px">
+              <span class="rotulo">Envie uma mensagem</span>
+              <h2>Conte para a gente <em>como podemos ajudar.</em></h2>
+              <div class="assuntos" role="group" aria-label="Assunto" id="assuntos">
+                <button type="button" aria-pressed="false">Quero começar um tratamento</button>
+                <button type="button" aria-pressed="false">Já sou paciente</button>
+                <button type="button" aria-pressed="false">Sou médico</button>
+                <button type="button" aria-pressed="false">Outro assunto</button>
+              </div>
+              <p class="dica-assunto" id="dica" hidden></p>
+              <div class="dupla">
+                <label class="campo" data-regra="nome"
+                  >Nome completo<input
+                    name="nome"
+                    autocomplete="name"
+                    placeholder="Seu nome completo"
+                /></label>
+                <label class="campo" data-regra="email"
+                  >E-mail<input
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    placeholder="seu@email.com"
+                /></label>
+              </div>
+              <label class="campo" data-regra="mensagem"
+                >Mensagem<textarea name="mensagem" rows="5" placeholder="Escreva aqui…"></textarea>
+              </label>
+              <label class="aceite" data-regra="aceite"
+                ><input type="checkbox" name="aceite" /><span
+                  >Li e concordo com a
+                  <a href="/politica-de-privacidade" target="_blank">Política de Privacidade</a
+                  >.</span
+                ></label
+              >
+              <button class="botao grande" type="submit" style="align-self: flex-start">
+                Enviar mensagem <span class="seta" aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div class="feito" id="feito" hidden>
+              <span class="feito-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" /></svg
+              ></span>
+              <h2 style="font-size: 28px" id="feito-titulo">Mensagem pronta!</h2>
+              <p style="color: var(--muted); line-height: 1.6" id="feito-texto">
+                Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar. Uma pessoa da equipe
+                responde em até 4h úteis.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <a class="botao" href="#" id="reabrir" target="_blank" rel="noopener"
+                  ><svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"
+                    /></svg
+                  >Abrir o WhatsApp de novo</a
+                >
+                <a class="botao claro" href="#" id="por-email" style="border: 1px solid var(--line)"
+                  ><svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="m4 7 8 6 8-6" /></svg
+                  >Enviar por e-mail</a
+                >
+              </div>
+              <button
+                class="voltar-form"
+                type="button"
+                id="nova"
+                style="
+                  background: none;
+                  border: 0;
+                  padding: 0;
+                  color: var(--orange-d);
+                  font-weight: 600;
+                "
+              >
+                Escrever outra mensagem
+              </button>
+            </div>
           </div>
-          <label class="campo" data-regra="mensagem">Mensagem<textarea name="mensagem" rows="5" placeholder="Escreva aqui…"></textarea></label>
-          <label class="aceite" data-regra="aceite"><input type="checkbox" name="aceite"><span>Li e concordo com a <a href="/politica-de-privacidade" target="_blank">Política de Privacidade</a>.</span></label>
-          <button class="botao grande" type="submit" style="align-self:flex-start">Enviar mensagem <span class="seta" aria-hidden="true">→</span></button>
-        </form>
-        <div class="feito" id="feito" hidden>
-          <span class="feito-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          <h2 style="font-size:28px" id="feito-titulo">Mensagem pronta!</h2>
-          <p style="color:var(--muted);line-height:1.6" id="feito-texto">Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar. Uma pessoa da equipe responde em até 4h úteis.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <a class="botao" href="#" id="reabrir" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Abrir o WhatsApp de novo</a>
-            <a class="botao claro" href="#" id="por-email" style="border:1px solid var(--line)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Enviar por e-mail</a>
+        </section>
+        <section class="rapidas">
+          <h2>Respostas <em>rápidas</em></h2>
+          <div class="grade">
+            <div>
+              <b>É legal no Brasil?</b>
+              <p>
+                Sim. A Anvisa regulamenta o uso medicinal. A Be4Hope cuida de toda a documentação
+                para você.
+              </p>
+            </div>
+            <div>
+              <b>Preciso de receita?</b>
+              <p>Sim. A receita é emitida pelo médico especialista durante a consulta.</p>
+            </div>
+            <div>
+              <b>Como é a consulta on-line?</b>
+              <p>
+                Por videoconferência no Google Meet, com link e lembrete por e-mail. Dura em média
+                60 minutos.
+              </p>
+            </div>
+            <div>
+              <b>Quais condições são tratadas?</b>
+              <p>
+                Dor crônica, epilepsia, ansiedade, depressão, insônia, esclerose múltipla, entre
+                outras, sempre com avaliação individual.
+              </p>
+            </div>
+            <div>
+              <b>Meus dados são protegidos?</b>
+              <p>
+                Sim. Seguimos a LGPD, e seus dados clínicos ficam acessíveis apenas ao seu médico
+                responsável.
+              </p>
+            </div>
+            <div class="cta">
+              <b>Pronto para começar?</b>
+              <p>A triagem é gratuita e leva poucos minutos.</p>
+              <a
+                class="botao claro"
+                href="/nova-triagem"
+                target="_top"
+                style="align-self: flex-start; margin-top: auto"
+                >Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a
+              >
+            </div>
           </div>
-          <button class="voltar-form" type="button" id="nova" style="background:none;border:0;padding:0;color:var(--orange-d);font-weight:600">Escrever outra mensagem</button>
-        </div>
-      </div>
-    </section>
-    <section class="rapidas">
-      <h2>Respostas <em>rápidas</em></h2>
-      <div class="grade"><div><b>É legal no Brasil?</b><p>Sim. A Anvisa regulamenta o uso medicinal. A Be4Hope cuida de toda a documentação para você.</p></div><div><b>Preciso de receita?</b><p>Sim. A receita é emitida pelo médico especialista durante a consulta.</p></div><div><b>Como é a consulta on-line?</b><p>Por videoconferência no Google Meet, com link e lembrete por e-mail. Dura em média 60 minutos.</p></div><div><b>Quais condições são tratadas?</b><p>Dor crônica, epilepsia, ansiedade, depressão, insônia, esclerose múltipla, entre outras, sempre com avaliação individual.</p></div><div><b>Meus dados são protegidos?</b><p>Sim. Seguimos a LGPD, e seus dados clínicos ficam acessíveis apenas ao seu médico responsável.</p></div><div class="cta"><b>Pronto para começar?</b><p>A triagem é gratuita e leva poucos minutos.</p><a class="botao claro" href="/nova-triagem" target="_top" style="align-self:flex-start;margin-top:auto">Iniciar triagem gratuita <span class="seta" aria-hidden="true">→</span></a></div></div>
-    </section>
-  </main>
-  <footer class="rodape largura">
-    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
-    <nav aria-label="Institucional">
-      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
-      <a href="/termos-de-uso" target="_top">Termos de uso</a>
-      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
-    </nav>
-  </footer>
-</div>
-<script src="/opcoes/_dados.js"></script>
-<script src="/opcoes/_base.js"></script>
-<script>
-var B=window.Be4;
-function montarTexto(d,assunto){
-  return 'Olá! Meu nome é '+d.nome+'.'+(assunto?'\nAssunto: '+assunto+'.':'')+'\n\n'+d.mensagem+'\n\nE-mail para retorno: '+d.email+(d.telefone?'\nTelefone: '+d.telefone:'');
-}
-function ligarFormulario(form,obterAssunto){
-  var feito=B.$('#feito');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var assunto=obterAssunto?obterAssunto():'';
-    if(obterAssunto&&!assunto){B.aviso('Escolha um assunto para continuar.');return;}
-    if(!B.validar(form)) return;
-    var d=B.dados(form), texto=montarTexto(d,assunto);
-    var link=B.linkWhatsApp(texto);
-    if(B.artefato){B.$('#feito-texto').textContent='Sua mensagem está pronta. Toque em "Enviar pelo WhatsApp" para mandar. Uma pessoa da equipe responde em até 4h úteis.';B.$('#reabrir').lastChild.textContent='Enviar pelo WhatsApp';}
-    else window.open(link,'_blank','noopener');
-    B.$('#reabrir').href=link;
-    B.$('#por-email').href='mailto:hello@be4hope.org?subject='+encodeURIComponent('Contato pelo site'+(assunto?' · '+assunto:''))+'&body='+encodeURIComponent(texto);
-    B.$('#feito-titulo').textContent='Obrigado, '+d.nome.split(' ')[0]+'!';
-    form.hidden=true; feito.hidden=false; B.animar(feito);
-  });
-  B.$('#nova').addEventListener('click',function(){form.reset();feito.hidden=true;form.hidden=false;B.animar(form);if(window.limparAssunto)limparAssunto();});
-}
+        </section>
+      </main>
+      <footer class="rodape largura">
+        <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+        <nav aria-label="Institucional">
+          <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+          <a href="/termos-de-uso" target="_top">Termos de uso</a>
+          <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+        </nav>
+      </footer>
+    </div>
+    <script src="/opcoes/_dados.js"></script>
+    <script src="/opcoes/_base.js"></script>
+    <script>
+      var B = window.Be4;
+      function montarTexto(d, assunto) {
+        return (
+          'Olá! Meu nome é ' +
+          d.nome +
+          '.' +
+          (assunto ? '\nAssunto: ' + assunto + '.' : '') +
+          '\n\n' +
+          d.mensagem +
+          '\n\nE-mail para retorno: ' +
+          d.email +
+          (d.telefone ? '\nTelefone: ' + d.telefone : '')
+        );
+      }
+      function ligarFormulario(form, obterAssunto) {
+        var feito = B.$('#feito');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var assunto = obterAssunto ? obterAssunto() : '';
+          if (obterAssunto && !assunto) {
+            B.aviso('Escolha um assunto para continuar.');
+            return;
+          }
+          if (!B.validar(form)) return;
+          var d = B.dados(form),
+            texto = montarTexto(d, assunto);
+          var link = B.linkWhatsApp(texto);
+          if (B.artefato) {
+            B.$('#feito-texto').textContent =
+              'Sua mensagem está pronta. Toque em "Enviar pelo WhatsApp" para mandar. Uma pessoa da equipe responde em até 4h úteis.';
+            B.$('#reabrir').lastChild.textContent = 'Enviar pelo WhatsApp';
+          } else window.open(link, '_blank', 'noopener');
+          B.$('#reabrir').href = link;
+          B.$('#por-email').href =
+            'mailto:hello@be4hope.org?subject=' +
+            encodeURIComponent('Contato pelo site' + (assunto ? ' · ' + assunto : '')) +
+            '&body=' +
+            encodeURIComponent(texto);
+          B.$('#feito-titulo').textContent = 'Obrigado, ' + d.nome.split(' ')[0] + '!';
+          form.hidden = true;
+          feito.hidden = false;
+          B.animar(feito);
+        });
+        B.$('#nova').addEventListener('click', function () {
+          form.reset();
+          feito.hidden = true;
+          form.hidden = false;
+          B.animar(form);
+          if (window.limparAssunto) limparAssunto();
+        });
+      }
 
-var DICAS={'Quero começar um tratamento':'Dica: o caminho mais rápido é a triagem gratuita. <a href="/nova-triagem" target="_top">Fazer a triagem →</a>',
- 'Já sou paciente':'Dica: pacientes também falam com a equipe pela área do paciente. <a href="/novo-entrar" target="_top">Entrar →</a>',
- 'Sou médico':'Conte sua especialidade e cidade. Nossa equipe de parcerias médicas retorna o contato.',
- 'Outro assunto':''};
-var assunto='';
-window.limparAssunto=function(){assunto='';B.$$('#assuntos button').forEach(function(b){b.setAttribute('aria-pressed','false')});B.$('#dica').hidden=true;};
-B.$('#assuntos').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  assunto=b.textContent;
-  B.$$('#assuntos button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-  B.$('#assuntos').removeAttribute('data-erro');
-  var d=DICAS[assunto]; B.$('#dica').hidden=!d; B.$('#dica').innerHTML=d||'';
-});
-ligarFormulario(B.$('#form'),function(){if(!assunto)B.$('#assuntos').setAttribute('data-erro','');return assunto;});
-</script>
-</body>
+      var DICAS = {
+        'Quero começar um tratamento':
+          'Dica: o caminho mais rápido é a triagem gratuita. <a href="/nova-triagem" target="_top">Fazer a triagem →</a>',
+        'Já sou paciente':
+          'Dica: pacientes também falam com a equipe pela área do paciente. <a href="/novo-entrar" target="_top">Entrar →</a>',
+        'Sou médico':
+          'Conte sua especialidade e cidade. Nossa equipe de parcerias médicas retorna o contato.',
+        'Outro assunto': '',
+      };
+      var assunto = '';
+      window.limparAssunto = function () {
+        assunto = '';
+        B.$$('#assuntos button').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+        B.$('#dica').hidden = true;
+      };
+      B.$('#assuntos').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        assunto = b.textContent;
+        B.$$('#assuntos button').forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        B.$('#assuntos').removeAttribute('data-erro');
+        var d = DICAS[assunto];
+        B.$('#dica').hidden = !d;
+        B.$('#dica').innerHTML = d || '';
+      });
+      ligarFormulario(B.$('#form'), function () {
+        if (!assunto) B.$('#assuntos').setAttribute('data-erro', '');
+        return assunto;
+      });
+    </script>
+  </body>
 </html>

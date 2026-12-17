@@ -35,9 +35,20 @@ function indiceDaPagina(id: string | null) {
 }
 
 /** Mostra as opções de cada página lado a lado; o botão desliza entre elas. */
-export function VisorDeOpcoes() {
-  const [pagina, setPagina] = useState(0);
-  const [opcao, setOpcao] = useState(0);
+function indiceDaOpcao(letra: string | null) {
+  const i = LETRAS.indexOf((letra || 'a').toUpperCase() as (typeof LETRAS)[number]);
+  return i < 0 ? 0 : i;
+}
+
+export function VisorDeOpcoes({
+  paginaInicial,
+  opcaoInicial,
+}: {
+  paginaInicial: string | null;
+  opcaoInicial: string | null;
+}) {
+  const [pagina, setPagina] = useState(() => indiceDaPagina(paginaInicial));
+  const [opcao, setOpcao] = useState(() => indiceDaOpcao(opcaoInicial));
   const atual = PAGINAS[pagina];
   const pronta = atual.opcoes.length === 0;
   const total = pronta ? 1 : LETRAS.length;
@@ -46,15 +57,6 @@ export function VisorDeOpcoes() {
   useEffect(() => {
     prontaRef.current = pronta;
   }, [pronta]);
-
-  // Abre na página e opção do endereço (?pagina=ebooks&opcao=b), para dar para mandar o link.
-  useEffect(() => {
-    const busca = new URLSearchParams(window.location.search);
-    setPagina(indiceDaPagina(busca.get('pagina')));
-    const letra = (busca.get('opcao') || 'a').toUpperCase();
-    const i = LETRAS.indexOf(letra as (typeof LETRAS)[number]);
-    setOpcao(i < 0 ? 0 : i);
-  }, []);
 
   // Mantém o endereço em dia com o que está na tela.
   useEffect(() => {

@@ -129,12 +129,7 @@
   box-shadow: var(--sombra);
 }
 .np .destaque-aspas {
-  background: radial-gradient(
-    circle at 25% 25%,
-    #f08a5d,
-    var(--orange) 55%,
-    var(--orange-d)
-  );
+  background: radial-gradient(circle at 25% 25%, #f08a5d, var(--orange) 55%, var(--orange-d));
   display: flex;
   flex-direction: column;
   justify-content: space-between;

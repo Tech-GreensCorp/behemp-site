@@ -38,7 +38,7 @@ export function Topo({ atual, escuro = false }: { atual: PaginaNova; escuro?: bo
   return (
     <header
       ref={ref}
-      className={`topo largura${escuro ? ' topo-escuro' : ''}${aberto ? ' aberto' : ''}`}
+      className={`topo largura${escuro ? 'topo-escuro' : ''}${aberto ? 'aberto' : ''}`}
     >
       <Link className="topo-logo" href="/nova-home" aria-label="Be4Hope, página inicial">
         <span>be.</span>

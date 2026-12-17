@@ -132,7 +132,9 @@
   color: var(--ink-2);
   padding: 6px 0;
   border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 .np .topo-nav a:hover {
   color: var(--orange);
@@ -190,7 +192,10 @@
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 15px;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
   white-space: nowrap;
 }
 .np .botao:hover {
@@ -300,7 +305,10 @@
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 .np .filtros button:hover {
   border-color: var(--orange);
@@ -337,7 +345,9 @@
   height: 50px;
   font: 400 15px var(--f-body);
   color: var(--ink);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .np .campo textarea {
   height: auto;
@@ -418,7 +428,10 @@
   color: var(--orange-d);
   font-size: 20px;
   font-weight: 500;
-  transition: transform 0.25s, background 0.25s, color 0.25s;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    color 0.25s;
 }
 .np .acordeao details[open] summary::after {
   content: '−';
@@ -535,7 +548,9 @@
   font-size: 14px;
   font-weight: 500;
   z-index: 100;
-  transition: opacity 0.25s, transform 0.25s;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
   max-width: calc(100vw - 32px);
   text-align: center;
 }
@@ -601,7 +616,9 @@
     opacity: 0;
     transform: translateY(-8px);
     pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
   }
   .np .topo.aberto .topo-nav {
     opacity: 1;

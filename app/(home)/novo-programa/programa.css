@@ -17,7 +17,7 @@
   min-height: 480px;
 }
 .np .cartaz::after {
-  content: "be.";
+  content: 'be.';
   position: absolute;
   right: -30px;
   bottom: -70px;

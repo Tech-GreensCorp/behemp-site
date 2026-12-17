@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSignIn } from '@clerk/nextjs/legacy';
@@ -57,6 +57,9 @@ function mensagemDoErro(erro: unknown): string {
   return MENSAGEM_GENERICA;
 }
 
+const semAssinatura = () => () => {};
+const temSuporteAPasskey = () => 'PublicKeyCredential' in window;
+
 function lerEmailLembrado(): string {
   try {
     return window.localStorage.getItem(CHAVE_EMAIL) ?? '';
@@ -105,7 +108,10 @@ export function FormularioNovo({ destino }: { destino: string }) {
   const router = useRouter();
 
   const [etapa, setEtapa] = useState<Etapa>('credenciais');
-  const [email, setEmail] = useState('');
+  // Só no navegador: e-mail lembrado (no servidor, vazio). O que a pessoa digita vence.
+  const emailLembrado = useSyncExternalStore(semAssinatura, lerEmailLembrado, () => '');
+  const [emailDigitado, setEmail] = useState<string | null>(null);
+  const email = emailDigitado ?? emailLembrado;
   const [senha, setSenha] = useState('');
   const [novaSenha, setNovaSenha] = useState('');
   const [mostrar, setMostrar] = useState(false);
@@ -115,18 +121,9 @@ export function FormularioNovo({ destino }: { destino: string }) {
   const [erroDeCredenciais, setErroDeCredenciais] = useState(false);
   const [aviso, setAviso] = useState('');
   const [capsLock, setCapsLock] = useState(false);
-  const [lembrar, setLembrar] = useState(false);
-  const [temPasskey, setTemPasskey] = useState(false);
-
-  // Só no navegador: e-mail lembrado e suporte a passkey.
-  useEffect(() => {
-    const salvo = lerEmailLembrado();
-    if (salvo) {
-      setEmail(salvo);
-      setLembrar(true);
-    }
-    setTemPasskey(typeof window !== 'undefined' && 'PublicKeyCredential' in window);
-  }, []);
+  const [lembrarEscolhido, setLembrar] = useState<boolean | null>(null);
+  const lembrar = lembrarEscolhido ?? emailLembrado !== '';
+  const temPasskey = useSyncExternalStore(semAssinatura, temSuporteAPasskey, () => false);
 
   function limparMensagens() {
     setErro('');
