@@ -1,0 +1,1063 @@
+/* Prévia da nova tela de login (/novo-entrar). Usa os tokens e a navegação da nova home (home.css,
+   escopo .nh) e acrescenta só o que é da tela de login, escopado em .lg. */
+
+.nh.lg {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: linear-gradient(150deg, #fdf5ef 0%, var(--peach) 50%, #f9dccd 100%);
+}
+/* Fundo fixo da tela inteira (degradê + manchas de luz + logos "be."). */
+.nh .lg-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Na tela de login o menu não fica preso no topo: ele rola junto com a página. Preso, ele
+   passava por cima do painel verde e do "Área do paciente" ao rolar. */
+.nh .lg-nav {
+  position: absolute;
+}
+
+.nh .lg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1440px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 84px var(--gut-r) 20px var(--gut-l);
+}
+
+/* ---------- Painel (tons claros da nova home: creme, pêssego e laranja) ---------- */
+.nh .lg-painel {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 28px) 0 0;
+  color: var(--ink);
+  background: none;
+  animation: lg-entra 0.9s var(--ease) both;
+}
+/* manchas de luz laranja e amarela que se mexem devagar, como no fundo das seções da nova home */
+.nh .lg-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.nh .lg-mesh i {
+  position: absolute;
+  border-radius: 50%;
+  animation: lg-mancha 14s ease-in-out infinite alternate;
+}
+.nh .lg-mesh i:nth-child(1) {
+  width: 46%;
+  aspect-ratio: 1;
+  right: -8%;
+  bottom: 4%;
+  background: rgba(234, 84, 41, 0.28);
+}
+.nh .lg-mesh i:nth-child(2) {
+  width: 34%;
+  aspect-ratio: 1;
+  left: -10%;
+  top: -8%;
+  background: rgba(255, 255, 255, 0.9);
+  animation-delay: -5s;
+}
+.nh .lg-mesh i:nth-child(3) {
+  width: 26%;
+  aspect-ratio: 1;
+  left: 38%;
+  bottom: -10%;
+  background: rgba(232, 180, 74, 0.3);
+  animation-delay: -9s;
+}
+/* Marcas d'água com o logo "be.", bem claras, espalhadas e girando de leve. */
+.nh .lg-marcas {
+  position: absolute;
+  inset: 0;
+}
+.nh .lg-marcas span {
+  position: absolute;
+  font-family: var(--f-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgba(234, 84, 41, 0.07);
+  user-select: none;
+  animation: lg-deriva 18s ease-in-out infinite alternate;
+}
+.nh .lg-marcas span:nth-child(1) {
+  top: 5%;
+  left: 3%;
+  font-size: 120px;
+  transform: rotate(-12deg);
+  color: rgba(234, 84, 41, 0.11);
+  animation-delay: -3s;
+}
+.nh .lg-marcas span:nth-child(2) {
+  top: 7%;
+  left: 24%;
+  font-size: 48px;
+  transform: rotate(14deg);
+  color: rgba(234, 84, 41, 0.13);
+  animation-delay: -6s;
+}
+.nh .lg-marcas span:nth-child(3) {
+  top: 9%;
+  left: 42%;
+  font-size: 60px;
+  transform: rotate(10deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -9s;
+}
+.nh .lg-marcas span:nth-child(4) {
+  top: 3%;
+  right: 24%;
+  font-size: 44px;
+  transform: rotate(-18deg);
+  color: rgba(234, 84, 41, 0.13);
+  animation-delay: -12s;
+}
+.nh .lg-marcas span:nth-child(5) {
+  top: 6%;
+  right: 5%;
+  font-size: 96px;
+  transform: rotate(-8deg);
+  color: rgba(234, 84, 41, 0.11);
+  animation-delay: -15s;
+}
+.nh .lg-marcas span:nth-child(6) {
+  top: 22%;
+  left: 12%;
+  font-size: 38px;
+  transform: rotate(20deg);
+  color: rgba(234, 84, 41, 0.14);
+  animation-delay: -1s;
+}
+.nh .lg-marcas span:nth-child(7) {
+  top: 28%;
+  left: 30%;
+  font-size: 52px;
+  transform: rotate(16deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -4s;
+}
+.nh .lg-marcas span:nth-child(8) {
+  top: 24%;
+  right: 36%;
+  font-size: 74px;
+  transform: rotate(-14deg);
+  color: rgba(234, 84, 41, 0.1);
+  animation-delay: -7s;
+}
+.nh .lg-marcas span:nth-child(9) {
+  top: 20%;
+  right: 14%;
+  font-size: 46px;
+  transform: rotate(8deg);
+  color: rgba(234, 84, 41, 0.13);
+  animation-delay: -10s;
+}
+.nh .lg-marcas span:nth-child(10) {
+  top: 16%;
+  left: 62%;
+  font-size: 40px;
+  transform: rotate(18deg);
+  color: rgba(234, 84, 41, 0.14);
+  animation-delay: -13s;
+}
+.nh .lg-marcas span:nth-child(11) {
+  top: 44%;
+  left: -2%;
+  font-size: 150px;
+  transform: rotate(8deg);
+  color: rgba(234, 84, 41, 0.09);
+  animation-delay: -16s;
+}
+.nh .lg-marcas span:nth-child(12) {
+  top: 42%;
+  left: 22%;
+  font-size: 58px;
+  transform: rotate(-10deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -2s;
+}
+.nh .lg-marcas span:nth-child(13) {
+  top: 48%;
+  right: 2%;
+  font-size: 112px;
+  transform: rotate(-6deg);
+  color: rgba(234, 84, 41, 0.1);
+  animation-delay: -5s;
+}
+.nh .lg-marcas span:nth-child(14) {
+  top: 40%;
+  right: 28%;
+  font-size: 42px;
+  transform: rotate(22deg);
+  color: rgba(234, 84, 41, 0.13);
+  animation-delay: -8s;
+}
+.nh .lg-marcas span:nth-child(15) {
+  bottom: 30%;
+  left: 40%;
+  font-size: 60px;
+  transform: rotate(-16deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -11s;
+}
+.nh .lg-marcas span:nth-child(16) {
+  bottom: 34%;
+  right: 42%;
+  font-size: 50px;
+  transform: rotate(6deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -14s;
+}
+.nh .lg-marcas span:nth-child(17) {
+  bottom: 26%;
+  right: 16%;
+  font-size: 64px;
+  transform: rotate(12deg);
+  color: rgba(234, 84, 41, 0.11);
+  animation-delay: -0s;
+}
+.nh .lg-marcas span:nth-child(18) {
+  bottom: 12%;
+  left: 6%;
+  font-size: 84px;
+  transform: rotate(12deg);
+  color: rgba(234, 84, 41, 0.11);
+  animation-delay: -3s;
+}
+.nh .lg-marcas span:nth-child(19) {
+  bottom: 8%;
+  left: 28%;
+  font-size: 46px;
+  transform: rotate(-20deg);
+  color: rgba(234, 84, 41, 0.13);
+  animation-delay: -6s;
+}
+.nh .lg-marcas span:nth-child(20) {
+  bottom: 4%;
+  right: 22%;
+  font-size: 130px;
+  transform: rotate(-10deg);
+  color: rgba(234, 84, 41, 0.09);
+  animation-delay: -9s;
+}
+.nh .lg-marcas span:nth-child(21) {
+  bottom: 14%;
+  right: 4%;
+  font-size: 54px;
+  transform: rotate(16deg);
+  color: rgba(234, 84, 41, 0.12);
+  animation-delay: -12s;
+}
+.nh .lg-marcas span:nth-child(22) {
+  bottom: 2%;
+  left: 52%;
+  font-size: 70px;
+  transform: rotate(-4deg);
+  color: rgba(234, 84, 41, 0.11);
+  animation-delay: -15s;
+}
+@keyframes lg-deriva {
+  to {
+    translate: 0 -14px;
+  }
+}
+@keyframes lg-mancha {
+  to {
+    transform: translate(6%, -8%) scale(1.12);
+  }
+}
+.nh .lg-painel .eyebrow {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.7);
+}
+.nh .lg-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+}
+.nh .lg-painel h1 {
+  font-size: clamp(34px, 3.2vw, 54px);
+  line-height: 0.98;
+  color: var(--ink);
+  /* quebra as linhas de forma equilibrada (sem "tudo" sozinho numa linha) */
+  text-wrap: balance;
+}
+.nh .lg-sub {
+  max-width: 380px;
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.nh .lg-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nh .lg-selos li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 22, 18, 0.08);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.nh .lg-selos b {
+  font-family: var(--f-display);
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* Círculo laranja com a voluntária saindo por cima (mesma técnica do topo da nova home). */
+.nh .lg-palco {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  /* limitado também pela altura, para o círculo não subir até os números do texto */
+  width: min(62%, 600px, 60svh);
+  aspect-ratio: 1;
+}
+.nh .lg-anel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(26, 22, 18, 0.18);
+  animation: lg-gira 60s linear infinite;
+}
+@keyframes lg-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.nh .lg-orbe {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ff8a5f, var(--orange) 55%, #b83a14);
+  box-shadow:
+    0 40px 80px -30px rgba(234, 84, 41, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.nh .lg-pop {
+  position: absolute;
+  inset: -25% 0 0 0;
+  pointer-events: none;
+  -webkit-mask-image:
+    radial-gradient(closest-side circle at 50% 60%, #000 81.7%, transparent 82%),
+    linear-gradient(#000 60%, transparent 60%);
+  mask-image:
+    radial-gradient(closest-side circle at 50% 60%, #000 81.7%, transparent 82%),
+    linear-gradient(#000 60%, transparent 60%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+/* foto da voluntária de polo: o rosto fica a ~41% da largura da imagem, por isso o -41% */
+.nh .lg-pop img {
+  position: absolute;
+  left: 50%;
+  bottom: 7.2%;
+  width: 60%;
+  height: auto;
+  transform: translateX(-41%);
+  filter: drop-shadow(0 14px 26px rgba(120, 38, 10, 0.28));
+  animation: lg-sobe 1.4s 0.3s var(--ease) both;
+}
+@keyframes lg-sobe {
+  from {
+    opacity: 0;
+    transform: translate(-41%, 22%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-41%);
+  }
+}
+.nh .lg-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 40px -20px rgba(120, 50, 20, 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  white-space: nowrap;
+  animation: lg-flutua 6s ease-in-out infinite;
+}
+.nh .lg-chip .dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--white);
+}
+.nh .lg-chip .dot .ic {
+  width: 16px;
+  height: 16px;
+}
+/* Selos na metade de baixo do círculo: na de cima eles batiam nos números do texto. */
+/* c1 à esquerda do rosto: à direita ele cobria o logo "be." da camisa */
+.nh .lg-chip.c1 {
+  top: 34%;
+  left: -4%;
+}
+.nh .lg-chip.c2 {
+  top: 66%;
+  right: 30%;
+  animation-delay: -3s;
+}
+
+/* Depoimento: cartão claro no canto de baixo, à esquerda. */
+.nh .lg-depo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: min(40%, 320px);
+  margin: auto 0 0;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 40px -24px rgba(120, 50, 20, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: lg-entra 0.9s 0.45s var(--ease) both;
+}
+.nh .lg-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--orange);
+  font-family: var(--f-display);
+  font-weight: 700;
+  color: var(--orange);
+}
+.nh .lg-depo blockquote {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.nh .lg-depo figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Formulário ---------- */
+.nh .lg-form {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+/* Brilho pêssego atrás do formulário, como o fundo das seções da nova home. */
+.nh .lg-form::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(520px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 84, 41, 0.16), rgba(251, 237, 229, 0) 68%);
+  filter: blur(20px);
+}
+.nh .lg-caixa {
+  width: 100%;
+  max-width: 440px;
+  animation: lg-entra 0.9s 0.15s var(--ease) both;
+}
+/* Cabeçalho do formulário centralizado: botão Paciente/Médico, título e frase. */
+.nh .lg-cabeca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.nh .lg-cabeca .eyebrow {
+  margin-bottom: 16px;
+}
+.nh .lg-cabeca h2 {
+  font-size: clamp(28px, 2.4vw, 38px);
+}
+.nh .lg-cabeca p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Cartão do formulário ---------- */
+.nh .lgf {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 2.2vw, 26px);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid rgba(26, 22, 18, 0.05);
+  box-shadow:
+    0 1px 2px rgba(26, 22, 18, 0.04),
+    0 30px 60px -30px rgba(26, 22, 18, 0.28);
+}
+.nh .lgf::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--sun));
+}
+.nh .lgf-form {
+  display: grid;
+  gap: 12px;
+  animation: lg-entra 0.5s var(--ease) both;
+}
+.nh .lgf-sociais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.nh .lgf-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    transform 0.25s var(--ease);
+}
+.nh .lgf-social:hover:not(:disabled) {
+  border-color: var(--ink-2);
+  background: var(--cream);
+  transform: translateY(-1px);
+}
+.nh .lgf-ou {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.nh .lgf-ou::before,
+.nh .lgf-ou::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.nh .lgf-grupo {
+  display: grid;
+  gap: 6px;
+}
+.nh .lgf-grupo label,
+.nh .lgf-rotulo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.nh .lgf-rotulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nh .lgf-envolve {
+  position: relative;
+}
+.nh .lgf-icone {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.nh .lgf-campo {
+  width: 100%;
+  height: 46px;
+  padding: 0 48px 0 46px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.nh .lgf-campo::placeholder {
+  color: #b2a89e;
+}
+.nh .lgf-campo:focus {
+  border-color: var(--orange);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(234, 84, 41, 0.14);
+}
+.nh .lgf-campo:disabled {
+  opacity: 0.6;
+}
+.nh .lgf-codigo {
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 22px;
+  letter-spacing: 0.5em;
+}
+.nh .lgf-olho {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.nh .lgf-olho:hover {
+  color: var(--ink);
+}
+.nh .lgf-caps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b4540f;
+}
+.nh .lgf-caps::before {
+  content: '⇪';
+  font-size: 14px;
+}
+.nh .lgf-dica {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+/* "Lembrar meu e-mail": interruptor em pílula no lugar da caixinha. */
+.nh .lgf-lembrar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  border: 1px solid transparent;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.nh .lgf-lembrar:hover {
+  border-color: var(--line);
+}
+.nh .lgf-lembrar:has(input:checked) {
+  background: var(--peach);
+}
+.nh .lgf-lembrar span {
+  order: -1;
+}
+.nh .lgf-lembrar input {
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  background: #cfc8bf;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+.nh .lgf-lembrar input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(26, 22, 18, 0.25);
+  transition: transform 0.3s var(--ease);
+}
+.nh .lgf-lembrar input:checked {
+  background: var(--orange);
+}
+.nh .lgf-lembrar input:checked::after {
+  transform: translateX(18px);
+}
+.nh .lgf-lembrar input:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.nh .lgf-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--orange);
+}
+.nh .lgf-link:hover {
+  text-decoration: underline;
+}
+.nh .lgf-voltar {
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.nh .lgf-voltar:hover {
+  color: var(--ink);
+}
+.nh .lgf-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+  box-shadow: 0 16px 30px -14px rgba(234, 84, 41, 0.75);
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+/* Seta da marca: o ponto do logo "be." seguido da seta. */
+.nh .lgf-principal::after {
+  content: '';
+  width: 26px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='3' cy='9' r='2.2' fill='black' stroke='none'/><path d='M8.5 9h14'/><path d='M17.5 4 23 9l-5.5 5'/></svg>")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='3' cy='9' r='2.2' fill='black' stroke='none'/><path d='M8.5 9h14'/><path d='M17.5 4 23 9l-5.5 5'/></svg>")
+    center / contain no-repeat;
+  transition: transform 0.35s var(--ease);
+}
+.nh .lgf-principal:hover:not(:disabled) {
+  background: var(--orange-d);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px -14px rgba(234, 84, 41, 0.85);
+}
+.nh .lgf-principal:hover:not(:disabled)::after {
+  transform: translateX(4px);
+}
+.nh .lgf-principal:disabled {
+  background: #f2a284;
+  box-shadow: none;
+  cursor: default;
+}
+.nh .lgf-gira {
+  animation: lg-gira 0.9s linear infinite;
+}
+.nh .lgf-secundario {
+  height: 42px;
+  border-radius: 999px;
+  border: 1px dashed rgba(234, 84, 41, 0.45);
+  background: var(--peach);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange-d);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.nh .lgf-secundario:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--orange);
+  background: #fde3d6;
+}
+.nh .lgf-aviso,
+.nh .lgf-erro {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.nh .lgf-aviso {
+  background: #e8f3ec;
+  color: #1f5d3d;
+}
+.nh .lgf-erro {
+  background: #fdecea;
+  color: #9b2c1f;
+}
+.nh .lgf-erro p {
+  margin: 0;
+}
+.nh .lgf-erro-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.nh .lgf-erro-acoes button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 44, 31, 0.25);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  color: #9b2c1f;
+}
+.nh .lgf-erro-acoes button:hover {
+  border-color: #9b2c1f;
+}
+.nh .lgf-titulo h3 {
+  font-size: 22px;
+}
+.nh .lgf-titulo p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.nh .lgf-titulo b {
+  color: var(--ink);
+}
+.nh .lgf-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nh .lgf-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.nh .lgf-rodape p {
+  margin: 0;
+}
+.nh .lgf-rodape a {
+  font-weight: 600;
+  color: var(--orange);
+}
+.nh .lgf-rodape a:hover {
+  text-decoration: underline;
+}
+
+.nh .lg-voltar {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--orange);
+}
+
+.nh .lg-ajuda {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.nh .lg-ajuda > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--line);
+}
+.nh .lg-ajuda .ic {
+  width: 16px;
+  height: 16px;
+  color: var(--leaf);
+}
+.nh .lg-ajuda a {
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.nh .lg-ajuda a:hover {
+  border-color: var(--orange);
+  background: var(--white);
+}
+.nh .lg-ajuda b {
+  color: var(--orange);
+  font-weight: 600;
+}
+@keyframes lg-flutua {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes lg-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 980px) {
+  .nh .lg-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 28px;
+    padding-top: 90px;
+    padding-bottom: 48px;
+  }
+  .nh .lg-painel {
+    min-height: 0;
+    gap: 16px;
+    padding: 6px 0 0;
+  }
+  .nh .lg-texto {
+    max-width: none;
+  }
+  .nh .lg-painel h1 {
+    max-width: 14ch;
+    font-size: clamp(28px, 7.6vw, 40px);
+  }
+  .nh .lg-sub,
+  .nh .lg-palco,
+  .nh .lg-depo {
+    display: none;
+  }
+  .nh .lg-selos {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .nh .lg-selos li {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+  .nh .lg-caixa {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
+/* Telas baixas (notebook): círculo menor e sem depoimento, para nada se sobrepor ao título. */
+@media (min-width: 981px) and (max-height: 820px) {
+  .nh .lg-palco {
+    width: min(48%, 420px);
+  }
+  .nh .lg-depo {
+    display: none;
+  }
+}
+/* Telas estreitas de computador: o círculo fica pequeno, então só um selo. */
+@media (min-width: 981px) and (max-width: 1200px) {
+  .nh .lg-chip.c2 {
+    display: none;
+  }
+}
+
+/* Computador com tela de altura suficiente: a página cabe inteira, sem rolagem. */
+@media (min-width: 981px) and (min-height: 840px) {
+  html:has(.nh.lg),
+  body:has(.nh.lg) {
+    overflow: hidden;
+  }
+  .nh.lg {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .nh .lg-grid {
+    height: 100svh;
+    min-height: 0;
+  }
+  .nh .lg-form {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh .lg-painel,
+  .nh .lg-caixa,
+  .nh .lg-depo,
+  .nh .lg-chip,
+  .nh .lg-anel,
+  .nh .lg-mesh i,
+  .nh .lg-marcas span,
+  .nh .lg-pop img,
+  .nh .lgf-form {
+    animation: none;
+  }
+}

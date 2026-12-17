@@ -1365,6 +1365,22 @@ html.lenis body {
 .nh .scard.c4 {
   background: var(--peach);
 }
+/* Cards claros: logo pequena repetida no fundo, quase apagada. */
+.nh .scard.c2::before,
+.nh .scard.c4::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  opacity: 0.12;
+  -webkit-mask: url('/home/padrao-logo.png') 0 0 / 220px 200px repeat;
+  mask: url('/home/padrao-logo.png') 0 0 / 220px 200px repeat;
+  pointer-events: none;
+}
+.nh .scard.c2 > *,
+.nh .scard.c4 > * {
+  position: relative;
+}
 .nh .scard.c4 .k {
   color: var(--orange);
 }

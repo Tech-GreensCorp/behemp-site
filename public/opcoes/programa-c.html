@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Programas de Acesso — Opção C Simulador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/opcoes/_base.css">
+<style>
+.cab{text-align:center;max-width:780px;margin:0 auto}
+.cab h1{font-size:clamp(40px,5.8vw,68px);line-height:.98;margin-top:18px}
+.cab p{font-size:18px;line-height:1.6;color:var(--muted);margin:16px auto 0;max-width:580px}
+.simulador{margin:40px auto 0;max-width:860px;background:#fff;border-radius:32px;box-shadow:var(--sombra);overflow:hidden}
+.sim-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 32px;border-bottom:1px solid var(--line)}
+.sim-topo span{font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.trilha{display:flex;gap:6px;flex:1;max-width:320px}
+.trilha i{flex:1;height:6px;border-radius:99px;background:var(--cream);transition:background .3s}
+.trilha i.feito{background:var(--orange)}
+.sim-corpo{padding:40px 32px 32px;min-height:360px;display:flex;flex-direction:column;gap:22px}
+.sim-corpo h2{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.sim-corpo .ajuda{color:var(--muted);font-size:15px;line-height:1.55;margin-top:-10px}
+.respostas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.respostas button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.respostas button:hover{border-color:var(--orange);transform:translateY(-2px)}
+.respostas button[aria-pressed="true"]{border-color:var(--orange);background:var(--peach)}
+.respostas b{font-family:var(--f-display);font-size:17px}
+.respostas small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.sim-rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 32px 28px}
+.voltar{background:none;border:0;color:var(--ink-2);font-weight:600;font-size:15px;padding:10px 0}
+.voltar:disabled{opacity:.3;cursor:default}
+.res-caixa{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.res-caixa.bom{background:#e5f2e9}
+.res-caixa.quase{background:var(--peach)}
+.res-caixa h3{font-size:26px;line-height:1.1}
+.res-caixa p{font-size:16px;line-height:1.6;color:var(--ink-2)}
+.lista-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.lista-docs li{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.lista-docs li.marca::before{content:'★';color:var(--orange)}
+.lista-docs li:not(.marca)::before{content:'•';color:var(--muted)}
+.res-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.letras{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.letras div{background:rgba(255,255,255,.7);border-radius:24px;padding:26px}
+.letras b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:8px}
+.letras p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:760px){.letras{grid-template-columns:1fr}.sim-corpo{padding:28px 22px}.sim-topo,.sim-rodape{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div class="pagina fundo-pessego">
+  <header class="topo largura">
+    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
+    <nav class="topo-nav" id="menu" aria-label="Principal">
+      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa" aria-current="page">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+    </nav>
+    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main class="largura conteudo">
+    <section class="cab">
+      <span class="selo">Programa de Acesso Solidário</span>
+      <h1>Descubra em 1 minuto se o programa <em>pode ajudar.</em></h1>
+      <p>Responda 4 perguntas rápidas. No final você vê o resultado e a lista de documentos para separar.</p>
+    </section>
+    <section class="simulador" aria-label="Simulador de elegibilidade">
+      <div class="sim-topo"><span id="passo-txt">Pergunta 1 de 4</span><div class="trilha" id="trilha"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sim-corpo" id="sim" aria-live="polite"></div>
+      <div class="sim-rodape" id="sim-rodape"><button class="voltar" type="button" id="voltar">← Voltar</button><small style="color:var(--muted)">Suas respostas não são enviadas a ninguém.</small></div>
+    </section>
+    <section class="letras">
+      <div><b>Análise individual</b><p>A Fundação avalia renda, família e indicação clínica de cada caso, com os mesmos critérios para todos.</p></div>
+      <div><b>Sem garantia automática</b><p>O resultado aqui é uma orientação. A concessão depende da análise de elegibilidade.</p></div>
+      <div><b>Regulamento aberto</b><p><a href="/programa-acesso-solidario" target="_top">Leia o regulamento completo →</a></p></div>
+    </section>
+  </main>
+  <footer class="rodape largura">
+    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+    <nav aria-label="Institucional">
+      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+      <a href="/termos-de-uso" target="_top">Termos de uso</a>
+      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+    </nav>
+  </footer>
+</div>
+<script src="/opcoes/_dados.js"></script>
+<script src="/opcoes/_base.js"></script>
+<script>
+var B=window.Be4;
+var PERG=[
+ {id:'receita',t:'Você já tem prescrição médica para o tratamento?',a:'A prescrição é um requisito do programa. Se ainda não tem, a consulta pode ser feita com um médico parceiro.',o:[['sim','Sim, já tenho','Receita de um médico habilitado'],['nao','Ainda não','Quero ajuda para conseguir']]},
+ {id:'condicao',t:'Para qual condição é o tratamento?',a:'Algumas condições têm prioridade no programa.',o:[['prio','Epilepsia, autismo ou doença rara','Também paralisia cerebral e neurodegenerativas'],['dor','Dor crônica ou oncologia','Dor refratária ou suporte ao câncer'],['outra','Outra condição','Ansiedade, insônia, entre outras']]},
+ {id:'renda',t:'Hoje, a renda da família permite pagar o tratamento?',a:'O programa é para quem está em vulnerabilidade social ou econômica. A renda é comprovada depois, na análise.',o:[['nao','Não consigo pagar','A renda não cobre o tratamento'],['parte','Consigo pagar só uma parte',''],['mais4','Consigo pagar normalmente','']]},
+ {id:'docs',t:'Você consegue reunir documento com foto e comprovante de residência?',a:'Eles são pedidos na conferência documental.',o:[['sim','Sim, tenho em mãos',''],['parte','Tenho só parte',''],['nao','Ainda não','']]}
+];
+var resp={},passo=0;
+function desenhar(){
+  var trilha=B.$$('#trilha i'); trilha.forEach(function(i,k){i.classList.toggle('feito',k<passo||passo>=PERG.length)});
+  B.$('#voltar').disabled=passo===0;
+  if(passo>=PERG.length){ resultado(); return; }
+  var p=PERG[passo];
+  B.$('#passo-txt').textContent='Pergunta '+(passo+1)+' de '+PERG.length;
+  B.$('#sim').innerHTML='<h2>'+p.t+'</h2><p class="ajuda">'+p.a+'</p><div class="respostas">'+p.o.map(function(o){
+    return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(resp[p.id]===o[0])+'"><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>';
+  }).join('')+'</div>';
+  B.animar(B.$('#sim'));
+  var primeiro=B.$('#sim button'); if(primeiro&&passo>0) primeiro.focus({preventScroll:true});
+}
+function resultado(){
+  B.$('#passo-txt').textContent='Resultado';
+  var faltaReceita=resp.receita==='nao', rendaAlta=resp.renda==='mais4', prio=resp.condicao==='prio';
+  var bom=!faltaReceita&&!rendaAlta;
+  var titulo, texto;
+  if(bom){titulo=prio?'Seu perfil tem prioridade no programa.':'Seu perfil se encaixa nos critérios básicos.'; texto='O próximo passo é a triagem gratuita. Nela a Fundação Be4Hope confere os documentos e avalia o seu caso.';}
+  else if(rendaAlta){titulo='Talvez o programa não se aplique, mas a Be4Hope pode ajudar.'; texto='O programa atende famílias em vulnerabilidade. Mesmo assim, a triagem gratuita mostra outros caminhos de acesso ao tratamento.';}
+  else {titulo='Falta a prescrição, e a gente ajuda com isso.'; texto='Na triagem gratuita você é encaminhado para uma consulta com médico parceiro. Com a prescrição, o programa pode avaliar o seu caso.';}
+  var docs=[['Documento de identificação',resp.docs!=='sim'],['Comprovante de residência',resp.docs!=='sim'],['Prescrição médica e relatório clínico',faltaReceita],['Comprovante de renda da família',true],['Exames, se tiver',false]];
+  B.$('#sim').innerHTML='<div class="res-caixa '+(bom?'bom':'quase')+'"><span class="rotulo">'+(bom?'Boa notícia':'Próximo passo')+'</span><h3>'+titulo+'</h3><p>'+texto+'</p></div>'+
+    '<div><b style="font-family:var(--f-display);font-size:18px">Documentos para separar</b><p style="color:var(--muted);font-size:14px;margin:4px 0 12px">Com ★ estão os que você ainda precisa providenciar.</p><ul class="lista-docs">'+
+    docs.map(function(d){return '<li class="'+(d[1]?'marca':'')+'">'+d[0]+'</li>'}).join('')+'</ul></div>'+
+    '<div class="res-acoes"><a class="botao grande" href="/nova-triagem" target="_top">Fazer a triagem gratuita <span class="seta">→</span></a><button class="botao grande claro" type="button" id="refazer" style="border:1px solid var(--line)">Refazer o teste</button></div>';
+  B.animar(B.$('#sim'));
+  B.$('#refazer').addEventListener('click',function(){resp={};passo=0;desenhar();});
+}
+B.$('#sim').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b) return;
+  resp[PERG[passo].id]=b.getAttribute('data-v');
+  B.$$('#sim button[data-v]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  setTimeout(function(){passo++;desenhar();},220);
+});
+B.$('#voltar').addEventListener('click',function(){if(passo>0){passo--;desenhar();}});
+desenhar();
+</script>
+</body>
+</html>

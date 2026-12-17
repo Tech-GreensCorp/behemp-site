@@ -462,7 +462,7 @@ export default function Home() {
               </p>
               <Image
                 className="product"
-                src="/home/produto-gotas-recorte.webp"
+                src="/home/produto-gotas-recorte-preta.webp"
                 unoptimized
                 width={2262}
                 height={2123}

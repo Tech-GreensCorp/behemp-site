@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ebooks — Opção A Biblioteca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Epilogue:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/opcoes/_base.css">
+<style>
+.capa{position:relative;border-radius:22px;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;aspect-ratio:3/4}
+.capa::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.22),transparent 50%);pointer-events:none}
+.capa .selo-capa{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.capa b{font:700 22px/1.1 var(--f-display);letter-spacing:-.02em}
+.capa .marca{font:800 26px/1 var(--f-display);opacity:.9}
+.meta{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+
+.hero{text-align:center;max-width:820px;margin:0 auto}
+.hero h1{font-size:clamp(44px,6.6vw,74px);line-height:.98;margin-top:18px}
+.hero p{font-size:18px;line-height:1.6;color:var(--muted);margin:18px auto 0;max-width:600px}
+.busca{margin:32px auto 0;max-width:620px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 20px 40px -30px rgba(120,50,20,.4)}
+.busca:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px rgba(234,84,41,.14)}
+.busca svg{width:20px;height:20px;color:var(--muted);flex:none}
+.busca input{flex:1;min-width:0;border:0;outline:none;font:16px var(--f-body);background:transparent;height:44px}
+.busca .limpar{border:0;background:var(--cream);border-radius:999px;padding:0 16px;height:44px;font-size:14px;color:var(--ink-2)}
+.hero .filtros{justify-content:center;margin-top:18px}
+.estante{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.livro{background:#fff;border-radius:var(--raio);padding:18px 18px 24px;display:flex;flex-direction:column;gap:18px;transition:transform .25s,box-shadow .25s}
+.livro:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+.livro .capa{aspect-ratio:4/3}
+.livro .texto{padding:0 8px;display:flex;flex-direction:column;gap:12px;flex:1}
+.livro p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.livro .botao{margin-top:auto;align-self:flex-start}
+.vazio{margin-top:40px;text-align:center;background:#fff;border-radius:var(--raio);padding:44px;color:var(--muted)}
+.nota{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+.convite{margin-top:64px;border-radius:32px;background:var(--ink);color:#fff;padding:52px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.convite div{flex:1 1 480px}
+.convite h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-top:12px}
+.convite h2 em{color:var(--sun)}
+.convite p{color:rgba(255,255,255,.75);font-size:16.5px;line-height:1.55;margin-top:12px}
+@media (max-width:640px){.convite{padding:34px 24px}.busca{padding-left:16px}}
+</style>
+</head>
+<body>
+<div class="pagina fundo-pessego">
+  <header class="topo largura">
+    <a class="topo-logo" href="/nova-home" target="_top" data-pagina="site" aria-label="Be4Hope, página inicial"><span>be.</span><span>4hope</span></a>
+    <nav class="topo-nav" id="menu" aria-label="Principal">
+      <a href="/nova-home#quem-somos" target="_top" data-pagina="site">Quem somos</a><a href="/nova-triagem" target="_top">Triagem</a><a href="/opcoes?pagina=historias" target="_top" data-pagina="historias">Histórias</a><a href="/opcoes?pagina=ebooks" target="_top" data-pagina="ebooks" aria-current="page">Ebooks</a><a href="/opcoes?pagina=programa" target="_top" data-pagina="programa">Programas de Acesso</a><a href="/opcoes?pagina=contato" target="_top" data-pagina="contato">Contato</a><a class="botao" href="/nova-triagem" target="_top">Agendar triagem</a>
+    </nav>
+    <a class="botao pequeno" href="/nova-triagem" target="_top">Agendar triagem</a>
+    <button class="topo-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main class="largura conteudo">
+    <section class="hero">
+      <span class="selo">Biblioteca gratuita</span>
+      <h1>Conhecimento que <em>acolhe.</em></h1>
+      <p>Guias escritos pela nossa equipe clínica para entender a Medicina Endocanabinoide com clareza e segurança.</p>
+      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Buscar por tema: autismo, epilepsia, guia…" aria-label="Buscar ebook"><button class="limpar" type="button" id="limpar-busca" hidden>Limpar</button></label>
+      <div class="filtros" role="group" aria-label="Filtrar por tema" id="filtros"></div>
+    </section>
+    <section class="estante" id="estante" aria-live="polite"></section>
+    <div class="vazio" id="vazio" hidden><p style="font-size:17px">Nenhum ebook encontrado para “<span id="termo"></span>”.</p><button class="botao claro" type="button" id="ver-todos" style="margin-top:16px;border:1px solid var(--line)">Ver todos os ebooks</button></div>
+    <p class="nota">Biblioteca em atualização contínua: nossa equipe clínica publica novos materiais todos os meses.</p>
+    <section class="convite">
+      <div>
+        <span class="rotulo" style="color:var(--sun)">Cuidado e acolhimento</span>
+        <h2>Você não precisa enfrentar tudo <em>sozinho(a).</em></h2>
+        <p>Seja acolhido pela nossa equipe. Na triagem gratuita entendemos o seu caso e indicamos o melhor caminho.</p>
+      </div>
+      <a class="botao grande" href="/nova-triagem" target="_top">Iniciar acolhimento <span class="seta" aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="rodape largura">
+    <span>© 2026 Be4Hope · Organização sem fins lucrativos · São Paulo, SP</span>
+    <nav aria-label="Institucional">
+      <a href="/politica-de-privacidade" target="_top">Privacidade</a>
+      <a href="/termos-de-uso" target="_top">Termos de uso</a>
+      <a href="/novo-entrar" target="_top" data-pagina="login">Entrar</a>
+    </nav>
+  </footer>
+  <dialog class="janela" id="janela-ebook" aria-labelledby="je-titulo">
+    <button class="janela-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <div class="janela-corpo" id="je-form-area">
+      <span class="rotulo" id="je-selo">Ebook gratuito</span>
+      <h2 id="je-titulo">Baixar ebook</h2>
+      <p class="apoio">Preencha para baixar. Você também passa a receber novos materiais da nossa equipe clínica.</p>
+      <form id="je-form" novalidate style="display:flex;flex-direction:column;gap:14px">
+        <label class="campo" data-regra="nome">Nome completo<input name="nome" autocomplete="name" placeholder="Seu nome completo"></label>
+        <label class="campo" data-regra="email">E-mail<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"></label>
+        <label class="campo" data-regra="telefone">WhatsApp<input name="telefone" inputmode="tel" autocomplete="tel" data-mascara="telefone" placeholder="(11) 99999-9999"></label>
+        <label class="aceite" data-regra="aceite"><input type="checkbox" name="aceite"><span>Concordo com a <a href="/politica-de-privacidade" target="_blank">Política de Privacidade</a> e em receber conteúdos da Be4Hope.</span></label>
+        <button class="botao grande" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Baixar agora</button>
+      </form>
+      <span class="nota-lgpd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Seus dados estão protegidos pela LGPD.</span>
+    </div>
+    <div class="janela-corpo feito" id="je-feito" hidden>
+      <span class="feito-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <h2>Download iniciado!</h2>
+      <p class="apoio" id="je-feito-texto">O ebook está sendo baixado.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="botao" href="/nova-triagem" target="_top">Fazer a triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
+        <button class="botao claro" type="button" data-fechar style="border:1px solid var(--line)">Voltar aos ebooks</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+<script src="/opcoes/_dados.js"></script>
+<script src="/opcoes/_base.js"></script>
+<script src="/opcoes/_ebooks.js"></script>
+<script>
+var B=window.Be4,D=window.Be4Dados,filtro='todos',termo='';
+
+function capa(e,extra){return '<div class="capa" style="background:'+e.cor+'"'+(extra||'')+'><span class="selo-capa">'+e.selo+'</span><b>'+e.titulo+'</b><span class="marca">be.</span></div>'}
+
+function semAcento(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function desenharFiltros(){
+  B.$('#filtros').innerHTML=D.categoriasEbooks.map(function(c){
+    return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===filtro)+'">'+c.nome+'</button>';
+  }).join('');
+}
+function desenhar(){
+  var t=semAcento(termo.trim());
+  var l=D.ebooks.filter(function(e){
+    return (filtro==='todos'||e.categoria===filtro)&&(!t||semAcento(e.titulo+' '+e.resumo+' '+e.selo).indexOf(t)>-1);
+  });
+  B.$('#limpar-busca').hidden=!termo;
+  B.$('#vazio').hidden=!!l.length; B.$('#termo').textContent=termo||'este tema';
+  B.$('#estante').innerHTML=l.map(function(e){
+    return '<article class="livro">'+capa(e)+'<div class="texto"><span class="meta"><span>'+e.paginas+' páginas</span><span>PDF · '+e.tamanho+'</span></span><p>'+e.resumo+'</p>'+
+      '<button class="botao" type="button" data-ebook="'+e.id+'">Baixar grátis</button></div></article>';
+  }).join('');
+  B.animar(B.$('#estante'));
+}
+B.$('#filtros').addEventListener('click',function(e){var b=e.target.closest('button[data-cat]'); if(!b) return; filtro=b.getAttribute('data-cat'); desenharFiltros(); desenhar();});
+B.$('#busca').addEventListener('input',function(e){termo=e.target.value; desenhar();});
+function limpar(){termo='';filtro='todos';B.$('#busca').value='';desenharFiltros();desenhar();B.$('#busca').focus();}
+B.$('#limpar-busca').addEventListener('click',limpar);
+B.$('#ver-todos').addEventListener('click',limpar);
+B.$('#estante').addEventListener('click',function(e){var b=e.target.closest('[data-ebook]'); if(b) B.pedirEbook(b.getAttribute('data-ebook'));});
+desenharFiltros(); desenhar();
+</script>
+</body>
+</html>

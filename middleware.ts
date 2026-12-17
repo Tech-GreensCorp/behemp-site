@@ -28,6 +28,12 @@ const isPublicRoute = createRouteMatcher([
   '/termos-de-uso',
   /** Prévia da nova home (app/(home)/nova-home), sem dado de paciente. */
   '/nova-home',
+  /** Prévia da nova tela de login (app/(home)/novo-entrar); a oficial segue em /entrar. */
+  '/novo-entrar(.*)',
+  /** Prévia da nova triagem (app/(home)/nova-triagem); a oficial segue em /triagem. */
+  '/nova-triagem',
+  /** Visor interno das opções de visual para a equipe de aprovação (app/(home)/opcoes). */
+  '/opcoes(.*)',
   '/redirect',
   /**
    * P4 — a tela que pergunta se o paciente já tem conta (fluxo Greens 3, recompra).

@@ -1,0 +1,221 @@
+/* Visor das opções de visual (/opcoes). Escopado em .op. */
+.op {
+  --laranja: #ea5429;
+  --tinta: #1a1612;
+  --linha: #ddd8d1;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
+  background: #f5f2ed;
+  font-family: var(--font-epilogue), system-ui, sans-serif;
+  color: var(--tinta);
+}
+.op-barra {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--linha);
+  box-shadow: 0 8px 24px -18px rgba(26, 22, 18, 0.4);
+}
+.op-logo {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--laranja);
+  line-height: 1;
+}
+.op-titulo {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 15px;
+}
+.op-paginas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+.op-paginas button {
+  padding: 8px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  color: #3d3833;
+  cursor: pointer;
+}
+.op-paginas button[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 600;
+}
+/* botão Opção A / B / C: o fundo laranja desliza para o lado escolhido */
+.op-troca {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: #f5f2ed;
+  border: 1px solid var(--linha);
+}
+.op-troca button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 132px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d3833;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.op-troca small {
+  font-family: var(--font-epilogue), system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.op-troca button[aria-pressed='true'] {
+  color: #fff;
+}
+.op-troca-fundo {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / var(--n, 3));
+  border-radius: 999px;
+  background: var(--laranja);
+  box-shadow: 0 8px 18px -8px rgba(234, 84, 41, 0.7);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.op-troca-fundo[data-lado='1'] {
+  transform: translateX(100%);
+}
+.op-troca-fundo[data-lado='2'] {
+  transform: translateX(200%);
+}
+.op-pronta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #e6efe8;
+  color: #2d4f3c;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+.op-inteira {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f5f2ed;
+}
+.op-palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+/* as opções ficam lado a lado; o trilho desliza para mostrar uma de cada vez */
+.op-trilho {
+  display: flex;
+  width: calc(var(--n, 3) * 100%);
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.op-trilho iframe {
+  flex: 0 0 calc(100% / var(--n, 3));
+  height: 100%;
+  border: 0;
+  background: #f5f2ed;
+}
+.op-seta {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--laranja);
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 14px 28px -12px rgba(234, 84, 41, 0.75);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.op-seta.esquerda {
+  left: 16px;
+}
+.op-seta.direita {
+  right: 16px;
+}
+.op-seta:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.08);
+}
+.op-seta:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .op-barra {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .op-titulo {
+    display: none;
+  }
+  .op-paginas {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .op-paginas button {
+    flex: none;
+  }
+  .op-troca {
+    margin-left: auto;
+  }
+  .op-troca button {
+    min-width: 0;
+    padding: 6px 12px;
+  }
+  .op-troca small {
+    display: none;
+  }
+  .op-seta {
+    top: auto;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+    transform: none;
+  }
+  .op-seta:hover:not(:disabled) {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-trilho,
+  .op-troca-fundo {
+    transition: none;
+  }
+}
