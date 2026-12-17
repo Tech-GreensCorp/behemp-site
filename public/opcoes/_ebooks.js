@@ -26,17 +26,21 @@
 
   function concluir(ebook, nome) {
     B.baixar(ebook.arquivo);
+    var pdf = B.$('#je-pdf');
+    if (pdf) pdf.href = B.urlEbook(ebook.arquivo);
     var feito = B.$('#je-feito-texto');
     if (feito) {
       feito.textContent =
         (nome ? 'Obrigado, ' + nome.split(' ')[0] + '! ' : '') +
-        'O download de "' +
+        (B.artefato ? 'O ebook "' : 'O download de "') +
         ebook.titulo +
         '" (' +
         ebook.paginas +
         ' páginas, ' +
         ebook.tamanho +
-        ') já começou. Se não começar, verifique a pasta de downloads.';
+        (B.artefato
+          ? '). Toque em "Abrir o PDF" para ler ou salvar.'
+          : ') já começou. Se não começar, use o botão "Abrir o PDF".');
     }
   }
 
@@ -48,6 +52,14 @@
     if (!ebook) return;
     atual = ebook;
     var lead = lerLead();
+    if (lead && B.artefato) {
+      // Sem download direto na página publicada: mostra o link do PDF.
+      concluir(ebook, lead.nome);
+      B.$('#je-form-area').hidden = true;
+      B.$('#je-feito').hidden = false;
+      B.abrirJanela(B.$('#janela-ebook'));
+      return;
+    }
     if (lead) {
       B.baixar(ebook.arquivo);
       B.aviso('Baixando "' + ebook.titulo + '" (' + ebook.tamanho + ')');

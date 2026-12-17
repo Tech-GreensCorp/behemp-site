@@ -627,6 +627,10 @@ button {
   .topo-nav .botao {
     display: none;
   }
+  /* Links do menu no meio, entre a logo e o botão. */
+  .topo-nav {
+    justify-content: center;
+  }
 }
 @media (max-width: 640px) {
   .largura {

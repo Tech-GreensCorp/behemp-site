@@ -50,6 +50,9 @@
   color: #3d3833;
   cursor: pointer;
 }
+.op-nome-curto {
+  display: none;
+}
 .op-paginas button[aria-pressed='true'] {
   border-color: var(--tinta);
   background: var(--tinta);
@@ -176,41 +179,55 @@
 }
 @media (max-width: 760px) {
   .op-barra {
-    gap: 10px;
+    gap: 8px;
     padding: 10px 12px;
   }
   .op-titulo {
-    display: none;
+    flex: 1;
+    font-size: 14px;
   }
+  /* No celular, todas as abas à vista (3 por linha) em vez de uma fileira que esconde o resto. */
   .op-paginas {
     order: 3;
     flex: 1 1 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
   .op-paginas button {
-    flex: none;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .op-troca {
-    margin-left: auto;
+  .op-nome-longo {
+    display: none;
+  }
+  .op-nome-curto {
+    display: inline;
+  }
+  .op-troca,
+  .op-pronta {
+    order: 4;
+    flex: 1 1 100%;
+    text-align: center;
   }
   .op-troca button {
     min-width: 0;
-    padding: 6px 12px;
+    padding: 6px 4px;
+    font-size: 13px;
   }
   .op-troca small {
-    display: none;
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  /* No celular as setas cobririam o texto; o botão A/B/C no topo faz a troca. */
   .op-seta {
-    top: auto;
-    bottom: 16px;
-    width: 46px;
-    height: 46px;
-    transform: none;
-  }
-  .op-seta:hover:not(:disabled) {
-    transform: scale(1.08);
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

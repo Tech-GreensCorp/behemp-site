@@ -497,7 +497,7 @@ export function TriagemNova() {
                 <MessageCircle size={18} aria-hidden="true" />
                 Falar no WhatsApp
               </a>
-              <Link className="tr-link" href="/">
+              <Link className="tr-link" href="/nova-home">
                 Voltar ao início
               </Link>
               <button type="button" className="tr-link" onClick={recomecar}>

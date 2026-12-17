@@ -34,6 +34,11 @@ const isPublicRoute = createRouteMatcher([
   '/nova-triagem',
   /** Visor interno das opções de visual para a equipe de aprovação (app/(home)/opcoes). */
   '/opcoes(.*)',
+  /** Prévias das páginas aprovadas (app/(home)/nova-historias etc.); as oficiais seguem nos endereços atuais. */
+  '/nova-historias',
+  '/novo-ebooks',
+  '/novo-programa',
+  '/novo-contato',
   '/redirect',
   /**
    * P4 — a tela que pergunta se o paciente já tem conta (fluxo Greens 3, recompra).

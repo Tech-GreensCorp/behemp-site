@@ -33,8 +33,8 @@ a.canal:hover{transform:translateY(-4px);box-shadow:var(--sombra);color:var(--in
 .opcional{font-weight:400;color:var(--muted);font-size:12.5px}
 .duvidas h2{font-size:32px;line-height:1.05;margin-bottom:8px}
 .duvidas .mais{margin-top:20px;font-size:15px;color:var(--muted)}
-@media (max-width:1000px){.canais{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:1fr}}
-@media (max-width:560px){.canais{grid-template-columns:1fr}.cartao-form{padding:28px 22px}.cartao-form form{grid-template-columns:1fr}}
+@media (max-width:1000px){.canais{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.canais{grid-template-columns:minmax(0,1fr)}.cartao-form{padding:28px 22px}.cartao-form form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -108,7 +108,8 @@ function ligarFormulario(form,obterAssunto){
     if(!B.validar(form)) return;
     var d=B.dados(form), texto=montarTexto(d,assunto);
     var link=B.linkWhatsApp(texto);
-    window.open(link,'_blank','noopener');
+    if(B.artefato){B.$('#feito-texto').textContent='Sua mensagem está pronta. Toque em "Enviar pelo WhatsApp" para mandar. Uma pessoa da equipe responde em até 4h úteis.';B.$('#reabrir').lastChild.textContent='Enviar pelo WhatsApp';}
+    else window.open(link,'_blank','noopener');
     B.$('#reabrir').href=link;
     B.$('#por-email').href='mailto:hello@be4hope.org?subject='+encodeURIComponent('Contato pelo site'+(assunto?' · '+assunto:''))+'&body='+encodeURIComponent(texto);
     B.$('#feito-titulo').textContent='Obrigado, '+d.nome.split(' ')[0]+'!';

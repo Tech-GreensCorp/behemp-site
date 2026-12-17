@@ -21,6 +21,16 @@
 .nh .lg-nav {
   position: absolute;
 }
+/* Mesma largura do conteúdo (.lg-grid): a logo começa na mesma linha do texto de baixo. */
+.nh .lg-nav .wrap {
+  max-width: 1440px;
+}
+/* Links do menu centralizados entre a logo e os botões. */
+.nh .lg-nav .nav-links {
+  flex: 1;
+  justify-content: center;
+  margin-left: 0;
+}
 
 .nh .lg-grid {
   display: grid;
@@ -976,7 +986,8 @@
 /* ---------- Tablet e celular ---------- */
 @media (max-width: 980px) {
   .nh .lg-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): sem isso os dois botões de entrada forçavam o cartão a passar da tela. */
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     gap: 28px;
     padding-top: 90px;

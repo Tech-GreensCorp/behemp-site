@@ -48,12 +48,14 @@
 .faixa b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:6px}
 .faixa p{font-size:14.5px;line-height:1.55;color:var(--muted)}
 @media (max-width:960px){
-  .leitor{grid-template-columns:1fr;gap:12px}
-  .prateleira{height:420px;order:-1}
+  .leitor{grid-template-columns:minmax(0,1fr);gap:12px}
+  .leitor > div:last-child{order:-1}
+  .prateleira{height:400px}
+  .painel{margin-top:22px}
   .livro3d{width:220px}
-  .faixa{grid-template-columns:1fr}
+  .faixa{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:480px){.livro3d{width:190px}.livro3d[data-pos="-1"]{transform:translateX(-52%) rotateY(28deg) scale(.78)}.livro3d[data-pos="1"]{transform:translateX(52%) rotateY(-28deg) scale(.78)}}
+@media (max-width:480px){.livro3d .capa b{font-size:17px}.livro3d .capa{padding:18px}.livro3d{width:190px}.livro3d[data-pos="-1"]{transform:translateX(-52%) rotateY(28deg) scale(.78)}.livro3d[data-pos="1"]{transform:translateX(52%) rotateY(-28deg) scale(.78)}}
 </style>
 </head>
 <body>
@@ -123,8 +125,8 @@
       <h2>Download iniciado!</h2>
       <p class="apoio" id="je-feito-texto">O ebook está sendo baixado.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="botao" href="/nova-triagem" target="_top">Fazer a triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-        <button class="botao claro" type="button" data-fechar style="border:1px solid var(--line)">Voltar aos ebooks</button>
+        <a class="botao" id="je-pdf" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Abrir o PDF</a>
+        <a class="botao claro" href="/nova-triagem" target="_top" style="border:1px solid var(--line)">Fazer a triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
       </div>
     </div>
   </dialog>

@@ -44,8 +44,8 @@
 .grade .cta{background:var(--orange);color:#fff}
 .grade .cta b{color:#fff}
 .grade .cta p{color:rgba(255,255,255,.85)}
-@media (max-width:1000px){.palco{grid-template-columns:1fr}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.lado{padding:36px 24px}.formulario{padding:32px 22px}.dupla{grid-template-columns:1fr}.grade{grid-template-columns:1fr}}
+@media (max-width:1000px){.palco{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.lado{padding:36px 24px}.formulario{padding:32px 22px}.dupla{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -126,7 +126,8 @@ function ligarFormulario(form,obterAssunto){
     if(!B.validar(form)) return;
     var d=B.dados(form), texto=montarTexto(d,assunto);
     var link=B.linkWhatsApp(texto);
-    window.open(link,'_blank','noopener');
+    if(B.artefato){B.$('#feito-texto').textContent='Sua mensagem está pronta. Toque em "Enviar pelo WhatsApp" para mandar. Uma pessoa da equipe responde em até 4h úteis.';B.$('#reabrir').lastChild.textContent='Enviar pelo WhatsApp';}
+    else window.open(link,'_blank','noopener');
     B.$('#reabrir').href=link;
     B.$('#por-email').href='mailto:hello@be4hope.org?subject='+encodeURIComponent('Contato pelo site'+(assunto?' · '+assunto:''))+'&body='+encodeURIComponent(texto);
     B.$('#feito-titulo').textContent='Obrigado, '+d.nome.split(' ')[0]+'!';

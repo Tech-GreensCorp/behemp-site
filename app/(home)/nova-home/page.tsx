@@ -757,13 +757,13 @@ export default function Home() {
                   <a href="#quem-somos">Quem somos</a>
                 </li>
                 <li>
-                  <Link href="/triagem">Triagem</Link>
+                  <Link href="/nova-triagem">Triagem</Link>
                 </li>
                 <li>
-                  <Link href="/historias">Histórias</Link>
+                  <Link href="/nova-historias">Histórias</Link>
                 </li>
                 <li>
-                  <Link href="/ebooks">E-books</Link>
+                  <Link href="/novo-ebooks">E-books</Link>
                 </li>
               </ul>
             </div>
@@ -771,7 +771,7 @@ export default function Home() {
               <h4>Suporte</h4>
               <ul>
                 <li>
-                  <Link href="/programa-acesso-solidario">Programa de Acesso Solidário</Link>
+                  <Link href="/novo-programa">Programa de Acesso Solidário</Link>
                 </li>
                 <li>
                   <Link href="/parceiros">Parceiros</Link>

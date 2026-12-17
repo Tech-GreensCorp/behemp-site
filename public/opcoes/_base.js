@@ -4,8 +4,14 @@
 
   var WHATSAPP = '5511932047360';
   var dentroDoVisor = window.parent !== window;
+  // Na página publicada na Claude: sem downloads, sem window.open e sem rotas do site.
+  var artefato = !!window.BE4_ARTEFATO;
 
   var B = (window.Be4 = {});
+  B.artefato = artefato;
+  B.urlEbook = function (arquivo) {
+    return (artefato ? 'https://be4hope.org' : '') + '/ebooks/' + encodeURIComponent(arquivo);
+  };
 
   B.$ = function (sel, raiz) {
     return (raiz || document).querySelector(sel);
@@ -42,6 +48,7 @@
     );
   };
   B.abrirWhatsApp = function (texto) {
+    if (artefato) return;
     window.open(B.linkWhatsApp(texto), '_blank', 'noopener');
   };
 
@@ -156,6 +163,7 @@
 
   /* ---------- Download de arquivo ---------- */
   B.baixar = function (arquivo) {
+    if (artefato) return;
     var a = document.createElement('a');
     a.href = '/ebooks/' + encodeURIComponent(arquivo);
     a.download = arquivo;
@@ -213,7 +221,7 @@
         e.preventDefault();
         window.parent.postMessage(
           { tipo: 'be4hope-opcoes', pagina: a.getAttribute('data-pagina') },
-          window.location.origin,
+          artefato ? '*' : window.location.origin,
         );
       });
     });

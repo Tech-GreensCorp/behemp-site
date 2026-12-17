@@ -49,11 +49,11 @@
 .item.breve:hover{transform:none;box-shadow:none}
 .dica{margin-top:20px;font-size:14px;color:var(--muted)}
 @media (max-width:900px){
-  .destaque{grid-template-columns:1fr;gap:36px}
+  .destaque{grid-template-columns:minmax(0,1fr);gap:36px}
   .destaque .capa{max-width:300px}
 }
 @media (max-width:560px){
-  .formulario{grid-template-columns:1fr;padding:20px}
+  .formulario{grid-template-columns:minmax(0,1fr);padding:20px}
   .item .capa{width:96px}
 }
 </style>
@@ -86,8 +86,8 @@
         <div class="feito-inline feito" id="feito-destaque" hidden>
           <span class="feito-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
           <h3 style="font-size:24px" id="feito-titulo">Download iniciado!</h3>
-          <p style="color:var(--muted);line-height:1.55">O guia já está baixando. Os outros materiais abaixo agora baixam com um clique.</p>
-          <a class="botao" href="#mais">Ver mais materiais ↓</a>
+          <p style="color:var(--muted);line-height:1.55">O guia está pronto. Os outros materiais abaixo agora liberam com um clique.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="botao" id="pdf-guia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Abrir o PDF</a><a class="botao claro" href="#mais" style="border:1px solid var(--line)">Ver mais materiais ↓</a></div>
         </div>
         <span class="nota-lgpd" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Seus dados estão protegidos de acordo com a LGPD.</span>
       </div>
@@ -128,8 +128,8 @@
       <h2>Download iniciado!</h2>
       <p class="apoio" id="je-feito-texto">O ebook está sendo baixado.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="botao" href="/nova-triagem" target="_top">Fazer a triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
-        <button class="botao claro" type="button" data-fechar style="border:1px solid var(--line)">Voltar aos ebooks</button>
+        <a class="botao" id="je-pdf" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Abrir o PDF</a>
+        <a class="botao claro" href="/nova-triagem" target="_top" style="border:1px solid var(--line)">Fazer a triagem gratuita <span class="seta" aria-hidden="true">→</span></a>
       </div>
     </div>
   </dialog>
@@ -143,6 +143,7 @@ var B=window.Be4,D=window.Be4Dados,filtro='todos';
 function capa(e,extra){return '<div class="capa" style="background:'+e.cor+'"'+(extra||'')+'><span class="selo-capa">'+e.selo+'</span><b>'+e.titulo+'</b><span class="marca">be.</span></div>'}
 
 var guia=D.ebooks[0];
+B.$('#pdf-guia').href=B.urlEbook(guia.arquivo);
 B.$('#capa-destaque').innerHTML=capa(guia);
 function desenharFiltros(){
   B.$('#filtros').innerHTML=D.categoriasEbooks.map(function(c){return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===filtro)+'">'+c.nome+'</button>'}).join('');
@@ -171,8 +172,6 @@ B.$('#form-destaque').addEventListener('submit',function(e){
 if(B.jaCadastrou()){
   B.$('#form-destaque').hidden=true; B.$('#feito-destaque').hidden=false;
   B.$('#feito-titulo').textContent='Você já está cadastrado.';
-  B.$('#feito-destaque a').outerHTML='<button class="botao" type="button" id="baixar-de-novo">Baixar o guia</button>';
-  B.$('#baixar-de-novo').addEventListener('click',function(){B.pedirEbook(guia.id)});
 }
 desenharFiltros(); desenhar();
 </script>

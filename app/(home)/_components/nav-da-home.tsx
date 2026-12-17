@@ -90,7 +90,7 @@ export function NavDaHome() {
             ))}
           </nav>
           <div className="nav-cta">
-            <Link href="/entrar" className="entrar">
+            <Link href="/novo-entrar" className="entrar">
               Entrar
             </Link>
             <a href="#comecar" className="btn">
@@ -115,7 +115,7 @@ export function NavDaHome() {
             {l.rotulo}
           </a>
         ))}
-        <Link href="/entrar" onClick={fechar}>
+        <Link href="/novo-entrar" onClick={fechar}>
           Entrar
         </Link>
         <a href="#comecar" className="btn" onClick={fechar}>

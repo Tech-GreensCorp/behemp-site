@@ -1,0 +1,275 @@
+/* Visual aprovado: ebooks-c (gerado a partir da opção, dentro de .np). */
+.np .capa {
+  position: relative;
+  border-radius: 22px;
+  color: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+}
+.np .capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 100% 0%,
+    rgba(255, 255, 255, 0.22),
+    transparent 50%
+  );
+  pointer-events: none;
+}
+.np .capa .selo-capa {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.np .capa b {
+  font: 700 22px/1.1 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.np .capa .marca {
+  font: 800 26px/1 var(--f-display);
+  opacity: 0.9;
+}
+.np .meta {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.np .leitor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  min-height: 560px;
+}
+.np .leitor h1 {
+  font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 0.98;
+  margin-top: 18px;
+}
+.np .leitor > div:first-child > p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 16px;
+  max-width: 520px;
+}
+.np .painel {
+  margin-top: 30px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 60px -40px rgba(120, 50, 20, 0.45);
+}
+.np .painel h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.np .painel p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.np .painel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.np .painel li {
+  display: flex;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.np .painel li::before {
+  content: "✓";
+  color: var(--leaf);
+  font-weight: 700;
+}
+.np .painel .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+}
+.np .prateleira {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+.np .prateleira::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 46px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(rgba(26, 22, 18, 0.25), transparent 70%);
+}
+.np .livro3d {
+  position: absolute;
+  width: 280px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s,
+    filter 0.6s;
+}
+.np .livro3d .capa {
+  box-shadow: 0 40px 70px -30px rgba(26, 22, 18, 0.6);
+  border-radius: 16px 22px 22px 16px;
+}
+.np .livro3d .capa::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.np .livro3d[data-pos="0"] {
+  transform: translateX(0) translateZ(80px);
+  z-index: 3;
+}
+.np .livro3d[data-pos="-1"] {
+  transform: translateX(-62%) rotateY(28deg) scale(0.82);
+  z-index: 2;
+  filter: brightness(0.82);
+}
+.np .livro3d[data-pos="1"] {
+  transform: translateX(62%) rotateY(-28deg) scale(0.82);
+  z-index: 2;
+  filter: brightness(0.82);
+}
+.np .livro3d:focus-visible .capa {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+.np .controles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: -10px;
+}
+.np .controles button.seta {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.np .controles button.seta:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.np .controles svg {
+  width: 20px;
+  height: 20px;
+}
+.np .pontos {
+  display: flex;
+  gap: 8px;
+}
+.np .pontos button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--line);
+  padding: 0;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.np .pontos button[aria-current="true"] {
+  width: 28px;
+  border-radius: 99px;
+  background: var(--orange);
+}
+.np .faixa {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.np .faixa div {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  padding: 26px;
+}
+.np .faixa b {
+  font-family: var(--f-display);
+  font-size: 18px;
+  display: block;
+  margin-bottom: 6px;
+}
+.np .faixa p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .np .leitor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .np .leitor > div:last-child {
+    order: -1;
+  }
+  .np .prateleira {
+    height: 400px;
+  }
+  .np .painel {
+    margin-top: 22px;
+  }
+  .np .livro3d {
+    width: 220px;
+  }
+  .np .faixa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .np .livro3d .capa b {
+    font-size: 17px;
+  }
+  .np .livro3d .capa {
+    padding: 18px;
+  }
+  .np .livro3d {
+    width: 190px;
+  }
+  .np .livro3d[data-pos="-1"] {
+    transform: translateX(-52%) rotateY(28deg) scale(0.78);
+  }
+  .np .livro3d[data-pos="1"] {
+    transform: translateX(52%) rotateY(-28deg) scale(0.78);
+  }
+}

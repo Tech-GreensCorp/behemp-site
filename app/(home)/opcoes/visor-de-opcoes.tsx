@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 type Pagina = {
   id: string;
   nome: string;
+  /** Nome curto para o celular. */
+  curto?: string;
   /** Opções de visual (A, B, C). Vazio = página pronta, mostrada sem opções. */
   opcoes: readonly string[];
   /** Endereço da página pronta. */
@@ -19,6 +21,7 @@ const PAGINAS: readonly Pagina[] = [
   {
     id: 'programa',
     nome: 'Programas de Acesso',
+    curto: 'Programas',
     opcoes: ['Guia em etapas', 'Checklist', 'Simulador'],
   },
   { id: 'contato', nome: 'Contato', opcoes: ['Canais em cartões', 'Conversa', 'Central de ajuda'] },
@@ -39,6 +42,7 @@ export function VisorDeOpcoes() {
   const pronta = atual.opcoes.length === 0;
   const total = pronta ? 1 : LETRAS.length;
   const prontaRef = useRef(pronta);
+  const palcoRef = useRef<HTMLElement>(null);
   useEffect(() => {
     prontaRef.current = pronta;
   }, [pronta]);
@@ -75,6 +79,18 @@ export function VisorDeOpcoes() {
     return () => window.removeEventListener('keydown', tecla);
   }, []);
 
+  // O palco nunca rola: uma opção que chama scrollIntoView ou segue uma âncora pode empurrá-lo
+  // e mostrar a opção vizinha. Volta para o lugar na hora.
+  useEffect(() => {
+    const palco = palcoRef.current;
+    if (!palco) return;
+    const prender = () => {
+      if (palco.scrollLeft || palco.scrollTop) palco.scrollTo(0, 0);
+    };
+    palco.addEventListener('scroll', prender);
+    return () => palco.removeEventListener('scroll', prender);
+  }, []);
+
   // O menu de dentro de cada opção pede para trocar de página (mantém a mesma letra).
   useEffect(() => {
     function mensagem(e: MessageEvent) {
@@ -105,8 +121,10 @@ export function VisorDeOpcoes() {
                 setPagina(i);
                 setOpcao(0);
               }}
+              title={p.nome}
             >
-              {p.nome}
+              <span className="op-nome-longo">{p.nome}</span>
+              <span className="op-nome-curto">{p.curto ?? p.nome}</span>
             </button>
           ))}
         </nav>
@@ -131,7 +149,7 @@ export function VisorDeOpcoes() {
         )}
       </header>
 
-      <main className="op-palco">
+      <main className="op-palco" ref={palcoRef}>
         {pronta ? (
           <iframe
             key={atual.id}

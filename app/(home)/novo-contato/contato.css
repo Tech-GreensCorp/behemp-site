@@ -1,0 +1,212 @@
+/* Visual aprovado: contato-b (gerado a partir da opção, dentro de .np). */
+.np .palco {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: #fff;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.np .lado {
+  position: relative;
+  overflow: hidden;
+  background: var(--moss);
+  color: #fff;
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.np .lado::after {
+  content: "be.";
+  position: absolute;
+  right: -30px;
+  bottom: -80px;
+  font: 800 280px/1 var(--f-display);
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.np .lado h1 {
+  font-size: clamp(38px, 4.6vw, 56px);
+  line-height: 1;
+}
+.np .lado h1 em {
+  color: var(--sun);
+}
+.np .lado p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16.5px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.np .lado .lista {
+  display: grid;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.np .lado a.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.np .lado a.item:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateX(4px);
+  color: #fff;
+}
+.np .lado a.item.zap {
+  background: #fff;
+  color: var(--ink);
+}
+.np .lado a.item.zap:hover {
+  color: var(--ink);
+}
+.np .lado .ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  flex: none;
+}
+.np .lado .zap .ic {
+  background: #25d366;
+  color: #fff;
+}
+.np .lado b {
+  font-family: var(--f-display);
+  font-size: 16px;
+}
+.np .lado small {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.np .lado .rodinha {
+  margin-top: auto;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.65);
+  position: relative;
+  z-index: 1;
+}
+.np .formulario {
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.np .formulario h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.08;
+}
+.np .assuntos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.np .assuntos button {
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.np .assuntos button:hover {
+  border-color: var(--orange);
+}
+.np .assuntos button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.np .assuntos[data-erro] button {
+  border-color: #c0392b;
+}
+.np .dupla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.np .dica-assunto {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--moss);
+  background: #e6efe8;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.np .rapidas {
+  margin-top: 72px;
+}
+.np .rapidas h2 {
+  font-size: clamp(32px, 4vw, 44px);
+}
+.np .grade {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.np .grade > div {
+  background: #fff;
+  border-radius: 24px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.np .grade b {
+  font-family: var(--f-display);
+  font-size: 18px;
+}
+.np .grade p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.np .grade .cta {
+  background: var(--orange);
+  color: #fff;
+}
+.np .grade .cta b {
+  color: #fff;
+}
+.np .grade .cta p {
+  color: rgba(255, 255, 255, 0.85);
+}
+@media (max-width: 1000px) {
+  .np .palco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .np .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .np .lado {
+    padding: 36px 24px;
+  }
+  .np .formulario {
+    padding: 32px 22px;
+  }
+  .np .dupla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .np .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

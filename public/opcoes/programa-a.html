@@ -56,11 +56,11 @@
 .fim p{margin-top:12px;color:rgba(255,255,255,.75);font-size:16.5px}
 .fim .acoes{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:1000px){
-  .hero{grid-template-columns:1fr}
-  .etapas{grid-template-columns:1fr;gap:8px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .etapas{grid-template-columns:minmax(0,1fr);gap:8px}
   .etapas button{flex-direction:row;align-items:center}
-  .tres{grid-template-columns:1fr}
-  .duo{grid-template-columns:1fr}
+  .tres{grid-template-columns:minmax(0,1fr)}
+  .duo{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){.fim{padding:34px 24px}.detalhe{padding:24px}}
 </style>

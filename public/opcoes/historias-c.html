@@ -48,7 +48,7 @@
 .compartilhe p{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.55;max-width:560px}
 .compartilhe .acoes{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:640px){
-  .numeros{grid-template-columns:1fr}
+  .numeros{grid-template-columns:minmax(0,1fr)}
   .numeros div+div{border-left:0;border-top:1px solid var(--line)}
   .barra{justify-content:flex-start}
   .barra .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}

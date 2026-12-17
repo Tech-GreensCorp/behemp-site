@@ -61,12 +61,12 @@
 .final .numero span{color:rgba(255,255,255,.75);font-size:15px;line-height:1.5}
 @media (max-width:960px){
   .palco{min-height:0}
-  .palco-corpo{grid-template-columns:1fr;gap:32px}
+  .palco-corpo{grid-template-columns:minmax(0,1fr);gap:32px}
   .pessoas{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px 4px}
   .pessoas button{flex:none}
-  .passos{grid-template-columns:1fr}
+  .passos{grid-template-columns:minmax(0,1fr)}
   .passo:not(:last-child)::after{display:none}
-  .final{grid-template-columns:1fr}
+  .final{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .pessoas{margin:0 -20px;padding:0 20px 4px}
@@ -161,8 +161,9 @@ function mostrar(i,rolar){
   B.$('#j-acolh').textContent=h.acolhimento;
   B.$('#j-hoje').textContent=h.hoje;
   B.$$('#pessoas button').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===atual))});
-  var ativo=B.$('#pessoas button[aria-pressed="true"]');
-  if(ativo&&ativo.scrollIntoView&&window.innerWidth<=960) ativo.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  // Rola só a fileira de pessoas (scrollIntoView empurraria também o visor que mostra esta página).
+  var ativo=B.$('#pessoas button[aria-pressed="true"]'), fila=B.$('#pessoas');
+  if(ativo&&window.innerWidth<=960) fila.scrollTo({left:ativo.offsetLeft-(fila.clientWidth-ativo.offsetWidth)/2,behavior:'smooth'});
   B.animar(B.$('#p-citacao')); B.animar(B.$('#passos'));
   if(rolar) B.$('#jornada').scrollIntoView({behavior:'smooth'});
 }
