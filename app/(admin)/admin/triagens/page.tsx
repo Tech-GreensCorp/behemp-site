@@ -10,6 +10,7 @@ import {
   excluirTriagem,
 } from '@/app/(public)/_actions/triagem';
 import { converterTriagemEmPaciente } from '@/app/_actions/converter-triagem';
+import { convenioDaTriagem, type Convenio } from '@/lib/triagens/convenio';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { PageHeader } from '@/components/shared/page-header';
@@ -26,6 +27,7 @@ import {
   FileDown,
   Filter,
   HeartCrack,
+  HeartPulse,
   Home,
   Loader2,
   Mail,
@@ -374,6 +376,7 @@ export default function TriagensAdminPage() {
   // Filtros
   const [busca, setBusca] = useState('');
   const [filtroStatus, setFiltroStatus] = useState<string>('todos');
+  const [filtroConvenio, setFiltroConvenio] = useState<'todos' | Convenio>('todos');
 
   // Paginação
   const [paginaAtual, setPaginaAtual] = useState(1);
@@ -385,7 +388,7 @@ export default function TriagensAdminPage() {
   // Resetar página ao mudar filtros
   useEffect(() => {
     setPaginaAtual(1);
-  }, [busca, filtroStatus]);
+  }, [busca, filtroStatus, filtroConvenio]);
 
   // Trava o scroll da página por trás enquanto o modal está aberto — sem isto, o
   // body por trás também rola, e dá pra ver a lista se movendo por baixo do modal.
@@ -427,9 +430,18 @@ export default function TriagensAdminPage() {
       if (filtroStatus === 'nao_lida' && t.statusVisualizacao !== 'pendente') return false;
       if (filtroStatus === 'lida' && t.statusVisualizacao === 'pendente') return false;
 
+      if (filtroConvenio !== 'todos' && convenioDaTriagem(t.dados) !== filtroConvenio) return false;
+
       return true;
     });
-  }, [todasTriagens, busca, filtroStatus]);
+  }, [todasTriagens, busca, filtroStatus, filtroConvenio]);
+
+  // Contagem por convênio, sobre TODAS as triagens (não só as filtradas): o chip diz quantas existem.
+  const contagemConvenio = useMemo(() => {
+    const c = { sim: 0, nao: 0, nao_informado: 0 };
+    for (const t of todasTriagens) c[convenioDaTriagem(t.dados)]++;
+    return c;
+  }, [todasTriagens]);
 
   // ── Paginação ────────────────────────────────────────────────
 
@@ -602,9 +614,9 @@ export default function TriagensAdminPage() {
       />
 
       {/* ── Barra de filtros ────────────────────────────────── */}
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center">
         {/* Busca */}
-        <div className="relative flex-1">
+        <div className="relative flex-1 sm:min-w-[16rem]">
           <Search
             size={15}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
@@ -651,10 +663,40 @@ export default function TriagensAdminPage() {
             ))}
           </div>
         </div>
+
+        {/* Filtro plano de saúde (convênio médico) */}
+        <div className="flex items-center gap-1.5">
+          <HeartPulse size={14} className="shrink-0 text-muted-foreground" />
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Plano de saúde">
+            {[
+              { value: 'todos', label: 'Qualquer plano' },
+              { value: 'sim', label: `Com plano (${contagemConvenio.sim})` },
+              { value: 'nao', label: `Sem plano (${contagemConvenio.nao})` },
+              ...(contagemConvenio.nao_informado > 0
+                ? [{ value: 'nao_informado', label: `Não informado (${contagemConvenio.nao_informado})` }]
+                : []),
+            ].map((op) => (
+              <button
+                key={op.value}
+                id={`filtro-convenio-${op.value}`}
+                aria-pressed={filtroConvenio === op.value}
+                onClick={() => setFiltroConvenio(op.value as 'todos' | Convenio)}
+                className={cn(
+                  'rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
+                  filtroConvenio === op.value
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'bg-muted text-muted-foreground hover:bg-muted/80',
+                )}
+              >
+                {op.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* ── Resultado da busca ───────────────────────────────── */}
-      {(busca || filtroStatus !== 'todos') && (
+      {(busca || filtroStatus !== 'todos' || filtroConvenio !== 'todos') && (
         <p className="text-sm text-muted-foreground">
           {triagensFiltradas.length} resultado
           {triagensFiltradas.length !== 1 ? 's' : ''} encontrado
@@ -675,18 +717,19 @@ export default function TriagensAdminPage() {
           icon={<FileCheck size={24} />}
           title="Nenhuma triagem encontrada"
           description={
-            busca || filtroStatus !== 'todos'
+            busca || filtroStatus !== 'todos' || filtroConvenio !== 'todos'
               ? 'Tente ajustar os filtros de busca.'
               : 'Quando alguém preencher o formulário de triagem, os dados aparecerão aqui.'
           }
           actions={
-            (busca || filtroStatus !== 'todos') && (
+            (busca || filtroStatus !== 'todos' || filtroConvenio !== 'todos') && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => {
                   setBusca('');
                   setFiltroStatus('todos');
+                  setFiltroConvenio('todos');
                 }}
               >
                 Limpar filtros
